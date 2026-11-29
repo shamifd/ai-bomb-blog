@@ -25,7 +25,7 @@ export const SERIES: Series[] = [
       { step: "按官网域名批量找采购邮箱", slug: "snov-io-email-finder" },
       {
         step: "用浏览器插件锁定具体采购负责人",
-        wechat: "https://mp.weixin.qq.com/s/Z117wP6qFs_oJw82FsPWcA",
+        slug: "snov-io-chrome-extension",
       },
       {
         step: "邮件 + 领英双通道：进阶功能总览",
