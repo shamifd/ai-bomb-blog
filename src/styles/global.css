@@ -30,6 +30,19 @@
   @apply max-w-app mx-auto w-full px-4;
 }
 
+@utility app-layout-wide {
+  @apply mx-auto w-full max-w-5xl px-4;
+}
+
+/* 首页首屏的淡点阵底纹 */
+@utility hero-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+}
+
 @utility active-nav {
   @apply underline decoration-wavy decoration-2 underline-offset-8;
 }

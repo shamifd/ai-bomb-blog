@@ -14,11 +14,14 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer
-  class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
+  class:list={["app-layout-wide", { "mt-auto": !noMarginTop }, className]}
   {...attrs}
 >
+  <p class="border-border text-muted-foreground border-t pt-6 text-center text-sm sm:pt-4 sm:text-start">
+    同步更新：微信公众号 <strong class="text-foreground">bomb_ai</strong> · 知乎 <strong class="text-foreground">aibomb</strong> · 小红书 <strong class="text-foreground">ai_bomb</strong>
+  </p>
   <div
-    class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
+    class="flex flex-col items-center justify-between py-4 sm:flex-row-reverse"
   >
     <Socials />
     <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">

@@ -10,6 +10,8 @@ import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { TOOL_LIST } from "@/data/tools";
 import { slugifyStr } from "@/utils/slugify";
 import { SECTIONS, WORKFLOW_TAG } from "@/data/sections";
 import { useTranslations } from "@/i18n";
@@ -40,6 +42,17 @@ const sectionCards = SECTIONS.map(sec => {
     ],
   };
 });
+const latest = sortedPosts[0];
+const latestUrl = latest ? getPostUrl(latest.id, latest.filePath, locale) : "";
+const latestDate = latest
+  ? new Intl.DateTimeFormat("zh-CN", {
+      timeZone: config.site.timezone,
+      month: "2-digit",
+      day: "2-digit",
+    })
+      .format(new Date(latest.data.modDatetime ?? latest.data.pubDatetime))
+      .replace("/", "-")
+  : "";
 const homePath = getRelativeLocaleUrl(locale, "");
 
 const siteData = JSON.stringify({
@@ -75,23 +88,67 @@ const siteData = JSON.stringify({
     id="main-content"
     data-layout="index"
     data-home-path={homePath}
-    class="app-layout my-1"
+    class="app-layout-wide my-1"
   >
-    <section id="hero" class="pt-10 pb-8">
-      <h1 class="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-        出海与高效率 AI 工作流拆解
-      </h1>
-      <p class="mt-4 leading-relaxed">
-        持续追踪全球前沿 AI SaaS 与跨境出海工具，聚焦真实商业场景下的工作流拆解、<mark class="bg-brand text-brand-foreground rounded-sm px-0.5 whitespace-nowrap">成本算账</mark>与<mark class="bg-brand text-brand-foreground rounded-sm px-0.5 whitespace-nowrap">适用场景</mark>。
-      </p>
-      <p class="text-muted-foreground mt-3 text-sm leading-relaxed">
-        同步更新：微信公众号 <strong class="text-foreground">bomb_ai</strong> · 知乎 <strong class="text-foreground">aibomb</strong> · 小红书 <strong class="text-foreground">ai_bomb</strong>
-      </p>
+    <section id="hero" class="relative pt-10 pb-10 sm:pt-16 sm:pb-12">
+      <div
+        aria-hidden="true"
+        class="hero-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_35%,transparent_75%)]"
+      ></div>
+      <div class="relative">
+        {
+          latest && (
+            <a
+              href={latestUrl}
+              class="text-accent flex max-w-full font-mono text-xs hover:underline sm:text-sm"
+            >
+              <span class="truncate">// 最近更新 {latestDate} · {latest.data.title}</span>
+            </a>
+          )
+        }
+        <h1 class="mt-3 text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
+          出海与高效率<br />AI 工作流拆解
+        </h1>
+        <p class="text-muted-foreground mt-4 max-w-2xl leading-relaxed sm:text-lg">
+          追踪海外 AI SaaS 与跨境工具，每篇讲清工作流、成本算账和适用场景。
+        </p>
+        <dl class="border-border bg-background mt-6 inline-flex gap-x-6 border-y py-2 pe-2 font-mono text-sm">
+          <div class="flex items-baseline gap-1">
+            <dt class="sr-only">收录工具</dt>
+            <dd class="text-foreground font-semibold">{TOOL_LIST.length}</dd>
+            <span class="text-muted-foreground">款工具</span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <dt class="sr-only">文章</dt>
+            <dd class="text-foreground font-semibold">{sortedPosts.length}</dd>
+            <span class="text-muted-foreground">篇拆解</span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <dt class="sr-only">业务环节</dt>
+            <dd class="text-foreground font-semibold">{SECTIONS.length}</dd>
+            <span class="text-muted-foreground">个环节</span>
+          </div>
+        </dl>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={getRelativeLocaleUrl(locale, "stack")}
+            class="bg-brand text-brand-foreground rounded-lg px-4 py-2 font-semibold transition-transform duration-150 hover:-translate-y-0.5"
+          >
+            进 AI 武器库 →
+          </a>
+          <a
+            href={getRelativeLocaleUrl(locale, "posts")}
+            class="border-foreground bg-background rounded-lg border px-4 py-2 font-medium transition-transform duration-150 hover:-translate-y-0.5"
+          >
+            最新文章
+          </a>
+        </div>
+      </div>
     </section>
 
     <section id="sections" aria-labelledby="sections-title" class="pb-4">
       <h2 id="sections-title" class="text-xl font-semibold">按业务环节找工具</h2>
-      <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {
           sectionCards.map(sec => (
             <li>
@@ -145,7 +202,7 @@ const siteData = JSON.stringify({
       recentPosts.length > 0 && (
         <section id="recent-posts" class="pt-10 pb-2">
           <h2 class="text-xl font-semibold">{t.home.recentPosts}</h2>
-          <ul>
+          <ul class="grid gap-x-4 md:grid-cols-2 [&>li]:my-2">
             {recentPosts.slice(0, postsConfig.perIndex).map(data => (
               <Card variant="h3" {...data} />
             ))}
