@@ -29,7 +29,7 @@ export const SERIES: Series[] = [
       },
       {
         step: "邮件 + 领英双通道：进阶功能总览",
-        wechat: "https://mp.weixin.qq.com/s/7Ju8VmHHMFSws1fjA9noFg",
+        slug: "snov-io-multichannel-outreach",
       },
       { step: "零回复先查送达：预热与域名体检", slug: "snov-io-email-warmup" },
       { step: "领英多账号轮换外联" },
