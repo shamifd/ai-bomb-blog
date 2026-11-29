@@ -53,7 +53,7 @@ const latestDate = latest
       .format(new Date(latest.data.modDatetime ?? latest.data.pubDatetime))
       .replace("/", "-")
   : "";
-// 右侧速览卡：按工具首篇文章的发布时间倒序，取最近收录的 5 款
+// 右侧速览卡：按工具首篇文章的发布时间倒序，取最近收录的 4 款
 const firstSeen = new Map<string, number>();
 for (const { data } of sortedPosts) {
   if (!data.tool || !TOOLS[data.tool]) continue;
@@ -63,7 +63,7 @@ for (const { data } of sortedPosts) {
 }
 const newestTools = [...firstSeen.entries()]
   .sort((a, b) => b[1] - a[1])
-  .slice(0, 5)
+  .slice(0, 4)
   .map(([name]) => TOOLS[name]);
 const homePath = getRelativeLocaleUrl(locale, "");
 
@@ -108,7 +108,7 @@ const siteData = JSON.stringify({
         class="hero-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
       ></div>
       <div class="relative lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-stretch lg:gap-12">
-      <div>
+      <div class="lg:flex lg:flex-col">
         {
           latest && (
             <a
@@ -122,10 +122,10 @@ const siteData = JSON.stringify({
         <h1 class="mt-3 text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
           出海与高效率<br />AI 工作流拆解
         </h1>
-        <p class="text-muted-foreground mt-4 max-w-2xl leading-relaxed sm:text-lg">
+        <p class="text-muted-foreground mt-4 max-w-2xl leading-relaxed sm:text-lg lg:mb-6">
           追踪海外 AI SaaS 与跨境工具，每篇讲清工作流、成本算账和适用场景。
         </p>
-        <dl class="border-border bg-background mt-6 inline-flex gap-x-6 border-y py-2 pe-2 font-mono text-sm">
+        <dl class="border-border bg-background mt-6 inline-flex self-start lg:mt-auto gap-x-6 border-y py-2 pe-2 font-mono text-sm">
           <div class="flex items-baseline gap-1">
             <dt class="sr-only">收录工具</dt>
             <dd class="text-foreground font-semibold">{TOOL_LIST.length}</dd>
@@ -142,18 +142,12 @@ const siteData = JSON.stringify({
             <span class="text-muted-foreground">个环节</span>
           </div>
         </dl>
-        <div class="mt-6 flex flex-wrap gap-3">
+        <div class="mt-6 lg:hidden">
           <a
             href={getRelativeLocaleUrl(locale, "stack")}
-            class="bg-brand text-brand-foreground rounded-lg px-4 py-2 font-semibold transition-transform duration-150 hover:-translate-y-0.5"
+            class="bg-brand text-brand-foreground inline-block rounded-lg px-4 py-2 font-semibold transition-transform duration-150 hover:-translate-y-0.5"
           >
             进 AI 武器库 →
-          </a>
-          <a
-            href={getRelativeLocaleUrl(locale, "posts")}
-            class="border-foreground bg-background rounded-lg border px-4 py-2 font-medium transition-transform duration-150 hover:-translate-y-0.5"
-          >
-            最新文章
           </a>
         </div>
       </div>
@@ -165,7 +159,6 @@ const siteData = JSON.stringify({
           <span class="flex items-center gap-1.5">
             <span class="bg-brand size-2 rounded-full"></span>
             <span class="font-semibold">AI 武器库</span>
-            <span class="text-muted-foreground">· {TOOL_LIST.length} 款</span>
           </span>
           <span class="text-muted-foreground">最近收录</span>
         </div>
@@ -189,7 +182,7 @@ const siteData = JSON.stringify({
           href={getRelativeLocaleUrl(locale, "stack")}
           class="border-border text-accent block border-t px-4 py-2 font-mono text-xs hover:underline"
         >
-          查看全部 {TOOL_LIST.length} 款 →
+          查看全部工具 →
         </a>
       </aside>
       </div>
@@ -219,33 +212,27 @@ const siteData = JSON.stringify({
             </li>
           ))
         }
-        <li>
-          <a
-            href={getRelativeLocaleUrl(locale, "stack")}
-            class="bg-foreground text-background flex h-full flex-col justify-center rounded-xl px-4 py-3 transition-transform duration-150 hover:-translate-y-0.5"
-          >
-            <span class="text-lg font-semibold">
-              AI 武器库 <span class="text-brand">→</span>
-            </span>
-            <span class="mt-1 text-sm opacity-80">全部工具一张表：痛点、适合谁、免费额度、价格</span>
-          </a>
-        </li>
+        {
+          workflowPosts.length > 0 && (
+            <li>
+              <a
+                href={getRelativeLocaleUrl(locale, `tags/${slugifyStr(WORKFLOW_TAG)}/`)}
+                class="group border-border border-s-brand bg-background flex h-full flex-col rounded-xl border border-s-4 px-4 py-3 transition-[border-color,transform] duration-150 hover:border-foreground/60 hover:border-s-brand hover:-translate-y-0.5"
+              >
+                <span class="flex items-baseline justify-between gap-2">
+                  <span class="decoration-brand text-lg font-semibold decoration-[3px] underline-offset-4 group-hover:underline">
+                    {WORKFLOW_TAG}
+                  </span>
+                  <span class="text-muted-foreground text-sm">{workflowPosts.length} 篇</span>
+                </span>
+                <span class="text-muted-foreground mt-1 text-sm">把几款工具接成一条完整业务流程</span>
+                <span class="mt-2 line-clamp-1 text-sm font-medium">{workflowPosts[0].data.title}</span>
+              </a>
+            </li>
+          )
+        }
       </ul>
     </section>
-
-    {
-      workflowPosts.length > 0 && (
-        <section id="workflow" class="pt-10 pb-2">
-          <h2 class="text-xl font-semibold">工作流串联</h2>
-          <p class="text-muted-foreground mt-1 text-sm">把几款工具接成一条完整业务流程，从获客到成交。</p>
-          <ul class="[&_a]:border-s-brand [&_a]:border-s-4">
-            {workflowPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
 
     {
       recentPosts.length > 0 && (
