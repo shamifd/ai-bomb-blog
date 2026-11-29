@@ -1,9 +1,9 @@
 ---
-title: "客户改了产品规格，旁白要不要整条重录？实测海外配音天花板 ElevenLabs"
+title: "改规格不用找人重录：ElevenLabs改稿配音"
 tool: "ElevenLabs"
 author: "ai_bomb"
 pubDatetime: 2026-11-24T23:29:00+08:00
-description: "做海外产品视频最怕客户临发布前改规格！实测海外 AI 语音标杆 ElevenLabs：将储能电源从 1024Wh 美标改为 1536Wh 欧标，硬核缩写读音地道，局部重生成无缝衔接并自带商业授权。"
+description: "产品视频临上线要从美标改欧标，英文旁白不必整条找人重录。用 ElevenLabs 把储能电源从 1024Wh 改成 1536Wh 重新生成，附改前改后两段音频对比、积分消耗和商用授权该选哪一档。"
 tags:
   - 短视频与配音
 faq:

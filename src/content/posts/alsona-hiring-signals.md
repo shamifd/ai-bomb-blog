@@ -1,9 +1,9 @@
 ---
-title: "还在用关键词死磕采购邮箱？Alsona直接按“海外公司正在招人”抓精准买手"
+title: "盯海外公司招聘信号：Alsona找正在扩张的买家"
 tool: "Alsona"
 author: "ai_bomb"
 pubDatetime: 2026-11-25T18:26:00+08:00
-description: "实测 Product Hunt 周榜第一的 Alsona：自动监控欧美企业采购与供应链招聘信号，核对原始招聘启事并定位决策人。"
+description: "邮箱抓到了，开发信还是不回，往往是因为不知道谁正准备采购。用 Alsona 给一家储能电源工厂开招聘信号，抓到正在招人的 Uneekor，核对招聘原帖、匹配决策人并生成首封邮件，附试用避坑。"
 tags:
   - 外贸获客
 faq:

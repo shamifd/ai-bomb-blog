@@ -1,9 +1,9 @@
 ---
-title: "实测 Snov.io：输入客户官网，几秒扒出精准海外采购邮箱"
+title: "别猜邮箱：Snov.io按官网域名批量找采购"
 tool: "Snov.io"
 author: "ai_bomb"
 pubDatetime: 2026-11-23T21:46:00+08:00
-description: "告别盲发退信！手把手演示如何用 Snov.io 定位海外决策人并配合三色验真降低开发信退信率。"
+description: "翻遍官网只有 info@ 公共邮箱，猜出来的采购邮箱又频频退信。用 Snov.io 按域名搜 yeti.com，列出 1811 个潜在客户和 1391 个域名邮箱，再按职位筛出采购，用红黄绿三色验真避开退信。"
 tags:
   - 外贸获客
 faq:

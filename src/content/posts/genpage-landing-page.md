@@ -1,8 +1,8 @@
 ---
-title: "实测 GenPage：输入产品图，3 分钟生成定制英文询盘页"
+title: "一张产品图，GenPage三分钟出英文询盘页"
 tool: "GenPage"
 pubDatetime: 2026-11-23T00:01:00+08:00
-description: "做外贸别再只发 PDF 报价单！实测 AI 落地页工具 GenPage：上传单张产品图，几分钟针对批发商与品牌定制买家分别生成高转化英文询盘页。"
+description: "开发信附 PDF 目录，海外买家多半懒得下载。用 GenPage 上传一张产品图，分别给批发商和品牌定制买家生成带询盘表单的英文落地页，附两套可直接套用的英文指令和发给客户前的检查清单。"
 tags:
   - 外贸获客
 featured: false

@@ -1,9 +1,9 @@
 ---
-title: "别再用普通AI瞎编文献了！实测科研工作台Anara：PDF秒级拆解，句句原文高亮溯源"
+title: "AI读英文PDF不瞎编：Anara句句回到原文"
 tool: "Anara"
 author: "ai_bomb"
 pubDatetime: 2026-11-24T17:30:00+08:00
-description: "普通 AI 总结长文总爱瞎编？实测海外科研工作台 Anara（原 Unriddle）：批量导入英文论文、行业白皮书与招标书，AI 每句回答均带引用角标，点击秒级高亮定位 PDF 原文。"
+description: "普通 AI 总结长文档常会编数据、张冠李戴。Anara 的每句回答都带引用角标，点一下就在原文 PDF 里高亮定位；还能把多份英文标书、文献放进同一文件夹横向对比，提炼成对比表和复习卡片。"
 tags:
   - 文档与SOP
 faq:
