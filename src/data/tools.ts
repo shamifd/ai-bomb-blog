@@ -62,7 +62,7 @@ export const TOOLS: Record<string, Tool> = {
     pain: "浏览器插件一键透视 Shopify 同行真实月访问量、热销款及在投 Meta 广告",
     fitFor: "Shopify 独立站卖家、投手，要看同行流量、热销款和在投广告",
     free: "免费 Chrome 插件，基础功能不用绑卡",
-    price: "Pro $49/月起",
+    price: "Starter $49/月起",
     avoid: "个人卖家日常看竞品，免费插件就够，不必升级",
     url: "https://trendtrack.io?fpr=samuel-106640",
     subParam: "sub_id",
