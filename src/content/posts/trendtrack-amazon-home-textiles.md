@@ -2,7 +2,7 @@
 title: "亚马逊家居卖家看站外：从DTC长投广告反推卖点"
 tool: "Trendtrack"
 author: "ai_bomb"
-pubDatetime: 2026-11-29T23:59:00+08:00
+pubDatetime: 2026-11-29T23:25:00+08:00
 description: "亚马逊后台看得到站内的搜索、购买和差评，看不到海外 DTC 家居品牌在独立站和 Meta 广告里反复测的卖点。用 Trendtrack 看 Onsen、Sand Cloud、Brooklinen 三家的长投广告和热销款，再把卖点用回主图、五点和站内广告。"
 tags:
   - 独立站与GEO
