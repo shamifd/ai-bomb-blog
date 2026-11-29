@@ -11,7 +11,7 @@ import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getPostUrl } from "@/utils/getPostPaths";
-import { TOOL_LIST } from "@/data/tools";
+import { TOOL_LIST, TOOLS } from "@/data/tools";
 import { slugifyStr } from "@/utils/slugify";
 import { SECTIONS, WORKFLOW_TAG } from "@/data/sections";
 import { useTranslations } from "@/i18n";
@@ -53,6 +53,18 @@ const latestDate = latest
       .format(new Date(latest.data.modDatetime ?? latest.data.pubDatetime))
       .replace("/", "-")
   : "";
+// 右侧速览卡：按工具首篇文章的发布时间倒序，取最近收录的 5 款
+const firstSeen = new Map<string, number>();
+for (const { data } of sortedPosts) {
+  if (!data.tool || !TOOLS[data.tool]) continue;
+  const t = new Date(data.pubDatetime).getTime();
+  const prev = firstSeen.get(data.tool);
+  if (prev === undefined || t < prev) firstSeen.set(data.tool, t);
+}
+const newestTools = [...firstSeen.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 5)
+  .map(([name]) => TOOLS[name]);
 const homePath = getRelativeLocaleUrl(locale, "");
 
 const siteData = JSON.stringify({
@@ -95,7 +107,8 @@ const siteData = JSON.stringify({
         aria-hidden="true"
         class="hero-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_35%,transparent_75%)]"
       ></div>
-      <div class="relative">
+      <div class="relative lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-12">
+      <div>
         {
           latest && (
             <a
@@ -143,6 +156,42 @@ const siteData = JSON.stringify({
             最新文章
           </a>
         </div>
+      </div>
+      <aside
+        aria-label="AI 武器库速览"
+        class="border-border bg-background hidden overflow-hidden rounded-xl border lg:block"
+      >
+        <div class="border-border bg-muted flex items-center justify-between border-b px-4 py-2 font-mono text-xs">
+          <span class="flex items-center gap-1.5">
+            <span class="bg-brand size-2 rounded-full"></span>
+            <span class="font-semibold">AI 武器库</span>
+            <span class="text-muted-foreground">· {TOOL_LIST.length} 款</span>
+          </span>
+          <span class="text-muted-foreground">最近收录</span>
+        </div>
+        <ul class="divide-border divide-y">
+          {
+            newestTools.map(tool => (
+              <li>
+                <a
+                  href={getRelativeLocaleUrl(locale, `tools/${tool.slug}`)}
+                  class="hover:bg-muted grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 px-4 py-2.5 transition-colors"
+                >
+                  <span class="truncate font-semibold">{tool.name}</span>
+                  <span class="text-muted-foreground text-xs">{tool.section}</span>
+                  <span class="text-muted-foreground col-span-2 truncate font-mono text-xs">{tool.price.split(/[（(]/)[0].trim()}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={getRelativeLocaleUrl(locale, "stack")}
+          class="border-border text-accent block border-t px-4 py-2 font-mono text-xs hover:underline"
+        >
+          查看全部 {TOOL_LIST.length} 款 →
+        </a>
+      </aside>
       </div>
     </section>
 
