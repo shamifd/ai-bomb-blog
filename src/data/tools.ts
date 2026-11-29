@@ -207,6 +207,19 @@ export const TOOLS: Record<string, Tool> = {
     subParam: "via_subid",
     ctaLabel: "去官网免费体验",
   },
+  Rankhog: {
+    name: "Rankhog",
+    slug: "rankhog",
+    section: "外贸获客",
+    pain: "查买家搜索词在 Google 上有没有 Reddit 帖子占位，发帖前按版块规则预审草稿",
+    fitFor: "消费品出海团队，要看海外买家在 Reddit 上怎么问、并以真人身份参与讨论",
+    free: "Reddit 体检免绑卡；版规检查等 9 个小工具免注册，每日限次",
+    price: "$99/月/产品（含 100 点数，7 天试用需绑卡）",
+    avoid: "只做消费者调研，免费体检和免费工具就够；想靠自动发帖、多账号铺量的，先看目标版块规则",
+    url: "https://rnkhg.com/ai_bomb",
+    subParam: "utm_source",
+    ctaLabel: "去官网免费体检",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
