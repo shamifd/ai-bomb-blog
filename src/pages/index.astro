@@ -102,12 +102,12 @@ const siteData = JSON.stringify({
     data-home-path={homePath}
     class="app-layout-wide my-1"
   >
-    <section id="hero" class="relative pt-10 pb-10 sm:pt-16 sm:pb-12">
+    <section id="hero" class="relative pt-8 pb-8 sm:pt-10 sm:pb-10">
       <div
         aria-hidden="true"
-        class="hero-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_35%,transparent_75%)]"
+        class="hero-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
       ></div>
-      <div class="relative lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-12">
+      <div class="relative lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-stretch lg:gap-12">
       <div>
         {
           latest && (
@@ -159,7 +159,7 @@ const siteData = JSON.stringify({
       </div>
       <aside
         aria-label="AI 武器库速览"
-        class="border-border bg-background hidden overflow-hidden rounded-xl border lg:block"
+        class="border-border bg-background hidden flex-col overflow-hidden rounded-xl border lg:flex"
       >
         <div class="border-border bg-muted flex items-center justify-between border-b px-4 py-2 font-mono text-xs">
           <span class="flex items-center gap-1.5">
@@ -169,13 +169,13 @@ const siteData = JSON.stringify({
           </span>
           <span class="text-muted-foreground">最近收录</span>
         </div>
-        <ul class="divide-border divide-y">
+        <ul class="divide-border flex flex-1 flex-col divide-y">
           {
             newestTools.map(tool => (
-              <li>
+              <li class="flex flex-1">
                 <a
                   href={getRelativeLocaleUrl(locale, `tools/${tool.slug}`)}
-                  class="hover:bg-muted grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 px-4 py-2.5 transition-colors"
+                  class="hover:bg-muted grid flex-1 grid-cols-[minmax(0,1fr)_auto] content-center items-baseline gap-x-3 px-4 py-1.5 transition-colors"
                 >
                   <span class="truncate font-semibold">{tool.name}</span>
                   <span class="text-muted-foreground text-xs">{tool.section}</span>
