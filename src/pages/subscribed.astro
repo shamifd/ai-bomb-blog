@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+---
+
+<Layout
+  title={`还差一步：去邮箱确认订阅 | ${config.site.title}`}
+  description="订阅 ai_bomb 工具月报：去邮箱点确认信里的按钮，订阅才算完成。"
+>
+  <Header />
+  <Main pageTitle="还差一步：去邮箱确认" class="app-prose">
+    <p>
+      确认信已经发到你填的邮箱，标题是“请确认订阅 ai_bomb 工具月报”，发件人 <code>hi@aibomblab.com</code>。点信里的“确认订阅”按钮，订阅才算完成。
+    </p>
+    <p>几分钟内没收到的话：</p>
+    <ul>
+      <li>看一下垃圾邮件文件夹；QQ 邮箱还要看“其他文件夹”和“订阅邮件”。</li>
+      <li>把 <code>hi@aibomblab.com</code> 加进通讯录，以后的月报就不会被拦。</li>
+      <li>邮箱填错了，回到原来的页面重新填一次就行。</li>
+    </ul>
+    <p>确认之后会跳到<a href="/stack/">武器库</a>，所有收录工具的价格和直达入口都在那里。</p>
+  </Main>
+  <Footer />
+</Layout>

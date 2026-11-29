@@ -4,11 +4,14 @@
 // here; use `post` to skip some posts. This file is yours: AstroPaper
 // never changes it after release.
 import type { CollectionEntry } from "astro:content";
+import Subscribe from "@/components/Subscribe.astro";
 
 type Props = {
   post: CollectionEntry<"posts">;
 };
 ---
+
+<Subscribe formId="10257535" class="mt-8" />
 
 <aside
   class="border-border text-muted-foreground mt-8 rounded-md border px-4 py-3 text-sm leading-relaxed"
