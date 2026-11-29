@@ -1,0 +1,102 @@
+---
+// 系列导航：variant="top" 文首一行提示，variant="full" 文末完整目录
+import { seriesOf } from "@/data/series";
+
+type Props = { postId: string; variant: "top" | "full" };
+const { postId, variant } = Astro.props;
+const found = seriesOf(postId);
+const series = found?.series;
+const current = found?.index ?? -1;
+const total = series?.items.length ?? 0;
+const anchor = series ? `series-${series.id}` : "";
+---
+
+{
+  series && variant === "top" && (
+    <p
+      class="not-prose border-border text-muted-foreground mb-6 rounded-lg border border-dashed px-4 py-2.5 text-sm"
+      data-pagefind-ignore
+    >
+      <span class="text-foreground font-semibold">「{series.name}」</span>
+      {current >= 0 ? `系列第 ${current + 1} 篇／共 ${total} 篇` : "系列番外"}
+      <a href={`#${anchor}`} class="text-accent ms-2 hover:underline">
+        看全部 ↓
+      </a>
+    </p>
+  )
+}
+
+{
+  series && variant === "full" && (
+    <nav
+      id={anchor}
+      aria-label={`${series.name}系列目录`}
+      class="border-border mt-10 scroll-mt-20 rounded-xl border px-5 py-4"
+      data-pagefind-ignore
+    >
+      <p class="font-semibold">「{series.name}」系列</p>
+      <p class="text-muted-foreground mt-0.5 text-sm">{series.blurb}</p>
+      <ol class="mt-3 space-y-2 text-[0.95rem]">
+        {series.items.map((item, i) => {
+          const isCurrent = i === current;
+          const href = item.slug ? `/posts/${item.slug}/` : item.wechat;
+          return (
+            <li class="flex gap-2.5">
+              <span
+                class:list={[
+                  "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
+                  isCurrent
+                    ? "bg-brand text-brand-foreground"
+                    : "bg-muted text-muted-foreground",
+                ]}
+              >
+                {i + 1}
+              </span>
+              <span class="min-w-0">
+                {isCurrent ? (
+                  <span class="font-semibold">
+                    {item.step}
+                    <span class="text-muted-foreground ms-1.5 text-xs font-normal">
+                      （本篇）
+                    </span>
+                  </span>
+                ) : href ? (
+                  <a
+                    href={href}
+                    class="hover:text-accent underline decoration-dashed underline-offset-4"
+                    {...(item.wechat && !item.slug
+                      ? { target: "_blank", rel: "noopener" }
+                      : {})}
+                  >
+                    {item.step}
+                  </a>
+                ) : (
+                  <span class="text-muted-foreground">{item.step}</span>
+                )}
+                {!item.slug && (
+                  <span class="text-muted-foreground ms-1.5 text-xs">
+                    {item.wechat ? "公众号文章" : "即将发布"}
+                  </span>
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      {series.extra && (
+        <p class="border-border mt-3 border-t border-dashed pt-3 text-sm">
+          {series.extra.slug === postId ? (
+            <span class="font-semibold">{series.extra.label}（本篇）</span>
+          ) : (
+            <a
+              href={`/posts/${series.extra.slug}/`}
+              class="hover:text-accent underline decoration-dashed underline-offset-4"
+            >
+              {series.extra.label}
+            </a>
+          )}
+        </p>
+      )}
+    </nav>
+  )
+}

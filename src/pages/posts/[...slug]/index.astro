@@ -19,6 +19,7 @@ import PostEnd from "@/custom/PostEnd.astro";
 import QuickFacts from "@/components/post/QuickFacts.astro";
 import PostCta from "@/components/post/PostCta.astro";
 import FaqSection from "@/components/post/FaqSection.astro";
+import SeriesNav from "@/components/post/SeriesNav.astro";
 import { sectionOf } from "@/data/sections";
 import config from "@/config";
 
@@ -163,10 +164,13 @@ const ogImage = ogImageUrl
           "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
         ]}
       >
+        <SeriesNav postId={post.id} variant="top" />
         <QuickFacts tool={post.data.tool} />
         <Content />
       </article>
     </div>
+
+    <SeriesNav postId={post.id} variant="full" />
 
     <FaqSection faq={post.data.faq} />
 

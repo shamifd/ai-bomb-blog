@@ -1,0 +1,52 @@
+// 文章系列：按阅读顺序排，不按发布时间。
+// 每篇三选一：slug（独立站文章 id）/ wechat（只在公众号发过）/ 都不填（即将发布）。
+export type SeriesItem = {
+  /** 这一篇在流程里解决什么，导航里显示的短标题 */
+  step: string;
+  slug?: string;
+  wechat?: string;
+};
+
+export type Series = {
+  id: string;
+  name: string;
+  blurb: string;
+  items: SeriesItem[];
+  /** 系列外的延伸阅读（如多工具串联篇），挂在导航末尾 */
+  extra?: { label: string; slug: string };
+};
+
+export const SERIES: Series[] = [
+  {
+    id: "cold-email",
+    name: "外贸开发信全流程",
+    blurb: "从找到买家邮箱，到信进收件箱、拿到回复",
+    items: [
+      { step: "按官网域名批量找采购邮箱", slug: "snov-io-email-finder" },
+      {
+        step: "用浏览器插件锁定具体采购负责人",
+        wechat: "https://mp.weixin.qq.com/s/Z117wP6qFs_oJw82FsPWcA",
+      },
+      {
+        step: "邮件 + 领英双通道：进阶功能总览",
+        wechat: "https://mp.weixin.qq.com/s/7Ju8VmHHMFSws1fjA9noFg",
+      },
+      { step: "零回复先查送达：预热与域名体检", slug: "snov-io-email-warmup" },
+      { step: "领英多账号轮换外联" },
+      { step: "开发信里插一客一页报价页（联动 GenPage）" },
+    ],
+    extra: {
+      label: "番外：4 款工具串起一人外贸获客流程",
+      slug: "b2b-foreign-trade-ai-workflow",
+    },
+  },
+];
+
+export const seriesOf = (postId: string) => {
+  for (const s of SERIES) {
+    const index = s.items.findIndex(i => i.slug === postId);
+    if (index >= 0) return { series: s, index };
+    if (s.extra?.slug === postId) return { series: s, index: -1 };
+  }
+  return undefined;
+};
