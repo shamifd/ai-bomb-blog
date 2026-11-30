@@ -1,9 +1,9 @@
 ---
-title: "实测插件 Trendtrack：3秒扒光同行 Shopify 流量与广告"
+title: "Trendtrack看同行Shopify流量与广告"
 tool: "Trendtrack"
 author: "ai_bomb"
 pubDatetime: 2026-11-27T06:00:00.000Z
-description: "每天拍脑袋猜爆款、硬砸广告却不见转化？实测海外独立站圈疯传的浏览器插件 Trendtrack：打开任意 Shopify 竞品网站，秒看月访问量、热销单品、安装插件及在投 Meta 广告。"
+description: "打开任意一家 Shopify 竞品店，用免费浏览器插件 Trendtrack 看它的月访问量、热销单品、安装的插件和在投的 Meta 广告，再判断哪些值得跟、什么时候才需要升级付费版。"
 tags:
   - 独立站与GEO
 faq:

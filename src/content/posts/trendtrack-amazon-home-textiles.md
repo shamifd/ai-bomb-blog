@@ -19,7 +19,7 @@ faq:
 
 亚马逊后台本身提供了不少选品与消费者洞察工具，先把这些官方功能用透，能解决很大一部分站内判断；但它们记录的都是**站内已经发生的搜索、购买和退货抱怨**。那些正在海外独立站兴起、还没铺满亚马逊的卖点，往往先出现在 DTC 家居品牌的 Shopify 店铺和 Meta 广告里。用 [Trendtrack](https://trendtrack.io?fpr=samuel-106640&sub_id=blog_body) 查看这类站外信号，补的就是这一块时间差。
 
-> 插件的安装和面板功能，Trendtrack 首篇[《实测插件 Trendtrack：3秒扒光同行 Shopify 流量与广告》](/posts/trendtrack-shopify-spy/)已经讲过，这篇不重复，篇幅放在“看到的东西怎么变成选品和文案判断”。
+> 插件的安装和面板功能，Trendtrack 首篇[《Trendtrack看同行Shopify流量与广告》](/posts/trendtrack-shopify-spy/)已经讲过，这篇不重复，篇幅放在“看到的东西怎么变成选品和文案判断”。
 
 ## 一、 先看亚马逊后台已有功能能解决什么，缺什么
 
