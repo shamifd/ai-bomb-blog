@@ -8,6 +8,7 @@ import Footer from "@/components/Footer.astro";
 import Subscribe from "@/components/Subscribe.astro";
 import { SECTIONS } from "@/data/sections";
 import { TOOL_LIST, trackedUrl } from "@/data/tools";
+import { PLATFORMS } from "@/data/platforms";
 import config from "@/config";
 
 const stack = await getEntry("pages", "stack");
@@ -26,6 +27,13 @@ const groups = SECTIONS.map(sec => ({
   ...sec,
   tools: TOOL_LIST.filter(t => t.section === sec.name),
 })).filter(g => g.tools.length > 0);
+
+// 平台按钮：只列有工具的平台；卡片上的平台按 PLATFORMS 顺序显示
+const platformGroups = PLATFORMS.map(p => ({
+  ...p,
+  count: TOOL_LIST.filter(t => t.platforms.includes(p.id)).length,
+})).filter(p => p.count > 0);
+const orderedPlatforms = (ids: string[]) => PLATFORMS.filter(p => ids.includes(p.id));
 ---
 
 <Layout
@@ -71,6 +79,39 @@ const groups = SECTIONS.map(sec => ({
       }
     </div>
 
+    <div
+      id="platform-filter"
+      role="group"
+      aria-label="按适用平台筛选"
+      class="mt-3 flex flex-wrap items-center gap-2"
+    >
+      <span class="text-muted-foreground me-1 text-sm">按平台</span>
+      <button
+        type="button"
+        data-platform="all"
+        aria-pressed="true"
+        class="filter-btn border-border rounded-full border px-3 py-1 text-sm font-medium"
+      >
+        全部平台
+      </button>
+      {
+        platformGroups.map(p => (
+          <button
+            type="button"
+            data-platform={p.id}
+            aria-pressed="false"
+            title={p.blurb}
+            class="filter-btn border-border rounded-full border px-3 py-1 text-sm font-medium"
+          >
+            {p.name} {p.count}
+          </button>
+        ))
+      }
+    </div>
+    <p id="filter-empty" hidden class="text-muted-foreground mt-8 text-sm">
+      这个环节里暂时没有适用该平台的工具，换一个组合看看。
+    </p>
+
     {
       groups.map(g => (
         <section data-section={g.name} class="stack-group mt-10">
@@ -78,13 +119,21 @@ const groups = SECTIONS.map(sec => ({
           <p class="text-muted-foreground mt-1 text-sm">{g.blurb}</p>
           <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {g.tools.map(t => (
-              <li class="border-border bg-background flex flex-col rounded-xl border p-4">
+              <li
+                class="stack-card border-border bg-background flex flex-col rounded-xl border p-4"
+                data-platforms={t.platforms.join(" ")}
+              >
                 <a
                   href={`/tools/${t.slug}/`}
                   class="decoration-brand self-start text-lg font-semibold decoration-[3px] underline-offset-4 hover:underline"
                 >
                   {t.name}
                 </a>
+                <ul class="mt-1.5 flex flex-wrap gap-1.5" aria-label="适用平台">
+                  {orderedPlatforms(t.platforms).map(p => (
+                    <li class="bg-muted text-muted-foreground rounded px-1.5 py-0.5 text-xs">{p.name}</li>
+                  ))}
+                </ul>
                 <p class="mt-1 text-sm leading-relaxed">{t.pain}</p>
                 <dl class="text-muted-foreground mt-3 grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-sm">
                   <dt class="whitespace-nowrap">适合谁</dt>
@@ -149,15 +198,52 @@ const groups = SECTIONS.map(sec => ({
 <script>
   function setupStackFilter() {
     const box = document.getElementById("stack-filter");
-    if (!box || box.dataset.ready) return;
+    const pbox = document.getElementById("platform-filter");
+    if (!box || !pbox || box.dataset.ready) return;
     box.dataset.ready = "1";
-    const buttons = [...box.querySelectorAll<HTMLButtonElement>(".filter-btn")];
+    const secButtons = [...box.querySelectorAll<HTMLButtonElement>(".filter-btn")];
+    const platButtons = [...pbox.querySelectorAll<HTMLButtonElement>(".filter-btn")];
     const groups = [...document.querySelectorAll<HTMLElement>(".stack-group")];
-    const apply = (key: string) => {
-      buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === key)));
-      groups.forEach(g => (g.hidden = key !== "all" && g.dataset.section !== key));
+    const empty = document.getElementById("filter-empty");
+    const valid = new Set(platButtons.map(b => b.dataset.platform));
+    let section = "all";
+    let platform = new URLSearchParams(location.search).get("platform") ?? "all";
+    if (!valid.has(platform)) platform = "all";
+
+    const apply = () => {
+      secButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === section)));
+      platButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.platform === platform)));
+      let shown = 0;
+      groups.forEach(g => {
+        let n = 0;
+        g.querySelectorAll<HTMLElement>(".stack-card").forEach(c => {
+          const ok = platform === "all" || (c.dataset.platforms ?? "").split(" ").includes(platform);
+          c.hidden = !ok;
+          if (ok) n++;
+        });
+        g.hidden = (section !== "all" && g.dataset.section !== section) || n === 0;
+        if (!g.hidden) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+      const url = new URL(location.href);
+      if (platform === "all") url.searchParams.delete("platform");
+      else url.searchParams.set("platform", platform);
+      history.replaceState(history.state, "", url);
     };
-    buttons.forEach(b => b.addEventListener("click", () => apply(b.dataset.filter ?? "all")));
+
+    secButtons.forEach(b =>
+      b.addEventListener("click", () => {
+        section = b.dataset.filter ?? "all";
+        apply();
+      })
+    );
+    platButtons.forEach(b =>
+      b.addEventListener("click", () => {
+        platform = b.dataset.platform ?? "all";
+        apply();
+      })
+    );
+    apply();
   }
   // 页面切换脚本被拦截时也能用：先直接启动一次，再监听站内跳转
   setupStackFilter();

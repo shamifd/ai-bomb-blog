@@ -11,6 +11,7 @@ import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getPostUrl } from "@/utils/getPostPaths";
+import { PLATFORMS } from "@/data/platforms";
 import { TOOL_LIST, TOOLS } from "@/data/tools";
 import { slugifyStr } from "@/utils/slugify";
 import { SECTIONS, WORKFLOW_TAG } from "@/data/sections";
@@ -189,7 +190,23 @@ const siteData = JSON.stringify({
     </section>
 
     <section id="sections" aria-labelledby="sections-title" class="pb-4">
-      <h2 id="sections-title" class="text-xl font-semibold">按业务环节找工具</h2>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id="sections-title" class="text-xl font-semibold">按业务环节找工具</h2>
+        <p class="text-muted-foreground text-sm">
+          按平台找：
+          {PLATFORMS.filter(p => p.id !== "any" && TOOL_LIST.some(t => t.platforms.includes(p.id))).map((p, i) => (
+            <>
+              {i > 0 && " · "}
+              <a
+                href={getRelativeLocaleUrl(locale, "stack") + `?platform=${p.id}`}
+                class="text-foreground underline decoration-dashed underline-offset-4 hover:decoration-solid"
+              >
+                {p.name}
+              </a>
+            </>
+          ))}
+        </p>
+      </div>
       <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {
           sectionCards.map(sec => (
