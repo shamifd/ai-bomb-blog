@@ -13,6 +13,7 @@
     "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei",
     system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-google-sans-code), ui-monospace, Menlo, monospace;
+  --font-serif: var(--font-serif-sc), "Songti SC", "STSong", serif;
 }
 
 /* Light theme values：黄黑品牌色，与小红书头像一致 */

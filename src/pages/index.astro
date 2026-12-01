@@ -1,72 +1,79 @@
 ---
+// 首页：报刊式版面（日期行 → 报头 → 头条 → 两栏拆解列表 + 工具雷达 → 按环节/平台目录）
+// 参考与取舍见 jianzhi/work/2026-12-01_独立站版式参考/参考OHF-Daily.md
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconRss from "@/assets/icons/IconRss.svg";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
-import Card from "@/components/Card.astro";
-import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { PLATFORMS } from "@/data/platforms";
 import { TOOL_LIST, TOOLS } from "@/data/tools";
 import { slugifyStr } from "@/utils/slugify";
-import { SECTIONS, WORKFLOW_TAG } from "@/data/sections";
-import { useTranslations } from "@/i18n";
+import { SECTIONS, WORKFLOW_TAG, sectionOf } from "@/data/sections";
 import config from "@/config";
 
-const { posts: postsConfig } = config;
-
 const locale = Astro.currentLocale ?? config.site.lang;
-const t = useTranslations(locale);
+const url = (path: string) => getRelativeLocaleUrl(locale, path);
 
-const posts = await getCollection("posts");
-const sortedPosts = getSortedPosts(posts);
-const workflowPosts = sortedPosts.filter(({ data }) =>
-  data.tags.includes(WORKFLOW_TAG)
-);
-const recentPosts = sortedPosts.filter(
-  ({ data }) => !data.tags.includes(WORKFLOW_TAG)
-);
-const sectionCards = SECTIONS.map(sec => {
-  const list = sortedPosts.filter(({ data }) => data.tags.includes(sec.name));
-  const singleToolPosts = list.filter(({ data }) => !data.tags.includes(WORKFLOW_TAG));
-  return {
-    ...sec,
-    href: getRelativeLocaleUrl(locale, `tags/${slugifyStr(sec.name)}/`),
-    count: list.length,
-    tools: [
-      ...new Set(singleToolPosts.map(({ data }) => data.tool).filter(Boolean)),
-    ],
-  };
-});
-const latest = sortedPosts[0];
-const latestUrl = latest ? getPostUrl(latest.id, latest.filePath, locale) : "";
-const latestDate = latest
-  ? new Intl.DateTimeFormat("zh-CN", {
-      timeZone: config.site.timezone,
-      month: "2-digit",
-      day: "2-digit",
-    })
-      .format(new Date(latest.data.modDatetime ?? latest.data.pubDatetime))
-      .replace("/", "-")
-  : "";
-// 右侧速览卡：按工具首篇文章的发布时间倒序，取最近收录的 4 款
+const posts = getSortedPosts(await getCollection("posts"));
+type Post = (typeof posts)[number];
+
+const tz = config.site.timezone;
+const fmt = (d: Date, opts: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat("zh-CN", { timeZone: tz, ...opts }).format(d);
+const postDate = (p: Post) => new Date(p.data.modDatetime ?? p.data.pubDatetime);
+const shortDate = (d: Date) =>
+  fmt(d, { month: "numeric", day: "numeric" }).replace("/", "月") + "日";
+
+// 文中第一张截图，作头条配图
+const firstImage = (p: Post) => {
+  const m = p.body?.match(/!\[([^\]]*)\]\(([^)\s]+)\)/);
+  return m ? { alt: m[1], src: m[2] } : undefined;
+};
+
+// 栏目小字：环节 · 工具
+const kicker = (p: Post) =>
+  [sectionOf(p.data.tags) ?? (p.data.tags.includes(WORKFLOW_TAG) ? WORKFLOW_TAG : undefined), p.data.tool]
+    .filter(Boolean)
+    .join(" · ");
+
+// 头条：最近一篇有截图的文章
+const lead = posts.find(p => firstImage(p));
+const leadImg = lead ? firstImage(lead) : undefined;
+const leadTool = lead?.data.tool ? TOOLS[lead.data.tool] : undefined;
+const rest = posts.filter(p => p !== lead);
+const listPosts = rest.slice(0, 12);
+
+const updated = posts[0] ? postDate(posts[0]) : new Date();
+const dateline = fmt(updated, { year: "numeric", month: "long", day: "numeric", weekday: "long" });
+
+// 工具雷达：按工具首次出现的日期倒序
 const firstSeen = new Map<string, number>();
-for (const { data } of sortedPosts) {
-  if (!data.tool || !TOOLS[data.tool]) continue;
-  const t = new Date(data.pubDatetime).getTime();
-  const prev = firstSeen.get(data.tool);
-  if (prev === undefined || t < prev) firstSeen.set(data.tool, t);
+for (const p of posts) {
+  for (const name of (p.data.tool ?? "").split("×").map(s => s.trim())) {
+    if (!TOOLS[name]) continue;
+    const t = new Date(p.data.pubDatetime).getTime();
+    const prev = firstSeen.get(name);
+    if (prev === undefined || t < prev) firstSeen.set(name, t);
+  }
 }
-const newestTools = [...firstSeen.entries()]
+const radar = [...firstSeen.entries()]
   .sort((a, b) => b[1] - a[1])
-  .slice(0, 4)
-  .map(([name]) => TOOLS[name]);
-const homePath = getRelativeLocaleUrl(locale, "");
+  .slice(0, 8)
+  .map(([name, t]) => ({ tool: TOOLS[name], date: shortDate(new Date(t)) }));
+
+const sectionIndex = SECTIONS.map(sec => ({
+  name: sec.name,
+  href: url(`tags/${slugifyStr(sec.name)}/`),
+  count: posts.filter(p => p.data.tags.includes(sec.name)).length,
+}));
+const platformIndex = PLATFORMS.filter(
+  p => p.id !== "any" && TOOL_LIST.some(t => t.platforms.includes(p.id))
+);
+
+const homePath = url("");
 
 const siteData = JSON.stringify({
   "@context": "https://schema.org",
@@ -96,180 +103,137 @@ const siteData = JSON.stringify({
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={siteData} />
   </Fragment>
-  <Header />
+  <Header compactBrand />
   <main
     id="main-content"
     data-layout="index"
     data-home-path={homePath}
-    class="app-layout-wide my-1"
+    class="app-layout-wide"
   >
-    <section id="hero" class="relative pt-8 pb-8 sm:pt-10 sm:pb-10">
-      <div
-        aria-hidden="true"
-        class="hero-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
-      ></div>
-      <div class="relative lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-stretch lg:gap-12">
-      <div class="lg:flex lg:flex-col">
-        {
-          latest && (
-            <a
-              href={latestUrl}
-              class="text-accent flex max-w-full font-mono text-xs hover:underline sm:text-sm"
-            >
-              <span class="truncate">// 最近更新 {latestDate} · {latest.data.title}</span>
-            </a>
-          )
-        }
-        <h1 class="mt-3 text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
-          出海与高效率<br />AI 工作流拆解
-        </h1>
-        <p class="text-muted-foreground mt-4 max-w-2xl leading-relaxed sm:text-lg lg:mb-6">
-          追踪海外 AI SaaS 与跨境工具，每篇讲清工作流、成本算账和适用场景。
-        </p>
-        <dl class="border-border bg-background mt-6 inline-flex self-start lg:mt-auto gap-x-6 border-y py-2 pe-2 font-mono text-sm">
-          <div class="flex items-baseline gap-1">
-            <dt class="sr-only">收录工具</dt>
-            <dd class="text-foreground font-semibold">{TOOL_LIST.length}</dd>
-            <span class="text-muted-foreground">款工具</span>
-          </div>
-          <div class="flex items-baseline gap-1">
-            <dt class="sr-only">文章</dt>
-            <dd class="text-foreground font-semibold">{sortedPosts.length}</dd>
-            <span class="text-muted-foreground">篇拆解</span>
-          </div>
-          <div class="flex items-baseline gap-1">
-            <dt class="sr-only">业务环节</dt>
-            <dd class="text-foreground font-semibold">{SECTIONS.length}</dd>
-            <span class="text-muted-foreground">个环节</span>
-          </div>
-        </dl>
-        <div class="mt-6 lg:hidden">
-          <a
-            href={getRelativeLocaleUrl(locale, "stack")}
-            class="bg-brand text-brand-foreground inline-block rounded-lg px-4 py-2 font-semibold transition-transform duration-150 hover:-translate-y-0.5"
-          >
-            进 AI 武器库 →
-          </a>
-        </div>
-      </div>
-      <aside
-        aria-label="AI 武器库速览"
-        class="border-border bg-background hidden flex-col overflow-hidden rounded-xl border lg:flex"
-      >
-        <div class="border-border bg-muted flex items-center justify-between border-b px-4 py-2 font-mono text-xs">
-          <span class="flex items-center gap-1.5">
-            <span class="bg-brand size-2 rounded-full"></span>
-            <span class="font-semibold">AI 武器库</span>
-          </span>
-          <span class="text-muted-foreground">最近收录</span>
-        </div>
-        <ul class="divide-border flex flex-1 flex-col divide-y">
-          {
-            newestTools.map(tool => (
-              <li class="flex flex-1">
-                <a
-                  href={getRelativeLocaleUrl(locale, `tools/${tool.slug}`)}
-                  class="hover:bg-muted grid flex-1 grid-cols-[minmax(0,1fr)_auto] content-center items-baseline gap-x-3 px-4 py-1.5 transition-colors"
-                >
-                  <span class="truncate font-semibold">{tool.name}</span>
-                  <span class="text-muted-foreground text-xs">{tool.section}</span>
-                  <span class="text-muted-foreground col-span-2 truncate font-mono text-xs">{tool.price.split(/[（(]/)[0].trim()}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        <a
-          href={getRelativeLocaleUrl(locale, "stack")}
-          class="border-border text-accent block border-t px-4 py-2 font-mono text-xs hover:underline"
-        >
-          查看全部工具 →
-        </a>
-      </aside>
-      </div>
-    </section>
+    <!-- 日期行 -->
+    <div class="border-foreground/80 text-muted-foreground mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y py-1.5 text-xs tracking-wide">
+      <span>{dateline} 更新</span>
+      <span class="hidden sm:inline">出海 AI 工具 · 工作流拆解 · 成本账</span>
+      <span class="flex gap-3">
+        <a href={url("stack")} class="hover:text-foreground underline-offset-4 hover:underline">AI 武器库</a>
+        <a href={url("archives")} class="hover:text-foreground underline-offset-4 hover:underline">归档</a>
+        <a href="/rss.xml" class="hover:text-foreground underline-offset-4 hover:underline">RSS</a>
+      </span>
+    </div>
 
-    <section id="sections" aria-labelledby="sections-title" class="pb-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="sections-title" class="text-xl font-semibold">按业务环节找工具</h2>
-        <p class="text-muted-foreground text-sm">
-          按平台找：
-          {PLATFORMS.filter(p => p.id !== "any" && TOOL_LIST.some(t => t.platforms.includes(p.id))).map((p, i) => (
-            <>
-              {i > 0 && " · "}
-              <a
-                href={getRelativeLocaleUrl(locale, "stack") + `?platform=${p.id}`}
-                class="text-foreground underline decoration-dashed underline-offset-4 hover:decoration-solid"
-              >
-                {p.name}
-              </a>
-            </>
-          ))}
-        </p>
-      </div>
-      <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          sectionCards.map(sec => (
-            <li>
-              <a
-                href={sec.href}
-                class="group border-border bg-background flex h-full flex-col rounded-xl border px-4 py-3 transition-[border-color,transform] duration-150 hover:border-foreground/60 hover:-translate-y-0.5"
-              >
-                <span class="flex items-baseline justify-between gap-2">
-                  <span class="decoration-brand text-lg font-semibold decoration-[3px] underline-offset-4 group-hover:underline">
-                    {sec.name}
-                  </span>
-                  <span class="text-muted-foreground text-sm">{sec.count} 篇</span>
-                </span>
-                <span class="text-muted-foreground mt-1 text-sm">{sec.blurb}</span>
-                {sec.tools.length > 0 && (
-                  <span class="mt-2 text-sm font-medium">{sec.tools.join(" · ")}</span>
-                )}
-              </a>
-            </li>
-          ))
-        }
-        {
-          workflowPosts.length > 0 && (
-            <li>
-              <a
-                href={getRelativeLocaleUrl(locale, `tags/${slugifyStr(WORKFLOW_TAG)}/`)}
-                class="group border-border border-s-brand bg-background flex h-full flex-col rounded-xl border border-s-4 px-4 py-3 transition-[border-color,transform] duration-150 hover:border-foreground/60 hover:border-s-brand hover:-translate-y-0.5"
-              >
-                <span class="flex items-baseline justify-between gap-2">
-                  <span class="decoration-brand text-lg font-semibold decoration-[3px] underline-offset-4 group-hover:underline">
-                    {WORKFLOW_TAG}
-                  </span>
-                  <span class="text-muted-foreground text-sm">{workflowPosts.length} 篇</span>
-                </span>
-                <span class="text-muted-foreground mt-1 text-sm">把几款工具接成一条完整业务流程</span>
-                <span class="mt-2 line-clamp-1 text-sm font-medium">{workflowPosts[0].data.title}</span>
-              </a>
-            </li>
-          )
-        }
-      </ul>
-    </section>
+    <!-- 报头 -->
+    <header class="pt-6 pb-4 text-center sm:pt-8">
+      <h1 class="font-serif flex items-center justify-center gap-2.5 text-[2.6rem] leading-none font-black tracking-tight whitespace-nowrap sm:gap-4 sm:text-7xl">
+        <img src="/logo-64.png" alt="" width="64" height="64" class="size-9 rounded-full sm:size-16" />
+        ai_bomb Lab
+      </h1>
+    </header>
+    <div class="border-foreground/80 text-muted-foreground flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t py-1.5 text-xs tracking-wide">
+      <span>出海 AI 工具的工作流拆解、成本账与适用场景</span>
+      <span>收录 {TOOL_LIST.length} 款工具 · {posts.length} 篇拆解</span>
+    </div>
+    <div class="border-foreground/80 border-t-[3px] border-double"></div>
 
+    <!-- 头条 -->
     {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-10 pb-2">
-          <h2 class="text-xl font-semibold">{t.home.recentPosts}</h2>
-          <ul class="grid gap-x-4 md:grid-cols-2 [&>li]:my-2">
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
+      lead && (
+        <article class="border-border grid gap-6 border-b py-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-10">
+          {leadImg && (
+            <figure class="order-last md:order-first">
+              <a href={getPostUrl(lead.id, lead.filePath, locale)} class="border-border bg-muted block overflow-hidden border">
+                <img src={leadImg.src} alt={leadImg.alt} loading="eager" class="block w-full" />
+              </a>
+              <figcaption class="text-muted-foreground mt-2 text-xs leading-relaxed">{leadImg.alt}</figcaption>
+            </figure>
+          )}
+          <div>
+            <p class="text-accent text-xs font-semibold tracking-widest">{kicker(lead)}</p>
+            <h2 class="font-serif mt-3 text-3xl leading-tight font-black sm:text-4xl lg:text-[2.75rem]">
+              <a href={getPostUrl(lead.id, lead.filePath, locale)} class="decoration-brand decoration-[3px] underline-offset-[6px] hover:underline">
+                {lead.data.title}
+              </a>
+            </h2>
+            <p class="text-muted-foreground mt-4 text-base leading-relaxed sm:text-lg">{lead.data.description}</p>
+            <p class="text-muted-foreground mt-4 text-xs">
+              {shortDate(postDate(lead))}
+              {leadTool?.price && <span> · {leadTool.name} {leadTool.price}</span>}
+            </p>
+          </div>
+        </article>
       )
     }
 
-    <div class="my-8 text-center font-medium">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-        {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
+    <!-- 拆解列表 + 工具雷达 -->
+    <div class="grid gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      <section aria-labelledby="latest-title">
+        <div class="flex items-baseline justify-between">
+          <h2 id="latest-title" class="font-serif text-2xl font-black">最新拆解</h2>
+          <a href={url("posts")} class="text-muted-foreground hover:text-foreground text-xs underline-offset-4 hover:underline">全部 {posts.length} 篇</a>
+        </div>
+        <ol class="mt-4 md:columns-2 md:gap-10 md:[column-rule:1px_solid_var(--border)]">
+          {
+            listPosts.map(p => (
+              <li class="border-border break-inside-avoid border-t py-4 first:border-t-0 first:pt-0">
+                <p class="text-accent text-xs font-semibold tracking-wider">{kicker(p)}</p>
+                <h3 class="font-serif mt-1.5 text-lg leading-snug font-semibold">
+                  <a href={getPostUrl(p.id, p.filePath, locale)} class="decoration-brand decoration-2 underline-offset-4 hover:underline">
+                    {p.data.title}
+                  </a>
+                </h3>
+                <p class="text-muted-foreground mt-1.5 text-sm leading-relaxed">{p.data.description}</p>
+                <p class="text-muted-foreground mt-1.5 text-xs">{shortDate(postDate(p))}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <aside aria-labelledby="radar-title" class="self-start">
+        <div class="border-foreground/80 border p-4">
+          <h2 id="radar-title" class="text-accent text-xs font-semibold tracking-widest">工具雷达</h2>
+          <p class="font-serif mt-1 text-xl font-black">最近收录</p>
+          <ol class="mt-3">
+            {
+              radar.map(({ tool, date }) => (
+                <li class="border-brand mt-3 border-l-[3px] ps-3">
+                  <a href={url(`tools/${tool.slug}`)} class="group block">
+                    <span class="text-muted-foreground block text-[11px]">{date} · {tool.section}</span>
+                    <span class="block font-semibold group-hover:underline">{tool.name}</span>
+                    <span class="text-muted-foreground block text-xs">{tool.price.split(/[（(；;]/)[0].trim()}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="border-border mt-4 border-t pt-3 text-xs">
+            <a href={url("stack")} class="underline underline-offset-4">全部 {TOOL_LIST.length} 款工具的价格与免费额度</a>
+          </p>
+        </div>
+      </aside>
     </div>
+
+    <!-- 目录 -->
+    <nav aria-label="按环节和平台读" class="border-foreground/80 border-t-[3px] border-double py-5 text-sm leading-loose">
+      <p>
+        <span class="text-muted-foreground me-2 text-xs">按环节读</span>
+        {sectionIndex.map((s, i) => (
+          <>
+            {i > 0 && <span class="text-muted-foreground"> · </span>}
+            <a href={s.href} class="underline-offset-4 hover:underline">{s.name}</a>
+            <span class="text-muted-foreground text-xs"> {s.count}</span>
+          </>
+        ))}
+      </p>
+      <p>
+        <span class="text-muted-foreground me-2 text-xs">按平台找</span>
+        {platformIndex.map((p, i) => (
+          <>
+            {i > 0 && <span class="text-muted-foreground"> · </span>}
+            <a href={url("stack") + `?platform=${p.id}`} class="underline-offset-4 hover:underline">{p.name}</a>
+          </>
+        ))}
+      </p>
+    </nav>
   </main>
   <Footer />
 </Layout>

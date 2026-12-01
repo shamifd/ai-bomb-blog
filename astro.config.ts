@@ -70,6 +70,15 @@ export default defineConfig({
   },
   fonts: [
     {
+      // 首页标题用宋体：构建时下载并随站点发布，不依赖国内访问不稳的 Google Fonts
+      name: "Noto Serif SC",
+      cssVariable: "--font-serif-sc",
+      provider: fontProviders.google(),
+      fallbacks: ["Songti SC", "STSong", "serif"],
+      weights: [600, 900],
+      styles: ["normal"],
+    },
+    {
       name: "Google Sans Code",
       cssVariable: "--font-google-sans-code",
       provider: fontProviders.google(),
