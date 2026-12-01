@@ -19,7 +19,9 @@ const { tool } = Astro.props as { tool: Tool };
 const posts = getSortedPosts(await getCollection("posts"));
 
 // 主讲这款工具的文章，加上提到它的工作流串联篇
-const ownPosts = posts.filter(p => p.data.tool === tool.name);
+const ownPosts = posts.filter(p =>
+  (p.data.tool ?? "").split(" × ").map(s => s.trim()).includes(tool.name)
+);
 const workflowPosts = posts.filter(
   p =>
     p.data.tags.includes(WORKFLOW_TAG) &&
