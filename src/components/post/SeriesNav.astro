@@ -14,13 +14,13 @@ const anchor = series ? `series-${series.id}` : "";
 {
   series && variant === "top" && (
     <p
-      class="not-prose border-border text-muted-foreground mb-6 rounded-lg border border-dashed px-4 py-2.5 text-sm"
+      class="not-prose border-brand text-muted-foreground mb-6 border-l-[3px] py-1 ps-3 text-sm"
       data-pagefind-ignore
     >
       <span class="text-foreground font-semibold">「{series.name}」</span>
       {current >= 0 ? `系列第 ${current + 1} 篇／共 ${total} 篇` : "系列番外"}
       <a href={`#${anchor}`} class="text-accent ms-2 hover:underline">
-        看全部 ↓
+        看全部
       </a>
     </p>
   )
@@ -31,10 +31,10 @@ const anchor = series ? `series-${series.id}` : "";
     <nav
       id={anchor}
       aria-label={`${series.name}系列目录`}
-      class="border-border mt-10 scroll-mt-20 rounded-xl border px-5 py-4"
+      class="border-foreground/80 mt-10 scroll-mt-20 border-y-2 py-4"
       data-pagefind-ignore
     >
-      <p class="font-semibold">「{series.name}」系列</p>
+      <p class="font-serif text-lg font-black">「{series.name}」系列</p>
       <p class="text-muted-foreground mt-0.5 text-sm">{series.blurb}</p>
       <ol class="mt-3 space-y-2 text-[0.95rem]">
         {series.items.map((item, i) => {
@@ -44,10 +44,10 @@ const anchor = series ? `series-${series.id}` : "";
             <li class="flex gap-2.5">
               <span
                 class:list={[
-                  "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
+                  "mt-0.5 w-5 shrink-0 text-end text-sm font-semibold tabular-nums",
                   isCurrent
-                    ? "bg-brand text-brand-foreground"
-                    : "bg-muted text-muted-foreground",
+                    ? "text-accent"
+                    : "text-muted-foreground",
                 ]}
               >
                 {i + 1}

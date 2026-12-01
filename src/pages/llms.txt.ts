@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
   const body = [
     `# ${config.site.title}`,
     "",
-    `> ${config.site.description}。面向中国跨境电商卖家、B2B 外贸团队和出海内容创作者，按真实业务场景拆解海外 AI SaaS 工具的用法、成本和适用边界。`,
+    `> ${config.site.description}。面向中国跨境电商卖家、B2B 外贸团队和出海内容创作者，按真实业务场景测评海外 AI SaaS 工具的用法、成本和适用边界。`,
     "",
     "所有文章为中文。每篇围绕一个工具或一条工作流，包含上手步骤截图、价格与免费额度、和人工方案的成本对比，以及不适合的情况。部分链接为联盟推广链接。",
     "",

@@ -1,11 +1,11 @@
 ---
 title: "About | 关于 ai_bomb"
-description: "ai_bomb Lab：海外 AI 工具的工作流拆解、成本算账与适用场景。"
+description: "ai_bomb Lab：海外 AI 工具测评：工作流、成本账与适用场景。"
 ---
 
 **ai_bomb 出海实测库（aibomblab.com）** 是一家专注于海外高效率 AI SaaS 工具实战测评与跨境出海自动化工作流的独立科技媒体。
 
-我们坚持“真实上手实测、拒绝云评测”的原则，长期服务于中国跨境电商卖家（Shopify / Amazon / TikTok Shop）、B2B 外贸企业、独立创作者及科研办公人群，提供第一手的工具对比、工作流拆解与合规避坑指南。
+我们坚持“真实上手实测、拒绝云评测”的原则，长期服务于中国跨境电商卖家（Shopify / Amazon / TikTok Shop）、B2B 外贸企业、独立创作者及科研办公人群，提供第一手的工具对比、工作流测评与合规避坑指南。
 
 ### 同步更新矩阵
 * **独立内容基地**：[https://aibomblab.com](https://aibomblab.com)

@@ -13,8 +13,14 @@
       @apply text-foreground mb-3;
     }
 
+    h1,
+    h2,
     h3 {
-      @apply italic;
+      @apply font-serif font-black;
+    }
+
+    h2 {
+      @apply border-foreground/80 border-t pt-4;
     }
 
     p,
@@ -55,8 +61,16 @@
       }
     }
 
+    figure {
+      @apply my-7;
+    }
+
+    figure img {
+      @apply my-0;
+    }
+
     figcaption {
-      @apply opacity-75;
+      @apply text-muted-foreground mt-2 text-center text-xs leading-relaxed;
     }
 
     table {
@@ -102,7 +116,7 @@
     }
 
     blockquote {
-      @apply border-s-accent/80 wrap-break-word opacity-80;
+      @apply border-s-brand wrap-break-word not-italic opacity-80;
     }
 
     details:not(.callout) {

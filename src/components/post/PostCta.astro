@@ -18,12 +18,12 @@ const section = sectionOf(post.data.tags);
 <section data-pagefind-ignore class="mt-10">
   {
     tool && (
-      <div class="bg-foreground text-background flex flex-col gap-3 rounded-xl px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <div class="border-foreground/80 flex flex-col gap-3 border-y-[3px] border-double py-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p class="text-lg font-semibold">
-            想自己试试 <span class="text-brand">{tool.name}</span>？
+          <p class="font-serif text-xl font-black">
+            自己试试 {tool.name}
           </p>
-          <p class="mt-1 text-sm opacity-80">
+          <p class="text-muted-foreground mt-1 text-sm">
             {tool.free}
             {tool.price && `；${tool.price}`}
           </p>
@@ -32,9 +32,9 @@ const section = sectionOf(post.data.tags);
           href={trackedUrl(tool, "cta")}
           target="_blank"
           rel="sponsored nofollow noopener"
-          class="bg-brand text-brand-foreground inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-90"
+          class="bg-brand text-brand-foreground inline-flex shrink-0 items-center justify-center rounded-sm px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-90"
         >
-          {tool.ctaLabel} →
+          {tool.ctaLabel}
         </a>
       </div>
     )
@@ -43,7 +43,7 @@ const section = sectionOf(post.data.tags);
   {
     related.length > 0 && (
       <div class="mt-8">
-        <h2 class="text-lg font-semibold">同属「{section}」的工具</h2>
+        <h2 class="font-serif border-foreground/80 border-b pb-2 text-xl font-black">同属「{section}」的测评</h2>
         <ul>
           {related.map(p => (
             <Card variant="h3" {...p} />

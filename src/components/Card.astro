@@ -1,8 +1,9 @@
 ---
+// 文章列表条目：栏目小字 → 宋体标题 → 完整导语 → 日期，条目之间细线分隔，不加框
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
-import { sectionOf } from "@/data/sections";
+import { sectionOf, WORKFLOW_TAG } from "@/data/sections";
 import Datetime from "./Datetime.astro";
 
 type Props = {
@@ -12,38 +13,25 @@ type Props = {
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
 const { title, description, tool, tags, ...props } = data;
-const section = sectionOf(tags);
+const section = sectionOf(tags) ?? (tags.includes(WORKFLOW_TAG) ? WORKFLOW_TAG : undefined);
+const kicker = [section, tool].filter(Boolean).join(" · ");
 ---
 
-<li class="my-4">
+<li class="border-border border-t py-5 first:border-t-0">
   <a
     href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "group border-border bg-background block rounded-xl border px-5 py-4",
-      "transition-[border-color,transform] duration-150",
-      "hover:border-foreground/60 hover:-translate-y-0.5",
-      "focus-visible:outline-2 focus-visible:outline-dashed",
-    ]}
+    class="group block focus-visible:outline-2 focus-visible:outline-dashed"
   >
-    <div class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-      {
-        tool && (
-          <span class="bg-brand text-brand-foreground rounded px-2 py-0.5 font-semibold">
-            {tool}
-          </span>
-        )
-      }
-      {section && <span class="text-muted-foreground">{section}</span>}
-      <Datetime {...props} size="sm" class="text-muted-foreground ms-auto [&_svg]:hidden" />
-    </div>
+    {kicker && <p class="text-accent text-xs font-semibold tracking-wider">{kicker}</p>}
     <Heading
       transition:name={toTransitionName(id)}
-      class="line-clamp-2 text-lg leading-snug font-semibold decoration-brand decoration-[3px] underline-offset-4 group-hover:underline"
+      class="font-serif mt-1.5 text-lg leading-snug font-semibold decoration-brand decoration-2 underline-offset-4 group-hover:underline sm:text-xl"
     >
       {title}
     </Heading>
-    <p class="text-muted-foreground mt-1.5 line-clamp-2 leading-relaxed">
+    <p class="text-muted-foreground mt-1.5 text-[0.95rem] leading-relaxed">
       {description}
     </p>
+    <Datetime {...props} size="sm" class="text-muted-foreground mt-1.5 [&_svg]:hidden" />
   </a>
 </li>

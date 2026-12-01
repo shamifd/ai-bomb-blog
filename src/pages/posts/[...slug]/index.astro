@@ -20,7 +20,7 @@ import QuickFacts from "@/components/post/QuickFacts.astro";
 import PostCta from "@/components/post/PostCta.astro";
 import FaqSection from "@/components/post/FaqSection.astro";
 import SeriesNav from "@/components/post/SeriesNav.astro";
-import { sectionOf } from "@/data/sections";
+import { sectionOf, WORKFLOW_TAG } from "@/data/sections";
 import config from "@/config";
 
 export async function getStaticPaths() {
@@ -68,6 +68,12 @@ type Props = {
 const { post, prevPost, nextPost } = Astro.props;
 
 const postSection = sectionOf(post.data.tags);
+const postKicker = [
+  postSection ?? (post.data.tags.includes(WORKFLOW_TAG) ? WORKFLOW_TAG : undefined),
+  post.data.tool,
+]
+  .filter(Boolean)
+  .join(" · ");
 const relatedPosts = postSection
   ? getSortedPosts(await getCollection("posts"))
       .filter(p => p.id !== post.id && p.data.tags.includes(postSection))
@@ -133,14 +139,18 @@ const ogImage = ogImageUrl
     class:list={["app-layout", { "mt-8": !config.features.showBackButton }]}
     data-pagefind-body
   >
+    {postKicker && (
+      <p class="text-accent mt-2 text-xs font-semibold tracking-widest">{postKicker}</p>
+    )}
     <h1
       style={{ viewTransitionName: toTransitionName(post.id) }}
-      class="inline-block text-2xl leading-snug font-bold sm:text-3xl"
+      class="font-serif mt-2 text-3xl leading-tight font-black sm:text-4xl"
     >
       {title}
     </h1>
+    <p class="text-muted-foreground mt-4 text-base leading-relaxed sm:text-lg">{description}</p>
 
-    <div class="my-2 flex items-center gap-2">
+    <div class="border-foreground/80 mt-4 flex items-center gap-2 border-b pb-3 [&_svg]:hidden">
       <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
       <span
         aria-hidden="true"
@@ -154,7 +164,7 @@ const ogImage = ogImageUrl
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
 
-    <div class="post-body mt-8">
+    <div class="post-body mt-6">
       <PostToc headings={tocHeadings} />
       <article
         id="article"

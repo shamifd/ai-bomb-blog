@@ -20,43 +20,37 @@ const rows = tool
   tool && (
     <aside
       aria-label={`${tool.name} 速览`}
-      class="not-prose border-border bg-background mb-8 rounded-xl border"
+      class="not-prose border-foreground/80 mb-8 border-y-2"
       data-pagefind-ignore
     >
-      <div class="border-border flex items-center justify-between gap-3 border-b px-4 py-2.5">
-        <span class="text-sm font-semibold">
+      <div class="border-border flex items-center justify-between gap-3 border-b py-2">
+        <span class="text-accent text-xs font-semibold tracking-widest">
+          速览 ·{" "}
           {linkName ? (
-            <a
-              href={`/tools/${tool.slug}/`}
-              class="bg-brand text-brand-foreground me-2 rounded px-2 py-0.5 hover:underline"
-            >
+            <a href={`/tools/${tool.slug}/`} class="underline-offset-4 hover:underline">
               {tool.name}
             </a>
           ) : (
-            <span class="bg-brand text-brand-foreground me-2 rounded px-2 py-0.5">
-              {tool.name}
-            </span>
+            <span>{tool.name}</span>
           )}
-          速览
         </span>
       </div>
-      <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 px-4 py-3 text-[0.95rem] leading-relaxed">
+      <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 py-3 text-[0.95rem] leading-relaxed">
         {rows.map(([k, v]) => (
           <>
             <dt class="text-muted-foreground whitespace-nowrap">{k}</dt>
-            <dd>{v}</dd>
+            <dd class="text-foreground">{v}</dd>
           </>
         ))}
       </dl>
-      <div class="px-4 pb-4">
+      <div class="border-border border-t py-3">
         <a
           href={trackedUrl(tool, placement)}
           target="_blank"
           rel="sponsored nofollow noopener"
-          class="bg-foreground text-background inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-85"
+          class="bg-foreground text-background inline-flex items-center rounded-sm px-3.5 py-1.5 text-sm font-semibold transition-opacity hover:opacity-85"
         >
           {tool.ctaLabel}
-          <span class="text-brand" aria-hidden="true">→</span>
         </a>
         <span class="text-muted-foreground ms-3 text-xs">联盟推广链接，价格不变</span>
       </div>

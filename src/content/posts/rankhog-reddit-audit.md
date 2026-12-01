@@ -1,5 +1,5 @@
 ---
-title: "Reddit发帖先过版规：Rankhog免费体检拆解"
+title: "Reddit发帖先过版规：Rankhog免费体检测评"
 tool: "Rankhog"
 author: "ai_bomb"
 pubDatetime: 2026-11-29T12:30:00+08:00

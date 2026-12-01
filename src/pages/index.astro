@@ -1,5 +1,5 @@
 ---
-// 首页：报刊式版面（日期行 → 报头 → 头条 → 两栏拆解列表 + 工具雷达 → 按环节/平台目录）
+// 首页：报刊式版面（日期行 → 报头 → 头条 → 两栏测评列表 + 工具雷达 → 按环节/平台目录）
 // 参考与取舍见 jianzhi/work/2026-12-01_独立站版式参考/参考OHF-Daily.md
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -113,7 +113,7 @@ const siteData = JSON.stringify({
     <!-- 日期行 -->
     <div class="border-foreground/80 text-muted-foreground mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y py-1.5 text-xs tracking-wide">
       <span>{dateline} 更新</span>
-      <span class="hidden sm:inline">出海 AI 工具 · 工作流拆解 · 成本账</span>
+      <span class="hidden sm:inline">出海 AI 工具测评 · 工作流 · 成本账</span>
       <span class="flex gap-3">
         <a href={url("stack")} class="hover:text-foreground underline-offset-4 hover:underline">AI 武器库</a>
         <a href={url("archives")} class="hover:text-foreground underline-offset-4 hover:underline">归档</a>
@@ -129,8 +129,8 @@ const siteData = JSON.stringify({
       </h1>
     </header>
     <div class="border-foreground/80 text-muted-foreground flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t py-1.5 text-xs tracking-wide">
-      <span>出海 AI 工具的工作流拆解、成本账与适用场景</span>
-      <span>收录 {TOOL_LIST.length} 款工具 · {posts.length} 篇拆解</span>
+      <span>出海 AI 工具测评：工作流、成本账与适用场景</span>
+      <span>收录 {TOOL_LIST.length} 款工具 · {posts.length} 篇测评</span>
     </div>
     <div class="border-foreground/80 border-t-[3px] border-double"></div>
 
@@ -163,11 +163,11 @@ const siteData = JSON.stringify({
       )
     }
 
-    <!-- 拆解列表 + 工具雷达 -->
+    <!-- 测评列表 + 工具雷达 -->
     <div class="grid gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
       <section aria-labelledby="latest-title">
         <div class="flex items-baseline justify-between">
-          <h2 id="latest-title" class="font-serif text-2xl font-black">最新拆解</h2>
+          <h2 id="latest-title" class="font-serif text-2xl font-black">最新测评</h2>
           <a href={url("posts")} class="text-muted-foreground hover:text-foreground text-xs underline-offset-4 hover:underline">全部 {posts.length} 篇</a>
         </div>
         <ol class="mt-4 md:columns-2 md:gap-10 md:[column-rule:1px_solid_var(--border)]">

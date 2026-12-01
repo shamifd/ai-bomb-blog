@@ -17,6 +17,7 @@ import {
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import { rehypeExternalLinks } from "./src/utils/rehypeExternalLinks";
+import { rehypeFigureCaption } from "./src/utils/rehypeFigureCaption";
 import {
   inlineTocDeprecation,
   rehypeInlineToc,
@@ -51,6 +52,7 @@ export default defineConfig({
         rehypeCallouts,
         rehypeTableWrapper,
         rehypeExternalLinks,
+        rehypeFigureCaption,
       ],
     }),
     shikiConfig: {
