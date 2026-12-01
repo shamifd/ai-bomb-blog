@@ -21,7 +21,8 @@ if (!stack) {
 
 const { Content } = await render(stack);
 const posts = await getCollection("posts");
-const postCount = (name: string) => posts.filter(p => p.data.tool === name).length;
+const postCount = (name: string) =>
+  posts.filter(p => (p.data.tool ?? "").split(" × ").map(s => s.trim()).includes(name)).length;
 
 const groups = SECTIONS.map(sec => ({
   ...sec,
