@@ -2,7 +2,7 @@
 title: "东南亚四国找买家：Alsona与Snov.io对照"
 tool: "Alsona × Snov.io"
 author: "ai_bomb"
-pubDatetime: 2026-12-02T10:40:00+08:00
+pubDatetime: 2026-12-02T10:23:00+08:00
 description: "Alsona 在新加坡、马来西亚、印尼、越南找出 35 家有动静的公司，一个邮箱都没给；拿其中 22 个官网域名去 Snov.io 查人、验邮箱，看四国各补上多少，算清两边用了多少额度。"
 tags:
   - 外贸获客
