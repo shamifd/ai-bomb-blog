@@ -15,19 +15,19 @@ faq:
     a: "按 Snov.io 官方说明，黄色是可能收得到信、但受对方域名设置影响无法完全确认，官方建议逐步加进活动、盯住退信。这次 6 个采购岗揭示出 5 个邮箱，4 个是黄色，发之前可以重验一次，同公司有绿色联系人的先发绿色的。"
 ---
 
-做新加坡、马来西亚、印尼、越南市场的中国外贸工厂和贸易商，找买家时常遇到同一个卡点：东南亚中小企业占比高，不少商家只在 Instagram、Facebook 或 Shopee 上开店，领英资料也不完整，直接套用欧美市场那套找大品牌采购的方法，往往跑不出多少有效线索。
+做新加坡、马来西亚、印尼、越南市场的中国外贸工厂和贸易商，找买家时常遇到同一个难处：东南亚中小企业占比高，不少商家只在 Instagram、Facebook 或 Shopee 上开店，领英资料也不完整，直接套用欧美市场那套找大品牌采购的方法，往往跑不出多少有效线索。
 
-在《[找海外买家先看卡在哪：查邮箱和盯招聘信号的分工](/posts/snov-vs-alsona-find-buyers/)》《[盯海外公司招聘信号：Alsona找正在扩张的买家](/posts/alsona-hiring-signals/)》《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》和《[家居外贸找海外买家，先筛扩招品牌再锁定采购本人](/posts/home-goods-buyers-alsona-snov/)》几篇里，已经分别拆过 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body_sea1) 和 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body_sea1) 的基础用法。这次把两款工具放到同一批东南亚公司上做对照：先让 Alsona 在新、马、印尼、越四国筛出有信号动静的公司，再把同一批公司的官网域名放进 Snov.io 查人和验证邮箱，看两边各自补上哪一环、四个国家差多少。
+在《[找海外买家先看卡在哪：查邮箱和盯招聘信号的分工](/posts/snov-vs-alsona-find-buyers/)》《[盯海外公司招聘信号：Alsona找正在扩张的买家](/posts/alsona-hiring-signals/)》《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》和《[家居外贸找海外买家，先筛扩招品牌再锁定采购本人](/posts/home-goods-buyers-alsona-snov/)》几篇里，已经分别拆过 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body_sea1) 和 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body_sea1) 的基础用法。这次把两款工具放到同一批东南亚公司上做对照：先让 Alsona 在新、马、印尼、越四国筛出有信号动静的公司，再把同一批公司的官网域名放进 Snov.io 查人和验证邮箱，看两边各能补上什么、四个国家相差多少。
 
 这次用的 35 家公司，是 Alsona 后台在 11 月 30 日至 12 月 2 日自动找出来的，其中 22 家又拿去 Snov.io 查过，没有经过随机抽样。下面的数字只代表这批公司，不能当成两款工具在整个东南亚的覆盖率；马来西亚和越南的公司尤其少，这两国的结论更要谨慎看待。
 
 这一轮前后做了两天，门槛不低：两个后台来回切，Alsona 的新 Agent 要等一夜才出结果，Snov.io 的免费点数要先排好查哪些域名，最后还要把两边的名单逐家对照。这些麻烦下文都会写到，第三节也算了投入和收获：几乎没花钱，换来一份知道该找谁的短名单。
 
-## 一、先用 Alsona 找公司：设窄设宽结果差一截，而且一个邮箱都不给
+## 一、先用 Alsona 找公司：筛选口径决定结果，名单里没有邮箱
 
-为了看清筛选条件对东南亚结果的影响，我在 Alsona 后台建了两个 Co-pilot 模式（不接发信）的 Agent，地区都选新加坡、马来西亚、印尼、越南，行业、岗位和规模拉开差距：
+为了看清筛选条件对东南亚结果的影响，我在 Alsona 后台建了两个 Co-pilot 模式（不接发信）的 Agent，地区都选新加坡、马来西亚、印尼、越南，行业、岗位和规模设得一窄一宽：
 
-- **窄口径 Agent（11 月 30 日建）**：行业只卡“体育用品制造”，岗位只选 `Supply Chain Manager`，公司规模限定 11–50 人。跑出 **22 家公司、28 行联系人**（印尼 8 家 10 行、新加坡 5 家 7 行、马来西亚 5 家 7 行、越南 4 家 4 行）。联系人大多是创始人、CEO、董事长、总经理，还混着仓库主管、HR、会计、人才经理和生产主管，真正沾采购边的只有马来西亚 Universal Sports 那 1 行 `Supply Chain`。
+- **窄口径 Agent（11 月 30 日建）**：行业只选“体育用品制造”，岗位只选 `Supply Chain Manager`，公司规模限定 11–50 人。跑出 **22 家公司、28 行联系人**（印尼 8 家 10 行、新加坡 5 家 7 行、马来西亚 5 家 7 行、越南 4 家 4 行）。联系人大多是创始人、CEO、董事长、总经理，还混着仓库主管、HR、会计、人才经理和生产主管，与采购有关的只有马来西亚 Universal Sports 那 1 行 `Supply Chain`。
 - **宽口径 Agent（12 月 1 日晚建）**：地区四国并开启 `Strict`（必须完全匹配），行业一次放宽到 43 个（零售、批发两大类下的子行业，加上服装、家具家居、家电、体育用品制造），岗位扩到 5 个（`Supply Chain Manager`、`Purchasing Manager`、`Sourcing Manager`、`Buyer`、`Founder`；后台搜 `Procurement Manager` 没有这个选项），规模放宽到 11–50 和 51–200 人，32 类信号全开。
 
 ![宽口径 Agent 设置：5 个岗位、43 个行业、4 个地区、32 类信号全开，评分 60% 看画像契合](/images/sea-buyers/S1_settings.jpg)
@@ -44,7 +44,7 @@ faq:
 
 ![CSV 导入只认个人档案链接：Profile URLs are required](/images/sea-buyers/N6_csv_import.jpg)
 
-2. **“意向信号”不是采购需求，分数还会跳**：窄口径分数最高的三家（PDA Asia 94 分、Onpoint Indonesia 86 分、Universal Sports 81 分），点开证据都只有一条 `Hiring Velocity`：“近期入职 1 人”，三家公司总人数分别只有 3 人、12 人和 32 人，来源是领英公司人员统计，没有招聘原帖，也没写新来的人做什么。
+2. **意向信号不等于采购需求，分数也不稳定**：窄口径分数最高的三家（PDA Asia 94 分、Onpoint Indonesia 86 分、Universal Sports 81 分），点开证据都只有一条 `Hiring Velocity`：“近期入职 1 人”，三家公司总人数分别只有 3 人、12 人和 32 人，来源是领英公司人员统计，没有招聘原帖，也没写新来的人做什么。
 
 ![窄口径的高分证据：Onpoint Indonesia 近期入职 1 人，公司共 12 人](/images/sea-buyers/S2c_onpoint.jpg)
 
@@ -52,17 +52,17 @@ faq:
 
 ![HipVan 的新闻信号：新加坡推出新款混合床垫，说明有新品上市，不等于在找供应商](/images/sea-buyers/M1_hipvan_news.jpg)
 
-另外，Alsona 评分有 60% 看目标公司与账户里设的“我方产品画像”合不合（这次账户画像是一家便携储能厂商，换成你的产品分数会跟着变）；同一家公司的分数一夜之间也会跳：窄口径里的越南高尔夫用品商 Vietnam Golf Distribution，12 月 1 日白天还是 48 分（低于 50 分门槛），12 月 2 日凌晨变成 72 分；Warrix Sport Malaysia 也从 48 分变到 84 分。
+另外，Alsona 评分有 60% 看目标公司与账户里设的“我方产品画像”合不合（这次账户画像是一家便携储能厂商，换成你的产品分数会跟着变）；同一家公司的分数一夜之间也会变：窄口径里的越南高尔夫用品商 Vietnam Golf Distribution，12 月 1 日白天还是 48 分（低于 50 分门槛），12 月 2 日凌晨变成 72 分；Warrix Sport Malaysia 也从 48 分变到 84 分。
 
 地区和语言方面，Alsona 的地区筛选可以直接选这四国。这次抓到的证据全是英文的：英文测评、领英人员统计、BuiltWith 技术记录，没有出现印尼语、马来语、越南语的本地新闻或招聘帖。
 
-## 二、拿同一批域名进 Snov.io：补上了人，邮箱一半靠运气
+## 二、同一批域名进 Snov.io：能补上联系人，邮箱多数还待确认
 
-Alsona 找出的 35 家东南亚公司里，窄口径 22 家有 6 家网站栏不是独立官网（Instagram 2 家、Facebook 1 家、Shopee 1 家、bit.ly 短链 1 家、空着 1 家），宽口径的 Jiniso Official 网站栏也是空的。去掉这 7 家，剩下 28 家有像样的官网域名。
+Alsona 找出的 35 家东南亚公司里，窄口径 22 家有 6 家网站栏不是独立官网（Instagram 2 家、Facebook 1 家、Shopee 1 家、bit.ly 短链 1 家、空着 1 家），宽口径的 Jiniso Official 网站栏也是空的。去掉这 7 家，剩下 28 家有可用的官网域名。
 
 受免费账号点数限制，我按优先级在 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body_sea1) 的 Domain Search 里查了其中 **22 个域名**（Alsona 找到采购岗的 8 家全查，其余按补齐四国的顺序查，没查的 6 家都是印尼公司）。
 
-22 家按国家汇总如下。
+22 家按国家汇总，印尼的结果明显好于另外三国：
 
 | 国家 | Snov.io 查了 | 有具名联系人 | 宽泛采购关键词 | 严格采购岗 | 与 Alsona 对上人数 |
 | :--- | --: | --: | --: | --: | --: |
@@ -74,11 +74,11 @@ Alsona 找出的 35 家东南亚公司里，窄口径 22 家有 6 家网站栏�
 
 从表里能看出，采购岗没有看上去那么多，四个国家差别也很大：
 
-1. **采购岗按严格口径算，别被 Merchandiser 抬高预期**：把 `Merchandiser`、`Visual Merchandiser` 和 `Supply Chain` 都算进“采购关键词”，22 家里有 11 家命中。但 Merchandiser 多半管陈列、商品企划或跟单，不拍板采买。只算 `Buyer`、`Purchasing`、`Procurement`、`Sourcing`，实际是 **8 家**：印尼 5 家（Global Chemindo Megatrading、JD Sports Indonesia、Geulis、Little Palmerhaus、Madeinindonesia）、新加坡 2 家（HipVan、Aspial）、马来西亚 1 家（Universal Sports），越南 **0 家**。
+1. **采购岗按严格口径算，Merchandiser 不计入**：把 `Merchandiser`、`Visual Merchandiser` 和 `Supply Chain` 都算进“采购关键词”，22 家里有 11 家命中。但 Merchandiser 多半管陈列、商品企划或跟单，不拍板采买。只算 `Buyer`、`Purchasing`、`Procurement`、`Sourcing`，实际是 **8 家**：印尼 5 家（Global Chemindo Megatrading、JD Sports Indonesia、Geulis、Little Palmerhaus、Madeinindonesia）、新加坡 2 家（HipVan、Aspial）、马来西亚 1 家（Universal Sports），越南 **0 家**。
 
 ![Snov.io 查 gcm.co.id：94 个具名联系人、55 个域名邮箱，Purchasing Manager 和多个 Strategic Sourcing 岗在列](/images/sea-buyers/SV_gcm.jpg)
 
-2. **四国分化明显，越南没跑出采购岗**：印尼不仅基数大，8 家都有具名联系人、8 人能和 Alsona 对上，出采购岗的比例也比另外三国高。新加坡的中大型零售商能找到采购岗，但 6 家里有 3 家没有具名条目，`kynajerseys.com` 直接提示“无法找到与此域名匹配的公司”。越南查的 4 家都有具名联系人，但都没有采购类岗位，能和 Alsona 对上的 2 人是创始人和联合创始人；Yolo Sport 在 Snov.io 里只有 CEO 一个人（两边姓名拼写对不准，没计入对上人数）。
+2. **四国差别大，越南没有查到采购岗**：印尼不仅基数大，8 家都有具名联系人、8 人能和 Alsona 对上，出采购岗的比例也比另外三国高。新加坡的中大型零售商能找到采购岗，但 6 家里有 3 家没有具名条目，`kynajerseys.com` 直接提示“无法找到与此域名匹配的公司”。越南查的 4 家都有具名联系人，但都没有采购类岗位，能和 Alsona 对上的 2 人是创始人和联合创始人；Yolo Sport 在 Snov.io 里只有 CEO 一个人（两边姓名拼写对不准，没计入对上人数）。
 
 ![越南 Yolo Sport：Snov.io 里只有 1 个联系人，是 CEO](/images/sea-buyers/SV_yolosport.jpg)
 
@@ -112,20 +112,20 @@ Snov.io 的查询结果也有局限，数据还要进一步清理：
 
 手里已经有几十个东南亚公司域名的，Snov.io 免费 Trial 的 50 点就能先跑一轮摸底；Alsona 每扫一家公司 48 积分，信号又偏宽，不先把目标行业和规模想清楚就开 Agent，额度用得很快。
 
-这一轮的投入和收获如下。
+这一轮几乎没花钱，换来的东西比较具体：
 
-- **花了什么**：Snov.io 免费额度里的 27 点，Alsona 试用期内的积分，现金支出为 0（Alsona 试用要绑卡，到期前取消不扣费）。真正费的是时间和耐心：等 Agent 跑一夜、排点数、逐家对照两边名单。
-- **拿到什么**：35 家最近有动静的东南亚公司；其中 22 家查过 Snov.io，14 个联系人两边对得上，8 家有明确的采购岗；6 个采购岗里拿到 1 个绿色、4 个黄色邮箱，开发信该发给谁、发哪个地址，基本清楚了。
+- **投入**：Snov.io 免费额度里的 27 点，Alsona 试用期内的积分，现金支出为 0（Alsona 试用要绑卡，到期前取消不扣费）。主要花的是时间：等 Agent 跑一夜、排点数、逐家对照两边名单。
+- **收获**：35 家最近有动静的东南亚公司；其中 22 家查过 Snov.io，14 个联系人两边对得上，8 家有明确的采购岗；6 个采购岗里拿到 1 个绿色、4 个黄色邮箱，开发信该发给谁、发哪个地址，基本清楚了。
 
 如果不用工具，从零开始在四个国家挨家找“最近在动的公司”再找采购本人，花的时间只会更多。所以主攻印尼、新加坡零售商的，这套流程跑一遍是划算的；只做越南、马来西亚小公司的，这次拿到的采购岗太少，未必划算。这笔账只算到“找到人、拿到邮箱”，开发信的回复率不在里面。
 
 ## 四、怎么选，以及“什么情况别买”
 
-可以按自己手头的情况来选。
+选哪款工具，主要看手里有没有域名名单、目标是哪个国家、客户规模多大：
 
 1. **手里已经有一份东南亚客户域名名单**：直接用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body_sea1)，先用免费 50 点查联系人和邮箱。Alsona 查不了指定域名。
 2. **手里没有名单、想先筛一轮有动静的公司**：可以用 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body_sea1)，把行业和岗位放宽到零售批发、多类采购岗和 200 人以内，再把筛出的官网域名放进 Snov.io 补人补邮箱。
-3. **看目标国家**：做印尼、目标是有独立官网的中大型零售商或进口商，这次样本里出采购岗的比例最高；做新加坡，中大型零售商能摸到 Buyer，中小公司容易没有具名联系人；做马来西亚和越南，这次数量和采购岗都偏少，触达对象可以直接定成老板或创始人。
+3. **看目标国家**：做印尼、目标是有独立官网的中大型零售商或进口商，这次样本里出采购岗的比例最高；做新加坡，中大型零售商能找到 Buyer，中小公司容易没有具名联系人；做马来西亚和越南，这次数量和采购岗都偏少，触达对象可以直接定成老板或创始人。
 4. **看客户规模**：员工几十到两百人左右、官网和领英都比较完整的品牌或贸易商，适合走“筛信号 + 查域名”这条路；十几人以下的小公司，往往只有老板一人或一个通用邮箱，按采购职位筛反而落空。
 
 **三类情况别买：**
