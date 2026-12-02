@@ -36,7 +36,7 @@ faq:
 
 ![宽口径 Agent 清晨的概览：28 条信号、11 家高意向公司，以印尼服装零售为主](/images/sea-buyers/M5_overview.jpg)
 
-这两份名单用起来有两个限制。
+拿到名单后，我们可以发现，信息不完整，还不可以直接使用：
 
 1. **一行邮箱都没给，也不能拿域名查公司**：两个 Agent 的全部 43 行联系人（东南亚四国合计 42 行，另 1 行是那家美国公司），Email 列全空。Alsona 的 Prospects 搜索框只能在已生成的名单里过滤（输入 `ultron.com.my` 只会筛出列表里原本就有的那一行），`Add prospects → Import CSV` 弹窗写明 `Profile URLs are required`，只认领英个人档案链接，不认公司官网域名。所以 Alsona 只能按条件替你找公司，没法拿你手头的域名去查联系人。
 
