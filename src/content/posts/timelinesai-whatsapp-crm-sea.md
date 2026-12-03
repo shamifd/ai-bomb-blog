@@ -3,21 +3,21 @@ title: "找到东南亚买家之后：WhatsApp多号进CRM"
 tool: "TimelinesAI"
 author: "ai_bomb"
 pubDatetime: 2026-12-03T10:10:00+08:00
-description: "重扫《东南亚四国找买家》那批公司的官网：21 家打得开，14 家留了 WhatsApp，没有一家标成批发入口。再按官网资料拆 TimelinesAI 怎么接号、多人共管和同步进 CRM，算两人团队一个月多少钱。"
+description: "逐家打开新加坡、马来西亚、印尼、越南 28 家公司的官网：21 家打得开，14 家留了 WhatsApp，没有一家标成批发入口。再按官网资料讲 TimelinesAI 怎么把多个 WhatsApp 号收进一个收件箱、同步进 CRM，两人团队每月多少钱。"
 tags:
   - 外贸获客
 faq:
-  - q: "东南亚这批公司的官网，WhatsApp 一般放在哪？"
-    a: "21 家打得开的官网里有 14 家留了 WhatsApp：7 家做成右下角浮动按钮，另外 7 家放在页脚、联系页或首屏按钮里。印尼最集中，13 家里 11 家有；越南两家都留了 Zalo。样本小，只代表这批公司。"
+  - q: "东南亚公司的官网，WhatsApp 一般放在哪？"
+    a: "21 家打得开的官网里有 14 家留了 WhatsApp：7 家做成右下角浮动按钮，另外 7 家放在页脚、联系页或首屏按钮里。印尼最集中，13 家里 11 家有；越南两家都留了 Zalo。样本是新、马、印尼、越四国 28 家公司，只代表这些公司。"
   - q: "TimelinesAI 一个号要多少钱？"
     a: "按席位收费，1 个席位接 1 个 WhatsApp 号。Starter 月付 $35、年付折合 $28，Pro 月付 $49、年付折合 $39（官网，2026-12-03）。另有 10 天免费试用，不用绑卡，最多 10 个席位。"
   - q: "能用 TimelinesAI 群发开发信吗？"
-    a: "不适合。Starter 每席位每月只有 50 条自动化消息配额，官方也写明，用扫码接入的号做群发或陌生外联，正是 Meta 会封号的做法。它适合接住、管好已有的对话，再同步进 CRM。"
+    a: "不适合。Starter 每席位每月只有 50 条自动化消息配额，官方也写明，用扫码接入的号做群发或陌生外联，正是 Meta 会封号的做法。它适合管理已经开始的客户对话，并同步进 CRM。"
 ---
 
 在《[东南亚四国找买家：Alsona与Snov.io对照](/posts/sea-buyers-alsona-snov/)》里，流程走到“找公司、查采购、验邮箱”为止。拿到邮箱以后还有一个问题没回答：这批东南亚公司自己希望客户从哪里联系它们？
 
-12 月 3 日，我们把那 35 家公司里名单上标了官网的 28 家拿出来，在浏览器里逐家打开，记下首页、页脚和联系页留的联系方式。先说明一点：手上没有可用的 WhatsApp 号，这次**没有接号实际跑 [TimelinesAI](https://timelines.ai/?red=aibomb&sid=blog_body)**。公司数据来自官网实查，工具部分依据 TimelinesAI 官网和公开演示页。
+12 月 3 日，我们把那篇文章里 Alsona 找出的 35 家公司中名单上标了官网的 28 家拿出来，在浏览器里逐家打开，记下首页、页脚和联系页留的联系方式。先说明一点：手上没有可用的 WhatsApp 号，这次**没有接号实际跑 [TimelinesAI](https://timelines.ai/?red=aibomb&sid=blog_body)**。公司数据来自官网实查，工具部分依据 [TimelinesAI](https://timelines.ai/?red=aibomb&sid=blog_body) 官网和公开演示页。
 
 ## 一、28 家官网重扫：14 家留了 WhatsApp，没有一家标“批发”
 
@@ -25,7 +25,7 @@ faq:
 
 | 统计项 | 数量 | 说明 |
 | :-- | --: | :-- |
-| 名单上有官网的 | 28 家 | 《东南亚四国找买家》那批公司 |
+| 名单上有官网的 | 28 家 | 新、马、印尼、越四国，来自《东南亚四国找买家》 |
 | 官网实际打得开 | 21 家 | 不含停放页、跳第三方店铺页 |
 | 官网上有 WhatsApp 入口 | 14 家 | 印尼 11 家；新、马、越合计 3 家 |
 | 其中右下角浮动按钮 | 7 家 | BizLink、Alcas、Dodo、Geulis、Little Palmerhaus、Aleza、Geko |
@@ -60,11 +60,11 @@ faq:
 1. **对话留在个人手机上。** 两三个业务员各用自己的号加客户，谁聊到哪一步、报没报价，记录都散在各自手机里；有人离职或换人接手，前面的对话也跟着断了。
 2. **和邮箱、CRM 对不上。** 《东南亚四国找买家》里查到的联系人可以进 CRM，但后面沟通转到 WhatsApp，CRM 里的客户记录就停在了发邮件那一步，别人打开客户档案看不到最新的聊天。
 
-TimelinesAI 要接的就是这一段：把几个人手机上的 WhatsApp 号收进同一个共享收件箱，再把对话同步回 CRM。
+[TimelinesAI](https://timelines.ai/?red=aibomb&sid=blog_body) 要解决的就是这两个问题：把几个人手机上的 WhatsApp 号收进同一个共享收件箱，再把对话同步回 CRM。
 
 ## 三、TimelinesAI 怎么接号、怎么共管、怎么进 CRM
 
-以下依据 TimelinesAI 官网和公开演示页。
+以下依据 [TimelinesAI](https://timelines.ai/?red=aibomb&sid=blog_body) 官网和公开演示页。
 
 ### （一）三种接号方式
 
@@ -88,7 +88,7 @@ TimelinesAI 要接的就是这一段：把几个人手机上的 WhatsApp 号收�
 
 ## 四、成本：按接入的号算
 
-价格都来自官网（官网，2026-12-03）：
+价格都来自 [TimelinesAI 官网](https://timelines.ai/?red=aibomb&sid=blog_body)（官网，2026-12-03）：
 
 - **免费试用**：10 天，不用绑卡，最多 10 个席位，含 Starter 全部功能；试用期自动化配额 20 条消息、Workflow Builder 20 次、API 调用 1,000 次。
 - **Starter**：月付 **$35/席位/月**，年付折合 **$28/席位/月**。含共享收件箱、全部 CRM 集成，每席位每月 50 条自动化消息、Workflow Builder 1,000 次、API 调用 10,000 次，工作区每月 100 AI credits。
@@ -101,12 +101,12 @@ TimelinesAI 要接的就是这一段：把几个人手机上的 WhatsApp 号收�
 
 ## 五、适合谁，什么情况别买
 
-适合手上已经有客户 WhatsApp、团队有 2 个以上号码要一起管、希望聊天记录进 HubSpot、Pipedrive、Zoho 这类 CRM 的外贸团队。
+[TimelinesAI](https://timelines.ai/?red=aibomb&sid=blog_body) 适合手上已经有客户 WhatsApp、团队有 2 个以上号码要一起管、希望聊天记录进 HubSpot、Pipedrive、Zoho 这类 CRM 的外贸团队。
 
 **三种情况别买：**
 
 1. **一个人、一个号**：自己单干、只用一个业务号的，手机上的 WhatsApp Business App 就够了，不必每月多付 $28～$35 的席位费。
-2. **客户主要在越南、多用 Zalo**：这次扫描里越南两家官网都留了 Zalo，Yolo Sport 只有 Zalo。TimelinesAI 官方资料只讲 WhatsApp，没有提到 Zalo。
+2. **客户主要在越南、多用 Zalo**：这次扫描里越南两家官网都留了 Zalo，Yolo Sport 只有 Zalo。[TimelinesAI](https://timelines.ai/?red=aibomb&sid=blog_body) 官方资料只讲 WhatsApp，没有提到 Zalo。
 3. **想拿来群发开发信、批量加陌生人**：Starter 每席位每月只有 50 条自动化配额，官方也写得很直白：“bulk or cold messaging from an app-based number is the pattern Meta bans.”（用扫码接入的号群发或陌生外联，正是 Meta 会封号的做法。）它管的是已经开始的对话。
 
-从《东南亚四国找买家》拿到联系人，再去官网找到对方的 WhatsApp，接下来要定的是几个人、几个号、要不要进 CRM。人少号少就先用手机 App，号多、要交接、要进 CRM 的，可以用 10 天试用把现有的号接上跑一轮。
+从《东南亚四国找买家》拿到联系人，再去官网找到对方的 WhatsApp，接下来要定的是几个人、几个号、要不要进 CRM。人少号少就先用手机 App，号多、要交接、要进 CRM 的，可以用 [TimelinesAI](https://timelines.ai/?red=aibomb&sid=blog_body) 的 10 天试用把现有的号接上跑一轮。
