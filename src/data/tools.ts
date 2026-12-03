@@ -238,6 +238,20 @@ export const TOOLS: Record<string, Tool> = {
     subParam: "utm_source",
     ctaLabel: "去官网免费体检",
   },
+  TimelinesAI: {
+    name: "TimelinesAI",
+    slug: "timelinesai",
+    section: "外贸获客",
+    platforms: ["b2b"],
+    pain: "几个业务员的 WhatsApp 号收进一个共享收件箱，对话实时同步到 HubSpot、Pipedrive 等 CRM",
+    fitFor: "有 2 个以上 WhatsApp 业务号要一起管、客户记录要进 CRM 的外贸团队",
+    free: "10 天免费试用，不用绑卡，最多 10 个席位",
+    price: "$35/席位/月起（年付 $28，1 席位接 1 个号）",
+    avoid: "一个人一个号用手机 WhatsApp Business App 就够；客户主要用 Zalo 的；想拿来群发陌生开发信的",
+    url: "https://timelines.ai/?red=aibomb",
+    subParam: "sid",
+    ctaLabel: "去官网免费试用 10 天",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
