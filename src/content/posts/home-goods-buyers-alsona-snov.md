@@ -88,10 +88,10 @@ faq:
 
 - **Joon Loloi**（Director of Merchandising）：绿灯，Valid（有效）。
 - **Harbour**（Associate Buyer）：绿灯，Valid（有效）。
-- **Lulu and Georgia**（Buyer: Decorative Accessories）：黄灯，Unverifiable（无法验证）。
+- **Lulu and Georgia**（Buyer: Decorative Accessories）：黄灯，Unverifiable（无法验证，属于黄灯 Risky 下的一种）。
 
 **遇到黄灯 Unverifiable 邮箱，发还是不发？**
-按 Snov.io 帮助中心的说明，Unverifiable 指邮箱地址看起来是对的，但验证时收不到对方邮件服务器的回应，或者验证过程出了错；这类地址大概率能送达，但如果发信时对方服务器出问题，就有退信风险（Snov.io 帮助中心，2026-12-01）。所以黄灯邮箱不必直接删掉，也别直接混进主力开发信序列。处理办法有三种：第一，发信前重新验证一次，新的一次检查可能给出不同结果；第二，优先发给同公司已经拿到绿灯 Valid 的其他采购或商品负责人；第三，确实要发的，单独拆成小批量，用已经预热好的发信邮箱试发，看退信情况再决定。
+按 Snov.io 帮助中心的说明，黄灯统称 Risky，下分 Catch-all、Auto-generated、Greylisted、Unverifiable 四种，其中 Unverifiable 指邮箱地址看起来是对的，但验证时收不到对方邮件服务器的回应，或者验证过程出了错；这类地址大概率能送达，但如果发信时对方服务器出问题，就有退信风险（Snov.io 帮助中心，2026-12-01）。所以黄灯邮箱不必直接删掉，也别直接混进主力开发信序列。处理办法有三种：第一，发信前重新验证一次，新的一次检查可能给出不同结果；第二，优先发给同公司已经拿到绿灯 Valid 的其他采购或商品负责人；第三，确实要发的，单独拆成小批量，用已经预热好的发信邮箱试发，看退信情况再决定。
 
 接着把这几家公司的联系人拉回 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 名单做跨平台对照（仅核对两平台展示的姓名、职位与公司是否一致，未向本人发信核实）：
 
