@@ -1,0 +1,1106 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import Subscribe from "@/components/Subscribe.astro";
+import config from "@/config";
+
+const pageTitle = "开发信发信域名体检";
+const pageDesc =
+  "输入公司域名或发信邮箱，查 MX、SPF、DKIM、DMARC 四项解析有没有配齐，并生成可直接转给 IT 或邮箱服务商的修改说明。";
+---
+
+<Layout
+  title={`${pageTitle} | ${config.site.title}`}
+  description={pageDesc}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={pageTitle} pageDesc={pageDesc}>
+    <!-- 输入表单 -->
+    <section
+      aria-label="域名体检输入"
+      class="border-border bg-muted/40 rounded-sm border p-4 sm:p-5"
+    >
+      <form id="domain-check-form" novalidate class="space-y-3">
+        <label
+          for="domain-input"
+          class="block text-sm font-semibold"
+        >
+          公司域名或公司邮箱地址
+        </label>
+        <div class="flex flex-wrap gap-2">
+          <input
+            id="domain-input"
+            name="domain"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="例如 yourcompany.com 或 sales@yourcompany.com"
+            class="border-border bg-background min-w-0 flex-1 basis-56 rounded-sm border px-3 py-2 text-sm"
+          />
+          <button
+            id="check-submit-btn"
+            type="submit"
+            class="bg-foreground text-background rounded-sm px-5 py-2 text-sm font-semibold hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            开始体检
+          </button>
+        </div>
+        <p id="input-error" hidden class="text-sm font-medium text-red-700 dark:text-red-400" role="alert"></p>
+        <p class="text-muted-foreground text-xs leading-relaxed">
+          只用个人 Gmail、QQ 邮箱发开发信不需要做这项体检。支持直接粘贴邮箱，工具会自动提取 @ 后面的域名。
+        </p>
+      </form>
+    </section>
+
+    <!-- 加载状态 -->
+    <div
+      id="check-loading"
+      hidden
+      aria-live="polite"
+      class="border-border mt-6 rounded-sm border p-5 text-sm"
+    >
+      <p class="font-medium">正在查询公开 DNS 记录，请稍候…</p>
+      <p id="loading-detail" class="text-muted-foreground mt-1 text-xs">
+        正在读取 MX、SPF、DKIM 与 DMARC 记录
+      </p>
+    </div>
+
+    <!-- 网络错误提示 -->
+    <div
+      id="check-error"
+      hidden
+      role="alert"
+      class="mt-6 rounded-sm border border-red-300 bg-red-50/70 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+    >
+      <p class="font-semibold">查询暂时失败，请稍后再试</p>
+      <p id="check-error-detail" class="mt-1 text-xs opacity-90"></p>
+    </div>
+
+    <!-- 结果区 -->
+    <section id="check-results" hidden aria-live="polite" class="mt-6 space-y-4">
+      <!-- 顶部总结 -->
+      <div
+        id="result-summary"
+        class="border-foreground/80 rounded-sm border-2 p-4 sm:p-5"
+      >
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="summary-headline" class="font-serif text-xl font-black sm:text-2xl"></h2>
+          <span id="summary-domain" class="font-mono text-muted-foreground text-xs"></span>
+        </div>
+        <p id="summary-sub" class="text-muted-foreground mt-2 text-sm leading-relaxed"></p>
+        <div id="summary-badges" class="mt-3 flex flex-wrap gap-2 text-xs font-medium"></div>
+      </div>
+
+      <!-- 四项明细卡片容器 -->
+      <div id="result-cards" class="space-y-3"></div>
+    </section>
+
+    <!-- 为什么这些要配 -->
+    <section class="border-border mt-10 border-t pt-6 text-sm leading-relaxed">
+      <h2 class="font-serif text-xl font-black">为什么发开发信前要配好这几项？</h2>
+      <p class="text-muted-foreground mt-2">
+        发开发信时，收件方邮件服务器会先核对发件域名的三项身份记录：SPF（声明哪些服务器有权代表你的域名发信）、DKIM（给每封邮件加上防篡改的数字签名）、DMARC（告诉收件方遇到验证不通过的邮件该如何处理）。MX 则是你自己的收信服务器记录，决定客户回信能不能进你邮箱。
+      </p>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5">
+        <li>
+          根据
+          <a
+            href="https://support.google.com/a/answer/81126"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-dashed underline-offset-4"
+          >
+            Google 官方发件人指南（Email sender guidelines）
+          </a>
+          ：向个人 Gmail 发信的域名至少需配置 SPF 或 DKIM；日发 5,000 封及以上的发件域必须同时配齐 SPF、DKIM 和 DMARC，且通过 DMARC 对齐校验，否则邮件可能被归入垃圾箱或拒收。
+        </li>
+        <li>
+          根据
+          <a
+            href="https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-dashed underline-offset-4"
+          >
+            Microsoft 官方高发信量要求说明（Outlook.com）
+          </a>
+          ：面向 Outlook.com、Hotmail、Live 等微软收件箱、日发超过 5,000 封的发件域，同样需要同时满足 SPF、DKIM 与 DMARC（至少为 <code class="font-mono">p=none</code> 并完成对齐），未达标邮件会先进入垃圾箱，持续未整改可能被服务器拒收。
+        </li>
+      </ul>
+      <p class="text-muted-foreground mt-3 text-xs">
+        注：配齐这四项只是发信基础设施的底线，不代表邮件一定会进收件箱或获得回复；内容质量、发信频率和域名历史信誉同样会影响投递结果。
+      </p>
+    </section>
+
+    <!-- 隐私说明 -->
+    <section class="border-border bg-muted/30 mt-6 rounded-sm border p-4 text-xs leading-relaxed text-muted-foreground">
+      <p class="font-semibold text-foreground">隐私与数据说明</p>
+      <p class="mt-1">
+        本工具只在你的浏览器中查询公开的 DNS 记录，输入的域名或邮箱不会上传或保存到本站服务器。查询请求直接发往 Cloudflare 的公共 DNS over HTTPS 接口（<code class="font-mono">cloudflare-dns.com</code>）。
+      </p>
+    </section>
+
+    <!-- 订阅表单 -->
+    <Subscribe formId="10257535" class="mt-10" />
+
+    <!-- 相关文章 -->
+    <section class="border-border mt-10 border-t pt-6 text-sm leading-relaxed">
+      <h2 class="font-serif text-xl font-black">相关文章</h2>
+      <ul class="mt-3 space-y-2">
+        <li>
+          <a
+            href="/posts/snov-io-email-warmup/"
+            class="font-medium underline decoration-dashed underline-offset-4"
+          >
+            开发信发出去没回复？先做邮箱预热与送达排查
+          </a>
+          <span class="text-muted-foreground block text-xs">
+            域名解析配齐后，新邮箱或低活跃邮箱如何通过预热建立发信信誉。
+          </span>
+        </li>
+        <li>
+          <a
+            href="/posts/snov-io-multichannel-outreach/"
+            class="font-medium underline decoration-dashed underline-offset-4"
+          >
+            外贸多渠道开发信自动化流程实战
+          </a>
+          <span class="text-muted-foreground block text-xs">
+            把找邮箱、验邮与跟进节奏串成一套可复用的日常发信流程。
+          </span>
+        </li>
+      </ul>
+    </section>
+  </Main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const DOH_ENDPOINT = "https://cloudflare-dns.com/dns-query";
+  const MAX_SPF_DEPTH = 10;
+  const MAX_TOTAL_SPF_REQUESTS = 25;
+
+  interface ProviderRule {
+    id: string;
+    name: string;
+    mxPatterns: RegExp[];
+    spfIncludes: string[];
+    spfDocInclude: string;
+    spfDocUrl: string;
+    dkimSelectors: string[] | null;
+    dkimDocUrl: string;
+    dkimGuide: string;
+  }
+
+  const PROVIDERS: ProviderRule[] = [
+    {
+      id: "google",
+      name: "Google Workspace",
+      mxPatterns: [
+        /\.google\.com\.?$/i,
+        /\.googlemail\.com\.?$/i,
+        /^smtp\.google\.com\.?$/i,
+      ],
+      spfIncludes: ["_spf.google.com"],
+      spfDocInclude: "include:_spf.google.com",
+      spfDocUrl: "https://knowledge.workspace.google.com/admin/security/set-up-spf",
+      dkimSelectors: ["google"],
+      dkimDocUrl: "https://knowledge.workspace.google.com/admin/security/set-up-dkim",
+      dkimGuide:
+        "登录 Google 管理控制台（admin.google.com）→ 应用 → Google Workspace → Gmail → 验证电子邮件，生成 2048 位 DKIM 记录后添加到 DNS，再点击“开始验证”。",
+    },
+    {
+      id: "microsoft",
+      name: "Microsoft 365",
+      mxPatterns: [
+        /\.mail\.protection\.outlook\.com\.?$/i,
+        /\.mail\.eo\.outlook\.com\.?$/i,
+        /\.mail\.protection\.partner\.outlook\.cn\.?$/i,
+      ],
+      spfIncludes: [
+        "spf.protection.outlook.com",
+        "spf.protection.partner.outlook.cn",
+        "spf.protection.office365.us",
+      ],
+      spfDocInclude: "include:spf.protection.outlook.com",
+      spfDocUrl:
+        "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure",
+      dkimSelectors: ["selector1", "selector2"],
+      dkimDocUrl:
+        "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure",
+      dkimGuide:
+        "登录 Microsoft Defender 门户（defender.microsoft.com）→ 电子邮件和协作 → 策略和规则 → 威胁策略 → 电子邮件身份验证设置 → DKIM，复制 selector1 和 selector2 两条 CNAME 记录到 DNS 后开启签名。",
+    },
+    {
+      id: "zoho",
+      name: "Zoho",
+      mxPatterns: [/\.zoho\.[a-z.]+$/i, /\.zohomail\.[a-z.]+$/i],
+      spfIncludes: [
+        "zohomail.com",
+        "one.zoho.com",
+        "zoho.com",
+        "spf.zoho.com",
+        "spf.zohomail.com",
+        "zohomail.eu",
+        "zohomail.in",
+        "zohomail.com.cn",
+        "zohomail.com.au",
+        "zohomail.jp",
+      ],
+      spfDocInclude: "include:zohomail.com",
+      spfDocUrl: "https://www.zoho.com/mail/help/adminconsole/spf-configuration.html",
+      dkimSelectors: null,
+      dkimDocUrl: "https://www.zoho.com/mail/help/adminconsole/dkim-configuration.html",
+      dkimGuide:
+        "登录 Zoho Mail 管理控制台 → 域名 → 邮件配置 → DKIM，查看自定义的选择器名称与 TXT 记录值，添加解析后点击验证并启用。",
+    },
+    {
+      id: "tencent",
+      name: "腾讯企业邮",
+      mxPatterns: [
+        /^mxbiz[0-9]*\.qq\.com\.?$/i,
+        /\.exmail\.qq\.com\.?$/i,
+        /^mx[0-9]*\.qq\.com\.?$/i,
+      ],
+      spfIncludes: ["spf.mail.qq.com"],
+      spfDocInclude: "include:spf.mail.qq.com",
+      spfDocUrl: "https://open.work.weixin.qq.com/help2/pc/21540",
+      dkimSelectors: null,
+      dkimDocUrl: "https://open.work.weixin.qq.com/help2/pc/21540",
+      dkimGuide:
+        "登录企业微信管理后台 → 协作 → 邮件 → 安全管理 → DKIM 验证，复制后台生成的主机记录和 TXT 记录值到 DNS，生效后点击“已完成配置，立即验证”。",
+    },
+    {
+      id: "aliyun",
+      name: "阿里企业邮箱",
+      mxPatterns: [
+        /\.mxhichina\.com\.?$/i,
+        /\.qiye\.aliyun\.com\.?$/i,
+        /\.mail\.aliyun\.com\.?$/i,
+      ],
+      spfIncludes: ["spf.qiye.aliyun.com", "spf.mxhichina.com"],
+      spfDocInclude: "include:spf.qiye.aliyun.com",
+      spfDocUrl: "https://help.aliyun.com/zh/document_detail/36723.html",
+      dkimSelectors: ["default"],
+      dkimDocUrl: "https://help.aliyun.com/zh/document_detail/438900.html",
+      dkimGuide:
+        "以管理员登录阿里企业邮箱后台 → 域名管理 → 域名设置，获取 DKIM 公钥，在 DNS 中添加主机记录为 default._domainkey 的 TXT 记录（整行勿换行）。",
+    },
+    {
+      id: "netease",
+      name: "网易企业邮箱",
+      mxPatterns: [
+        /\.qiye\.163\.com\.?$/i,
+        /\.mxmail\.netease\.com\.?$/i,
+        /\.ym\.163\.com\.?$/i,
+      ],
+      spfIncludes: ["spf.163.com", "spf.qiye.163.com", "spf.mail.163.com"],
+      spfDocInclude: "include:spf.163.com",
+      spfDocUrl: "https://office.163.com/helpCenter/mail/d/1892497169465356290.html",
+      dkimSelectors: ["default"],
+      dkimDocUrl: "https://office.163.com/helpCenter/mail/d/1892497169465356290.html",
+      dkimGuide:
+        "登录网易企业邮箱管理后台 → 组织机构管理 → 域名管理 → 验证域名配置项，复制生成的 DKIM 公钥，在 DNS 添加主机记录为 default._domainkey 的 TXT 记录并点击验证。",
+    },
+  ];
+
+  type StatusLevel = "green" | "yellow" | "red";
+
+  interface CheckItem {
+    key: string;
+    title: string;
+    status: StatusLevel;
+    badgeText: string;
+    shortConclusion: string;
+    foundRecords: string[];
+    extraNote?: string;
+    meaning: string;
+    fixMessage: string;
+    exampleRecord: string;
+  }
+
+  interface DohAnswer {
+    name: string;
+    type: number;
+    TTL: number;
+    data: string;
+  }
+
+  interface DohResponse {
+    Status: number;
+    Answer?: DohAnswer[];
+  }
+
+  async function queryDns(name: string, type: string): Promise<DohResponse> {
+    const url = `${DOH_ENDPOINT}?name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 12000);
+    try {
+      const res = await fetch(url, {
+        headers: { accept: "application/dns-json" },
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        throw new Error(`DNS 接口返回状态码 ${res.status}`);
+      }
+      return (await res.json()) as DohResponse;
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  function cleanTxtData(raw: string): string {
+    const trimmed = raw.trim();
+    // Cloudflare DoH TXT 常以多个双引号分段返回，例如 "\"v=spf1 \" \"~all\""
+    if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
+      const parts = trimmed.match(/"((?:[^"\\]|\\.)*)"/g);
+      if (parts && parts.length > 0) {
+        return parts
+          .map(p => p.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, "\\"))
+          .join("");
+      }
+    }
+    return trimmed.replace(/^"|"$/g, "");
+  }
+
+  function parseDomainInput(raw: string): { domain?: string; error?: string } {
+    const input = raw.trim().toLowerCase();
+    if (!input) {
+      return { error: "请输入公司域名或公司邮箱地址，例如 yourcompany.com 或 sales@yourcompany.com。" };
+    }
+    let candidate = input;
+    if (candidate.includes("@")) {
+      const parts = candidate.split("@");
+      if (parts.length !== 2 || !parts[0] || !parts[1]) {
+        return { error: "邮箱格式不完整，请输入完整的邮箱（如 sales@yourcompany.com）或直接输入域名。" };
+      }
+      candidate = parts[1];
+    } else {
+      candidate = candidate.replace(/^https?:\/\//i, "").split("/")[0].split("?")[0].split("#")[0];
+    }
+    candidate = candidate.replace(/\.+$/, "");
+
+    if (
+      !candidate ||
+      candidate.length > 253 ||
+      !candidate.includes(".") ||
+      !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(
+        candidate
+      )
+    ) {
+      return {
+        error:
+          "域名格式不正确，请检查是否漏了后缀或包含空格、中文及特殊符号（正确示例：yourcompany.com）。",
+      };
+    }
+    return { domain: candidate };
+  }
+
+  function detectProvider(mxHosts: string[]): ProviderRule | null {
+    for (const host of mxHosts) {
+      for (const provider of PROVIDERS) {
+        if (provider.mxPatterns.some(re => re.test(host))) {
+          return provider;
+        }
+      }
+    }
+    return null;
+  }
+
+  interface SpfLookupResult {
+    count: number;
+    truncated: boolean;
+    mechanisms: string[];
+  }
+
+  async function countSpfLookups(
+    spfRecord: string,
+    rootDomain: string
+  ): Promise<SpfLookupResult> {
+    let totalLookups = 0;
+    let totalRequests = 0;
+    let truncated = false;
+    const visited = new Set<string>([rootDomain.toLowerCase()]);
+    const mechanisms: string[] = [];
+
+    async function walk(record: string, depth: number): Promise<void> {
+      if (depth > MAX_SPF_DEPTH) {
+        truncated = true;
+        return;
+      }
+      const tokens = record.trim().split(/\s+/).slice(1);
+      for (const token of tokens) {
+        if (totalLookups > 15 || totalRequests >= MAX_TOTAL_SPF_REQUESTS) {
+          truncated = true;
+          return;
+        }
+        const t = token.replace(/^[+\-~?]/, "");
+        const lower = t.toLowerCase();
+
+        if (lower.startsWith("include:")) {
+          totalLookups++;
+          const target = lower.slice("include:".length).replace(/\.$/, "");
+          mechanisms.push(`include:${target}`);
+          if (target && !visited.has(target) && depth < MAX_SPF_DEPTH && totalRequests < MAX_TOTAL_SPF_REQUESTS) {
+            visited.add(target);
+            totalRequests++;
+            try {
+              const resp = await queryDns(target, "TXT");
+              const txts = (resp.Answer ?? [])
+                .filter(a => a.type === 16)
+                .map(a => cleanTxtData(a.data));
+              const childSpf = txts.find(x => /^v=spf1(\s|$)/i.test(x));
+              if (childSpf) {
+                await walk(childSpf, depth + 1);
+              }
+            } catch {
+              // 单条子查询失败不中断整体
+            }
+          }
+        } else if (lower.startsWith("redirect=")) {
+          totalLookups++;
+          const target = lower.slice("redirect=".length).replace(/\.$/, "");
+          mechanisms.push(`redirect=${target}`);
+          if (target && !visited.has(target) && depth < MAX_SPF_DEPTH && totalRequests < MAX_TOTAL_SPF_REQUESTS) {
+            visited.add(target);
+            totalRequests++;
+            try {
+              const resp = await queryDns(target, "TXT");
+              const txts = (resp.Answer ?? [])
+                .filter(a => a.type === 16)
+                .map(a => cleanTxtData(a.data));
+              const childSpf = txts.find(x => /^v=spf1(\s|$)/i.test(x));
+              if (childSpf) {
+                await walk(childSpf, depth + 1);
+              }
+            } catch {
+              // ignore
+            }
+          }
+        } else if (
+          lower === "a" ||
+          lower.startsWith("a:") ||
+          lower.startsWith("a/")
+        ) {
+          totalLookups++;
+          mechanisms.push(t);
+        } else if (
+          lower === "mx" ||
+          lower.startsWith("mx:") ||
+          lower.startsWith("mx/")
+        ) {
+          totalLookups++;
+          mechanisms.push(t);
+        } else if (lower === "ptr" || lower.startsWith("ptr:")) {
+          totalLookups++;
+          mechanisms.push(t);
+        } else if (lower.startsWith("exists:")) {
+          totalLookups++;
+          mechanisms.push(t);
+        }
+      }
+    }
+
+    await walk(spfRecord, 0);
+    return { count: totalLookups, truncated, mechanisms };
+  }
+
+  async function runDomainCheck(domain: string) {
+    // 1. 并行查 MX、根域 TXT、_dmarc TXT
+    const [mxRes, txtRes, dmarcRes] = await Promise.all([
+      queryDns(domain, "MX"),
+      queryDns(domain, "TXT"),
+      queryDns(`_dmarc.${domain}`, "TXT"),
+    ]);
+
+    const nxdomain = mxRes.Status === 3 && txtRes.Status === 3;
+
+    // --- MX ---
+    const mxAnswers = (mxRes.Answer ?? []).filter(a => a.type === 15);
+    const mxLines = mxAnswers.map(a => a.data.trim());
+    const mxHosts = mxLines.map(line => {
+      const parts = line.split(/\s+/);
+      return (parts[parts.length - 1] ?? "").replace(/\.$/, "");
+    });
+    const provider = detectProvider(mxHosts);
+    // 个人邮箱的公共域名（如 qq.com、163.com）和企业邮共用收信服务器，按 MX 会被认成企业邮，这里单独标出
+    const PERSONAL_DOMAINS: Record<string, string> = {
+      "qq.com": "QQ 邮箱（个人邮箱）",
+      "foxmail.com": "QQ 邮箱（个人邮箱）",
+      "163.com": "网易邮箱（个人邮箱）",
+      "126.com": "网易邮箱（个人邮箱）",
+      "yeah.net": "网易邮箱（个人邮箱）",
+      "gmail.com": "Gmail（个人邮箱）",
+      "outlook.com": "Outlook（个人邮箱）",
+      "hotmail.com": "Outlook（个人邮箱）",
+      "sina.com": "新浪邮箱（个人邮箱）",
+    };
+    const personalLabel = PERSONAL_DOMAINS[domain.toLowerCase()];
+    const providerName = personalLabel
+      ? personalLabel
+      : provider
+        ? provider.name
+        : mxLines.length > 0
+          ? "其他"
+          : "未识别";
+
+    let mxItem: CheckItem;
+    if (mxLines.length === 0) {
+      mxItem = {
+        key: "mx",
+        title: "MX（收信服务器）",
+        status: "red",
+        badgeText: "需要改",
+        shortConclusion: nxdomain
+          ? "未查到该域名的 DNS 解析，域名可能不存在或尚未配置。"
+          : "未查到 MX 记录，该域名目前无法正常接收邮件。",
+        foundRecords: [],
+        meaning:
+          "MX（邮件交换记录）告诉全网服务器“发给这个域名的邮件该送到哪家邮箱服务商”。没有 MX 记录时，不仅客户回信会退信，部分海外收件服务器也会直接拒收无 MX 域名的来信。",
+        fixMessage: `你好，我检查了公司发信域名 ${domain} 的 DNS 解析，目前没有查到 MX（收信服务器）记录。请帮忙确认我们使用的企业邮箱服务商，并在域名 DNS 后台补充对应的 MX 记录，确保客户回信能正常送达。`,
+        exampleRecord: "主机记录：@  |  类型：MX  |  记录值：按企业邮箱服务商后台提供的 MX 地址填写",
+      };
+    } else {
+      mxItem = {
+        key: "mx",
+        title: "MX（收信服务器）",
+        status: "green",
+        badgeText: "通过",
+        shortConclusion: `已配置 ${mxLines.length} 条 MX 记录，识别邮箱服务商：${providerName}。`,
+        foundRecords: mxLines,
+        meaning:
+          "收信服务器配置正常，客户回复你的开发信可以正常投递到对应邮箱系统，收件方也能确认你的发信域名具备正常的收信能力。",
+        fixMessage: `域名 ${domain} 的 MX 记录已生效（识别为 ${providerName}），这一项暂时不需要修改。`,
+        exampleRecord: "当前无需修改。",
+      };
+    }
+
+    // --- SPF ---
+    const rootTxts = (txtRes.Answer ?? [])
+      .filter(a => a.type === 16)
+      .map(a => cleanTxtData(a.data));
+    const spfRecords = rootTxts.filter(t => /^v=spf1(\s|$)/i.test(t.trim()));
+
+    let spfItem: CheckItem;
+    const defaultInclude = provider ? provider.spfDocInclude : "include:你的邮箱服务商SPF域名";
+
+    if (spfRecords.length === 0) {
+      spfItem = {
+        key: "spf",
+        title: "SPF（发信服务器白名单）",
+        status: "red",
+        badgeText: "需要改",
+        shortConclusion: "未查到 SPF 记录，海外收件方无法确认邮件是不是你授权发出的。",
+        foundRecords: [],
+        meaning:
+          "SPF（发件人策略框架）相当于一张发信白名单，写明哪些服务器有权代表你的域名发信。缺少 SPF 时，Google 和 Microsoft 等收件服务器更容易把开发信放进垃圾箱或直接拒收。",
+        fixMessage: `你好，我查了公司发信域名 ${domain} 的 DNS 解析，目前缺少 SPF 记录。请帮忙在域名 DNS 里添加一条 TXT 记录，把${provider ? provider.name : "我们企业邮箱"}的发信服务器加入授权列表（如已使用其他发信工具，请合并在同一条记录里，不要建两条）。`,
+        exampleRecord: `主机记录：@  |  类型：TXT  |  记录值：v=spf1 ${defaultInclude} ~all`,
+      };
+    } else if (spfRecords.length > 1) {
+      spfItem = {
+        key: "spf",
+        title: "SPF（发信服务器白名单）",
+        status: "red",
+        badgeText: "需要改",
+        shortConclusion: `查到 ${spfRecords.length} 条 SPF 记录（规范只允许 1 条），会导致 SPF 验证直接失效。`,
+        foundRecords: spfRecords,
+        meaning:
+          "SPF 协议规定每个域名只能有一条 v=spf1 记录。存在多条时，收件方会判定为永久配置错误（PermError），相当于没配甚至更容易触发拦截。",
+        fixMessage: `你好，公司域名 ${domain} 的 DNS 里目前有 ${spfRecords.length} 条 SPF（v=spf1）TXT 记录，按规范会导致 SPF 验证失效。请帮忙把这些记录里的 include 合并成 1 条 v=spf1 记录，删掉多余的记录。`,
+        exampleRecord: `主机记录：@  |  类型：TXT  |  记录值：v=spf1 ${defaultInclude} ~all（合并其他发信服务后只保留 1 条）`,
+      };
+    } else {
+      const spf = spfRecords[0];
+      const lookupRes = await countSpfLookups(spf, domain);
+      const tokens = spf.trim().split(/\s+/);
+      const allToken = tokens.find(t => /^[+\-~?]?all$/i.test(t));
+      const allNorm = allToken ? allToken.toLowerCase() : "";
+      const hasRedirect = tokens.some(t => /^redirect=/i.test(t));
+
+      let allStatus: StatusLevel = "green";
+      let allDesc = "";
+      if (allNorm === "-all") {
+        allStatus = "green";
+        allDesc = "结尾为 -all（硬拒绝未授权发信）";
+      } else if (allNorm === "~all") {
+        allStatus = "green";
+        allDesc = "结尾为 ~all（软拒绝未授权发信）";
+      } else if (allNorm === "?all") {
+        allStatus = "yellow";
+        allDesc = "结尾为 ?all（中性策略，几乎不起拦截作用）";
+      } else if (allNorm === "+all" || allNorm === "all") {
+        allStatus = "red";
+        allDesc = "结尾为 +all（允许全网任意服务器冒充你的域名发信，高风险）";
+      } else if (!hasRedirect) {
+        allStatus = "yellow";
+        allDesc = "未写明结尾的 ~all 或 -all 策略";
+      } else {
+        allStatus = "green";
+        allDesc = "使用 redirect 指向其他域名的 SPF 规则";
+      }
+
+      const lookupOver = lookupRes.count > 10;
+      const lowerSpf = spf.toLowerCase();
+      let providerIncludeOk = true;
+      if (provider) {
+        providerIncludeOk = provider.spfIncludes.some(inc =>
+          lowerSpf.includes(`include:${inc.toLowerCase()}`)
+        );
+      }
+
+      const redReasons: string[] = [];
+      const yellowReasons: string[] = [];
+      if (allStatus === "red") redReasons.push(allDesc);
+      if (lookupOver) {
+        redReasons.push(
+          `递归 DNS 查询次数为 ${lookupRes.count}${lookupRes.truncated ? "+" : ""} 次，超过了 10 次上限`
+        );
+      }
+      if (allStatus === "yellow") yellowReasons.push(allDesc);
+      if (provider && !providerIncludeOk) {
+        yellowReasons.push(
+          `未包含 ${provider.name} 官方标准写法（${provider.spfDocInclude}）`
+        );
+      }
+
+      const spfStatus: StatusLevel =
+        redReasons.length > 0 ? "red" : yellowReasons.length > 0 ? "yellow" : "green";
+
+      const badgeMap: Record<StatusLevel, string> = {
+        green: "通过",
+        yellow: "建议完善",
+        red: "需要改",
+      };
+
+      const lookupSummary = `递归 DNS 查询次数：${lookupRes.count}${lookupRes.truncated ? "+" : ""} / 10 次上限。`;
+
+      if (spfStatus === "green") {
+        spfItem = {
+          key: "spf",
+          title: "SPF（发信服务器白名单）",
+          status: "green",
+          badgeText: badgeMap.green,
+          shortConclusion: `SPF 配置正常：仅 1 条记录，${allDesc}，查询次数 ${lookupRes.count}/10。`,
+          foundRecords: spfRecords,
+          extraNote: lookupSummary,
+          meaning:
+            "收件方可以顺利校验你的发信服务器白名单，不会因为多条记录或超限报错而把开发信打进垃圾箱。",
+          fixMessage: `域名 ${domain} 的 SPF 记录配置正常（${allDesc}，DNS 查询 ${lookupRes.count}/10 次），暂时不需要修改。`,
+          exampleRecord: "当前无需修改。",
+        };
+      } else if (spfStatus === "red") {
+        spfItem = {
+          key: "spf",
+          title: "SPF（发信服务器白名单）",
+          status: "red",
+          badgeText: badgeMap.red,
+          shortConclusion: `SPF 存在问题：${redReasons.join("；")}。`,
+          foundRecords: spfRecords,
+          extraNote: lookupSummary,
+          meaning:
+            lookupOver
+              ? "SPF 规范限制单次验证上限为 10 次 DNS 查询（include/a/mx/ptr/exists/redirect 均计次）。超过 10 次后，收件方会直接判 SPF 失败，影响开发信送达。"
+              : "结尾为 +all 等于放行全网任意服务器冒充你的域名发信，反垃圾系统会直接扣分或拒收。",
+          fixMessage: `你好，公司域名 ${domain} 的 SPF 记录查出问题：${redReasons.join("；")}。请帮忙清理不再使用的第三方 include（将递归查询次数控制在 10 次以内），并将结尾改为 ~all 或 -all。`,
+          exampleRecord: `主机记录：@  |  类型：TXT  |  记录值：v=spf1 ${defaultInclude} ~all`,
+        };
+      } else {
+        spfItem = {
+          key: "spf",
+          title: "SPF（发信服务器白名单）",
+          status: "yellow",
+          badgeText: badgeMap.yellow,
+          shortConclusion: `已配置 SPF，但有细节建议核对：${yellowReasons.join("；")}。`,
+          foundRecords: spfRecords,
+          extraNote: lookupSummary,
+          meaning:
+            !providerIncludeOk && provider
+              ? `根据 MX 记录，你的邮箱识别为 ${provider.name}，但当前 SPF 里没有出现其标准 ${provider.spfDocInclude}。如果你是通过该服务商正常发开发信，缺少对应的 include 会导致 SPF 验证不通过（若域名使用自建发信 IP 段或定制子域，可忽略此提示）。`
+              : "SPF 结尾为 ?all 或缺少 ~all/-all 时，收件方无法明确拒绝未授权的发信行为，防伪造效果较弱。",
+          fixMessage: `你好，公司域名 ${domain} 的 SPF 记录建议检查一下：${yellowReasons.join("；")}。如果业务员通过 ${provider ? provider.name : "企业邮箱"} 正常发信，请帮忙确认是否需要补充 ${defaultInclude}，并将结尾设为 ~all 或 -all。`,
+          exampleRecord: `主机记录：@  |  类型：TXT  |  记录值：v=spf1 ${defaultInclude} ~all`,
+        };
+      }
+    }
+
+    // --- DKIM ---
+    let dkimItem: CheckItem;
+    if (provider && provider.dkimSelectors && provider.dkimSelectors.length > 0) {
+      const dkimFound: string[] = [];
+      for (const sel of provider.dkimSelectors) {
+        const qName = `${sel}._domainkey.${domain}`;
+        try {
+          const resp = await queryDns(qName, "TXT");
+          const answers = resp.Answer ?? [];
+          for (const ans of answers) {
+            if (ans.type === 16) {
+              const cleaned = cleanTxtData(ans.data);
+              if (/v=dkim1|p=/i.test(cleaned)) {
+                dkimFound.push(`${qName} (TXT) → ${cleaned}`);
+              }
+            } else if (ans.type === 5) {
+              dkimFound.push(`${qName} (CNAME) → ${ans.data}`);
+            }
+          }
+        } catch {
+          // 单个选择器查询异常时不中断
+        }
+      }
+
+      const selText = provider.dkimSelectors.map(s => `${s}._domainkey`).join("、");
+      if (dkimFound.length > 0) {
+        dkimItem = {
+          key: "dkim",
+          title: "DKIM（邮件数字签名）",
+          status: "green",
+          badgeText: "通过",
+          shortConclusion: `已通过 ${provider.name} 官方默认选择器（${selText}）查到 DKIM 公钥记录。`,
+          foundRecords: dkimFound,
+          meaning:
+            "DKIM 给每封发出的邮件加上一把防篡改的数字印章。查到有效记录说明域名已具备 DKIM 签名基础，有助于通过收件方的身份校验。",
+          fixMessage: `域名 ${domain} 的 DKIM 默认选择器（${selText}）已查到解析记录，建议确认邮箱后台的“开启签名”开关处于启用状态即可。`,
+          exampleRecord: "当前已查到解析记录，无需重复添加。",
+        };
+      } else {
+        dkimItem = {
+          key: "dkim",
+          title: "DKIM（邮件数字签名）",
+          status: "yellow",
+          badgeText: "需后台确认",
+          shortConclusion: `按 ${provider.name} 默认选择器（${selText}）未查到记录。没查到不等于没配置，请在邮箱后台确认。`,
+          foundRecords: [],
+          meaning:
+            "DKIM 需要知道具体的“选择器（Selector）”名称才能从外部查到。有些企业会在后台改用自定义选择器名称，因此这里没查到不代表一定没配；但如果确实没开，开发信在 Gmail、Outlook 等海外收件箱更容易进垃圾箱。",
+          fixMessage: `你好，我用 ${provider.name} 的默认选择器（${selText}）查询了公司域名 ${domain} 的 DKIM 记录，暂时没有查到。请帮忙登录邮箱管理后台确认 DKIM 签名是否已开启；如果还没开启，麻烦按后台提示把 DKIM 解析加到 DNS 并启用签名。`,
+          exampleRecord: provider.dkimGuide,
+        };
+      }
+    } else {
+      const reason = provider
+        ? `${provider.name} 的 DKIM 选择器由后台生成或管理员自定义，官方文档未固定统一前缀，外部无法直接猜出。`
+        : "当前未匹配到固定默认选择器的邮箱服务商，外部无法直接猜出 DKIM 选择器名称。";
+      dkimItem = {
+        key: "dkim",
+        title: "DKIM（邮件数字签名）",
+        status: "yellow",
+        badgeText: "需后台确认",
+        shortConclusion: "请在邮箱后台查看 DKIM 是否开启。",
+        foundRecords: [],
+        meaning: `${reason} DKIM（邮件数字签名）用于证明邮件确实由你公司域名发出且中途未被篡改，建议务必在邮箱管理后台核对一次。`,
+        fixMessage: `你好，请帮忙登录${provider ? provider.name : "公司企业邮箱"}管理后台，检查域名 ${domain} 的 DKIM 验证是否已经开启并显示“已验证”。如果尚未配置，请把后台生成的 DKIM 记录添加到域名 DNS 并启用。`,
+        exampleRecord: provider
+          ? provider.dkimGuide
+          : "在企业邮箱管理后台找到“安全设置 / DKIM 验证”，按页面提示将生成的 TXT 或 CNAME 记录添加到 DNS 后开启。",
+      };
+    }
+
+    // --- DMARC ---
+    const dmarcTxts = (dmarcRes.Answer ?? [])
+      .filter(a => a.type === 16)
+      .map(a => cleanTxtData(a.data));
+    const dmarcRecords = dmarcTxts.filter(t => /^v=dmarc1\b/i.test(t.trim()));
+
+    let dmarcItem: CheckItem;
+    if (dmarcRecords.length === 0) {
+      dmarcItem = {
+        key: "dmarc",
+        title: "DMARC（验证失败处理规则）",
+        status: "red",
+        badgeText: "需要改",
+        shortConclusion: "未查到 _dmarc 记录，缺少 DMARC 策略。",
+        foundRecords: [],
+        meaning:
+          "DMARC 用来告诉收件方：当一封邮件的 SPF 和 DKIM 验证不通过时，是放行、放进垃圾箱还是直接拒收。没有 DMARC 时，既不符合 Google/Microsoft 对高发信量域名的要求，也无法防止他人伪造你公司域名群发垃圾邮件。",
+        fixMessage: `你好，我检查了公司发信域名 ${domain} 的 DNS 解析，目前缺少 DMARC 记录（_dmarc.${domain}）。请帮忙先添加一条观察模式的 DMARC TXT 记录（p=none），稳定运行一段时间确认业务邮件无异常后，再视情况收紧为 p=quarantine 或 p=reject。`,
+        exampleRecord: `主机记录：_dmarc  |  类型：TXT  |  记录值：v=DMARC1; p=none; rua=mailto:dmarc@${domain}`,
+      };
+    } else {
+      const rec = dmarcRecords[0];
+      const pMatch = rec.match(/(?:^|[;\s])p\s*=\s*(none|quarantine|reject)\b/i);
+      const policy = pMatch ? pMatch[1].toLowerCase() : "unknown";
+      const ruaMatch = rec.match(/(?:^|[;\s])rua\s*=\s*([^;]+)/i);
+      const hasRua = Boolean(ruaMatch && ruaMatch[1].trim());
+      const ruaNote = hasRua
+        ? `已配置汇总报告接收地址（rua）：${ruaMatch![1].trim()}。`
+        : "未配置 rua（汇总报告接收邮箱）：建议加上 rua=mailto:你的邮箱，方便定期收到谁在冒用你域名发信的报告。";
+
+      if (policy === "quarantine" || policy === "reject") {
+        dmarcItem = {
+          key: "dmarc",
+          title: "DMARC（验证失败处理规则）",
+          status: "green",
+          badgeText: "通过",
+          shortConclusion: `已配置严格 DMARC 策略（p=${policy}）。`,
+          foundRecords: dmarcRecords,
+          extraNote: ruaNote,
+          meaning:
+            policy === "reject"
+              ? "p=reject 表示验证不通过的冒充邮件会被收件方直接拒收，防护力度到位。"
+              : "p=quarantine 表示验证不通过的冒充邮件会被收件方放进垃圾箱，已具备较强的防伪造保护。",
+          fixMessage: hasRua
+            ? `域名 ${domain} 的 DMARC 策略已配置为 p=${policy} 且已设置报告接收地址，暂时不需要修改。`
+            : `你好，公司域名 ${domain} 的 DMARC 策略已设为 p=${policy}，但还没有配置 rua 报告接收邮箱。建议在现有 _dmarc 记录末尾补充 rua=mailto:dmarc@${domain}，方便排查发信异常。`,
+          exampleRecord: hasRua
+            ? "当前无需修改。"
+            : `主机记录：_dmarc  |  类型：TXT  |  记录值：v=DMARC1; p=${policy}; rua=mailto:dmarc@${domain}`,
+        };
+      } else if (policy === "none") {
+        dmarcItem = {
+          key: "dmarc",
+          title: "DMARC（验证失败处理规则）",
+          status: "yellow",
+          badgeText: "建议完善",
+          shortConclusion: "已配置 DMARC，但当前为仅监控模式（p=none）。",
+          foundRecords: dmarcRecords,
+          extraNote: ruaNote,
+          meaning:
+            "p=none 表示只记录、不拦截，适合刚上线时观察 1～2 周，确认所有发信渠道都通过验证后再升级到 p=quarantine（进垃圾箱）或 p=reject（直接拒收）。",
+          fixMessage: `你好，公司域名 ${domain} 的 DMARC 目前是 p=none（仅监控模式）。如果 SPF 和 DKIM 都已确认正常，且近期没有第三方发信工具报错，建议逐步将策略升级为 p=quarantine 或 p=reject，并确认已配置 rua 报告邮箱。`,
+          exampleRecord: `主机记录：_dmarc  |  类型：TXT  |  记录值：v=DMARC1; p=quarantine; rua=mailto:dmarc@${domain}`,
+        };
+      } else {
+        dmarcItem = {
+          key: "dmarc",
+          title: "DMARC（验证失败处理规则）",
+          status: "red",
+          badgeText: "需要改",
+          shortConclusion: "查到了 _dmarc 记录，但缺少有效的 p= 策略值。",
+          foundRecords: dmarcRecords,
+          extraNote: ruaNote,
+          meaning: "DMARC 记录必须包含 p=none、p=quarantine 或 p=reject 之一，否则收件方无法正常解析。",
+          fixMessage: `你好，公司域名 ${domain} 的 _dmarc 记录里缺少有效的 p= 参数。请帮忙检查并修正为标准格式。`,
+          exampleRecord: `主机记录：_dmarc  |  类型：TXT  |  记录值：v=DMARC1; p=none; rua=mailto:dmarc@${domain}`,
+        };
+      }
+    }
+
+    return {
+      domain,
+      nxdomain,
+      providerName,
+      personal: Boolean(personalLabel),
+      items: [mxItem, spfItem, dkimItem, dmarcItem],
+    };
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function statusStyles(status: StatusLevel) {
+    if (status === "green") {
+      return {
+        dot: "bg-emerald-600 dark:bg-emerald-400",
+        badge:
+          "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+        border: "border-emerald-200 dark:border-emerald-900/70",
+      };
+    }
+    if (status === "yellow") {
+      return {
+        dot: "bg-amber-500 dark:bg-amber-400",
+        badge:
+          "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
+        border: "border-amber-200 dark:border-amber-900/70",
+      };
+    }
+    return {
+      dot: "bg-red-600 dark:bg-red-400",
+      badge:
+        "border-red-300 bg-red-50 text-red-800 dark:border-red-800 dark:bg-red-950/60 dark:text-red-300",
+      border: "border-red-200 dark:border-red-900/70",
+    };
+  }
+
+  function setupDomainChecker() {
+    const form = document.getElementById("domain-check-form") as HTMLFormElement | null;
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = "1";
+
+    const input = document.getElementById("domain-input") as HTMLInputElement;
+    const submitBtn = document.getElementById("check-submit-btn") as HTMLButtonElement;
+    const inputErr = document.getElementById("input-error") as HTMLElement;
+    const loadingBox = document.getElementById("check-loading") as HTMLElement;
+    const errorBox = document.getElementById("check-error") as HTMLElement;
+    const errorDetail = document.getElementById("check-error-detail") as HTMLElement;
+    const resultsBox = document.getElementById("check-results") as HTMLElement;
+    const summaryHeadline = document.getElementById("summary-headline") as HTMLElement;
+    const summaryDomain = document.getElementById("summary-domain") as HTMLElement;
+    const summarySub = document.getElementById("summary-sub") as HTMLElement;
+    const summaryBadges = document.getElementById("summary-badges") as HTMLElement;
+    const cardsContainer = document.getElementById("result-cards") as HTMLElement;
+
+    const showInputError = (msg: string) => {
+      inputErr.textContent = msg;
+      inputErr.hidden = false;
+    };
+    const clearInputError = () => {
+      inputErr.textContent = "";
+      inputErr.hidden = true;
+    };
+
+    const renderResult = (res: Awaited<ReturnType<typeof runDomainCheck>>) => {
+      const counts = { green: 0, yellow: 0, red: 0 };
+      res.items.forEach(item => counts[item.status]++);
+
+      const parts: string[] = [];
+      if (counts.green > 0) parts.push(`${counts.green} 项通过`);
+      if (counts.yellow > 0) parts.push(`${counts.yellow} 项需确认或完善`);
+      if (counts.red > 0) parts.push(`${counts.red} 项需要改`);
+
+      summaryHeadline.textContent = res.nxdomain
+        ? "未查到该域名的公开解析记录"
+        : parts.join("，");
+      summaryDomain.textContent = `检测域名：${res.domain}`;
+      summarySub.textContent = res.personal
+        ? `这是${res.providerName}的公共域名，解析由邮箱服务商管理，下面的结果只作参考。用个人邮箱发信的不需要做这项体检；要查自己公司的发信配置，请输入公司域名。`
+        : res.nxdomain
+        ? "DNS 返回域名不存在（NXDOMAIN），请核对拼写是否正确，或确认域名是否已注册并生效。"
+        : counts.red > 0
+          ? `识别邮箱服务商：${res.providerName}。建议优先处理标红项目，可直接展开下方卡片复制修改说明发给 IT 或邮箱服务商。`
+          : counts.yellow > 0
+            ? `识别邮箱服务商：${res.providerName}。没有发现严重阻塞项，建议按标黄提示在邮箱后台做一次确认。`
+            : `识别邮箱服务商：${res.providerName}。四项基础发信解析均已查到并符合常规要求。`;
+
+      summaryBadges.innerHTML = res.items
+        .map(item => {
+          const st = statusStyles(item.status);
+          const shortName = item.key.toUpperCase();
+          return `<span class="inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 ${st.badge}"><span class="h-2 w-2 rounded-full ${st.dot}"></span>${shortName}：${escapeHtml(item.badgeText)}</span>`;
+        })
+        .join("");
+
+      cardsContainer.innerHTML = res.items
+        .map((item, idx) => {
+          const st = statusStyles(item.status);
+          const recordsHtml =
+            item.foundRecords.length > 0
+              ? `<ul class="mt-1.5 space-y-1">${item.foundRecords
+                  .map(
+                    r =>
+                      `<li class="bg-muted/70 break-all rounded-sm px-2.5 py-1.5 font-mono text-xs">${escapeHtml(r)}</li>`
+                  )
+                  .join("")}</ul>`
+              : `<p class="text-muted-foreground mt-1 text-xs">未查到对应 DNS 记录。</p>`;
+
+          const extraHtml = item.extraNote
+            ? `<p class="text-muted-foreground mt-2 text-xs">${escapeHtml(item.extraNote)}</p>`
+            : "";
+
+          return `
+            <details open class="rounded-sm border ${st.border} bg-background">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-3 p-4 select-none">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="h-2.5 w-2.5 shrink-0 rounded-full ${st.dot}" aria-hidden="true"></span>
+                    <h3 class="font-serif text-base font-black">${escapeHtml(item.title)}</h3>
+                    <span class="rounded-sm border px-2 py-0.5 text-xs font-medium ${st.badge}">${escapeHtml(item.badgeText)}</span>
+                  </div>
+                  <p class="text-muted-foreground mt-1.5 text-sm leading-relaxed">${escapeHtml(item.shortConclusion)}</p>
+                </div>
+                <span class="text-muted-foreground shrink-0 pt-0.5 text-xs">展开/收起</span>
+              </summary>
+              <div class="border-border space-y-4 border-t px-4 py-4 text-sm leading-relaxed">
+                <div>
+                  <h4 class="text-xs font-semibold tracking-wide uppercase text-muted-foreground">1. 查到了什么</h4>
+                  ${recordsHtml}
+                  ${extraHtml}
+                </div>
+                <div>
+                  <h4 class="text-xs font-semibold tracking-wide uppercase text-muted-foreground">2. 这对发开发信意味着什么</h4>
+                  <p class="mt-1">${escapeHtml(item.meaning)}</p>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-xs font-semibold tracking-wide uppercase text-muted-foreground">3. 怎么改（可直接发给 IT 或邮箱服务商）</h4>
+                    <button
+                      type="button"
+                      data-copy-idx="${idx}"
+                      class="copy-fix-btn border-border hover:bg-muted rounded-sm border px-2.5 py-1 text-xs font-medium"
+                    >
+                      复制这段话
+                    </button>
+                  </div>
+                  <p class="bg-muted/50 mt-1.5 rounded-sm p-3 text-xs leading-relaxed">${escapeHtml(item.fixMessage)}</p>
+                  <p class="text-muted-foreground mt-2 text-xs">
+                    <span class="font-semibold text-foreground">示例记录 / 操作参考：</span>
+                    <span class="font-mono break-all">${escapeHtml(item.exampleRecord)}</span>
+                  </p>
+                </div>
+              </div>
+            </details>
+          `;
+        })
+        .join("");
+
+      cardsContainer.querySelectorAll<HTMLButtonElement>(".copy-fix-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.dataset.copyIdx);
+          const item = res.items[idx];
+          if (!item) return;
+          const textToCopy = `${item.fixMessage}\n参考记录：${item.exampleRecord}`;
+          try {
+            await navigator.clipboard.writeText(textToCopy);
+            btn.textContent = "已复制";
+            window.setTimeout(() => {
+              btn.textContent = "复制这段话";
+            }, 1800);
+          } catch {
+            btn.textContent = "请手动选中复制";
+          }
+        });
+      });
+    };
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      clearInputError();
+      errorBox.hidden = true;
+
+      const parsed = parseDomainInput(input.value);
+      if (parsed.error || !parsed.domain) {
+        resultsBox.hidden = true;
+        showInputError(parsed.error ?? "请输入有效的域名或邮箱。");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "体检中…";
+      loadingBox.hidden = false;
+      resultsBox.hidden = true;
+
+      try {
+        const result = await runDomainCheck(parsed.domain);
+        renderResult(result);
+        resultsBox.hidden = false;
+      } catch (err) {
+        errorDetail.textContent =
+          err instanceof Error
+            ? `原因：${err.message}。请检查网络连接后重试。`
+            : "网络请求超时或被拦截，请稍后再试。";
+        errorBox.hidden = false;
+      } finally {
+        loadingBox.hidden = true;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "开始体检";
+      }
+    });
+  }
+
+  setupDomainChecker();
+  document.addEventListener("astro:page-load", setupDomainChecker);
+</script>
