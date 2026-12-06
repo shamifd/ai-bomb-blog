@@ -141,7 +141,7 @@ const siteData = JSON.stringify({
           {leadImg && (
             <figure class="order-last md:order-first">
               <a href={getPostUrl(lead.id, lead.filePath, locale)} class="border-border bg-muted block overflow-hidden border">
-                <img src={leadImg.src} alt={leadImg.alt} loading="eager" class="block w-full" />
+                <img src={leadImg.src} alt={leadImg.alt} loading="eager" class="block aspect-[4/3] w-full object-cover object-top" />
               </a>
               <figcaption class="text-muted-foreground mt-2 text-xs leading-relaxed">{leadImg.alt}</figcaption>
             </figure>
