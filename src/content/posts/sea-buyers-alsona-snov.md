@@ -17,7 +17,7 @@ faq:
 
 做新加坡、马来西亚、印尼、越南市场的中国外贸工厂和贸易商，找买家时常遇到同一个难处：东南亚中小企业占比高，不少商家只在 Instagram、Facebook 或 Shopee 上开店，领英资料也不完整，直接套用欧美市场那套找大品牌采购的方法，往往跑不出多少有效线索。
 
-在《[找海外买家先看卡在哪：查邮箱和盯招聘信号的分工](/posts/snov-vs-alsona-find-buyers/)》《[盯海外公司招聘信号：Alsona找正在扩张的买家](/posts/alsona-hiring-signals/)》《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》和《[家居外贸找海外买家，先筛扩招品牌再锁定采购本人](/posts/home-goods-buyers-alsona-snov/)》几篇里，已经分别拆过 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body_sea1) 和 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body_sea1) 的基础用法。这次把两款工具放到同一批东南亚公司上做对照：先让 Alsona 在新、马、印尼、越四国筛出有信号动静的公司，再把同一批公司的官网域名放进 Snov.io 查人和验证邮箱，看两边各能补上什么、四个国家相差多少。
+在《[找海外买家先看卡在哪：查邮箱和盯招聘信号的分工](/posts/snov-vs-alsona-find-buyers/)》《[盯海外公司招聘信号：Alsona找正在扩张的买家](/posts/alsona-hiring-signals/)》《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》和《[家居外贸找海外买家，先筛扩招品牌再锁定采购本人](/posts/home-goods-buyers-alsona-snov/)》几篇里，已经分别拆过 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body_sea1) 和 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body_sea1) 的基础用法。这次把两款工具放到同一批东南亚公司上做对照：先让 Alsona 在新、马、印尼、越四国筛出有信号动静的公司，再把同一批公司的官网域名放进 Snov.io 查人和验证邮箱，看两边各能补上什么、四个国家相差多少。
 
 这次用的 35 家公司，是 Alsona 后台在 11 月 30 日至 12 月 2 日自动找出来的，其中 22 家又拿去 Snov.io 查过，没有经过随机抽样。下面的数字只代表这批公司，不能当成两款工具在整个东南亚的覆盖率；马来西亚和越南的公司尤其少，这两国的结论更要谨慎看待。
 
@@ -60,7 +60,7 @@ faq:
 
 Alsona 找出的 35 家东南亚公司里，窄口径 22 家有 6 家网站栏不是独立官网（Instagram 2 家、Facebook 1 家、Shopee 1 家、bit.ly 短链 1 家、空着 1 家），宽口径的 Jiniso Official 网站栏也是空的。去掉这 7 家，剩下 28 家有可用的官网域名。
 
-受免费账号点数限制，我按优先级在 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body_sea1) 的 Domain Search 里查了其中 **22 个域名**（Alsona 找到采购岗的 8 家全查，其余按补齐四国的顺序查，没查的 6 家都是印尼公司）。
+受免费账号点数限制，我按优先级在 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body_sea1) 的 Domain Search 里查了其中 **22 个域名**（Alsona 找到采购岗的 8 家全查，其余按补齐四国的顺序查，没查的 6 家都是印尼公司）。
 
 22 家按国家汇总，印尼的结果明显好于另外三国：
 
@@ -123,7 +123,7 @@ Snov.io 的查询结果也有局限，数据还要进一步清理：
 
 选哪款工具，主要看手里有没有域名名单、目标是哪个国家、客户规模多大：
 
-1. **手里已经有一份东南亚客户域名名单**：直接用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body_sea1)，先用免费 50 点查联系人和邮箱。Alsona 查不了指定域名。
+1. **手里已经有一份东南亚客户域名名单**：直接用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body_sea1)，先用免费 50 点查联系人和邮箱。Alsona 查不了指定域名。
 2. **手里没有名单、想先筛一轮有动静的公司**：可以用 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body_sea1)，把行业和岗位放宽到零售批发、多类采购岗和 200 人以内，再把筛出的官网域名放进 Snov.io 补人补邮箱。
 3. **看目标国家**：做印尼、目标是有独立官网的中大型零售商或进口商，这次样本里出采购岗的比例最高；做新加坡，中大型零售商能找到 Buyer，中小公司容易没有具名联系人；做马来西亚和越南，这次数量和采购岗都偏少，触达对象可以直接定成老板或创始人。
 4. **看客户规模**：员工几十到两百人左右、官网和领英都比较完整的品牌或贸易商，适合走“筛信号 + 查域名”这条路；十几人以下的小公司，往往只有老板一人或一个通用邮箱，按采购职位筛反而落空。
@@ -138,4 +138,4 @@ Snov.io 的查询结果也有局限，数据还要进一步清理：
 
 ---
 
-想照着跑一遍：[Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_cta_sea1) 免费 Trial 每个周期 50 点，查二十来个域名够用；[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta_sea1) 各档都有 7 天免费试用（要绑卡，到期前不取消会扣费）。
+想照着跑一遍：[Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_cta_sea1) 免费 Trial 每个周期 50 点，查二十来个域名够用；[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta_sea1) 各档都有 7 天免费试用（要绑卡，到期前不取消会扣费）。

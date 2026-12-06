@@ -69,7 +69,7 @@ Please reply by [Date] so we can plan our shipments.
 
 客户要求 DDP（完税后交货）、由国内出口方或境外关联公司做进口商的，12 月内按三步调整：
 
-1. **能谈回 DAP 就谈回 DAP**：买家本身有合格的美国进口主体的，把 1 月以后到港的新单从 DDP 改成 DAP 或 FOB，照样送货到门，进口商责任交回买方。这类沟通最好直接找到买方负责进口和物流的人，而不只是平时对接的采购；按买方官网域名查 Logistics、Import、Supply Chain 等岗位的联系人，可以用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body)，做法见《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》。
+1. **能谈回 DAP 就谈回 DAP**：买家本身有合格的美国进口主体的，把 1 月以后到港的新单从 DDP 改成 DAP 或 FOB，照样送货到门，进口商责任交回买方。这类沟通最好直接找到买方负责进口和物流的人，而不只是平时对接的采购；按买方官网域名查 Logistics、Import、Supply Chain 等岗位的联系人，可以用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body)，做法见《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》。
 2. **重算 DDP 报价**：必须接的 DDP 单，找验证级清关行重新报代理费，把合规清关的加价和万一被要求 Live Entry 的资金占用算进报价，不再沿用原来的包税一口价。
 3. **合同补责任分摊条款**：在途和 1 月前新签的 DDP 合同，书面写明“因目的港进口商新规引发的查验、更换清关行和滞港费用由双方按约定分摊”，不要口头答应替买方借第三方抬头清关。
 

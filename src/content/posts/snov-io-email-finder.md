@@ -17,7 +17,7 @@ faq:
 
 做外贸发开发信，最让人崩溃的往往不是老外不回，而是费半天劲找到一家目标客户官网，翻遍 Contact Us 只看到一个没人看的 info@ 公共邮箱；好不容易猜了几个采购邮箱发出去，结果一连串退信，把自己发件箱的信誉也拖垮了。
 
-其实不用手动翻官网、猜邮箱。下面用不少外贸 SOHO 在用的获客工具 **[Snov.io](https://snov.io?fp_ref=ai_bomb&sub_id=blog_body)** 走一遍：它有简体中文界面，不用配任何 API Key，打开网页就能上手，跑通“找客户邮箱 + 验真防退信”。
+其实不用手动翻官网、猜邮箱。下面用不少外贸 SOHO 在用的获客工具 **[Snov.io](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_body)** 走一遍：它有简体中文界面，不用配任何 API Key，打开网页就能上手，跑通“找客户邮箱 + 验真防退信”。
 
 > 本文最早发在公众号 **bomb_ai**，这里是独立站存档版。
 
@@ -55,4 +55,4 @@ faq:
 
 Snov.io 注册即送免费额度，不用绑卡，够外贸新手先拿几十家目标客户练手跑通流程。原文发表时正赶上官方黑五活动（12 月 4 日前年付 5 折），现在的价格以官网为准。
 
-* **Snov.io 官方网页端入口**：[https://snov.io?fp_ref=ai_bomb](https://snov.io?fp_ref=ai_bomb&sub_id=blog_cta)（后台右上角头像里可以切换成简体中文）
+* **Snov.io 官方网页端入口**：[https://snov.io?fp_ref=ai_bomb](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_cta)（后台右上角头像里可以切换成简体中文）

@@ -88,8 +88,8 @@ Snov.io 的套餐逻辑反过来：不按人头加价，也不限制连接的邮
 2. 用 [Alsona 的招聘信号](/posts/alsona-hiring-signals/)筛出一批高意向海外买家名单，导入 Snov.io 的 Campaigns；
 3. 搭一条“邮件首触达 + 领英查看主页 / 加好友”的双通道跟进序列，让系统在后台把回复筛出来。
 
-[Snov.io 官网注册](https://snov.io?fp_ref=ai_bomb&sub_id=blog_body)（建议用电脑浏览器打开），免费注册后就能体验完整工作台。
+[Snov.io 官网注册](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_body)（建议用电脑浏览器打开），免费注册后就能体验完整工作台。
 
 ## 六、 官方免费体验入口
 
-* **Snov.io 官方网页端入口**：[https://snov.io?fp_ref=ai_bomb](https://snov.io?fp_ref=ai_bomb&sub_id=blog_cta)
+* **Snov.io 官方网页端入口**：[https://snov.io?fp_ref=ai_bomb](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_cta)

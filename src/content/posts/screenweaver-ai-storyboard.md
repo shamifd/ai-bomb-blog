@@ -20,7 +20,7 @@ faq:
 
 很多人习惯直接拿一段英文剧本丢进通用生图工具抽卡：第 1 场穿橄榄绿连帽衫的男主，切到第 2 镜特写时直接换了张脸、衣服细节全变，连机位景别也毫无章法。前期分镜抽卡抽到崩溃，后期剪辑根本没法按正常节奏交付。
 
-顺着海外 AI 影视圈的讨论，我最近实测了一款专门解决前期分镜与角色一致性的工作台 **[ScreenWeaver](https://screenweaver.ai?fpr=ai_bomb&sub_id=blog_body)**。它没有一上来就让你盲目生成画面，而是把顺序彻底倒过来——**先自动拆解剧本场次、再锁定角色多角度设定表，最后批量出连续分镜**。
+顺着海外 AI 影视圈的讨论，我最近实测了一款专门解决前期分镜与角色一致性的工作台 **[ScreenWeaver](https://screenweaver.ai?fpr=ai_bomb&fp_sid=blog_body)**。它没有一上来就让你盲目生成画面，而是把顺序彻底倒过来——**先自动拆解剧本场次、再锁定角色多角度设定表，最后批量出连续分镜**。
 
 > 完整工具实测合集与出海 AI 工作流拆解，欢迎关注微信公众号 **bomb_ai**（知乎：**aibomb** / 小红书：**ai_bomb**）。
 
@@ -68,4 +68,4 @@ faq:
 
 建议正在布局海外 AI 短剧、剧情向短视频或出海内容营销的团队，先用永久免费版导入一段英文剧本实际跑一遍拆场与角色锁定流程：
 
-* **ScreenWeaver 官网直达入口（支持永久免费版体验）**：[https://screenweaver.ai?fpr=ai_bomb&sub_id=blog_cta](https://screenweaver.ai?fpr=ai_bomb&sub_id=blog_cta)
+* **ScreenWeaver 官网直达入口（支持永久免费版体验）**：[https://screenweaver.ai?fpr=ai_bomb&fp_sid=blog_cta](https://screenweaver.ai?fpr=ai_bomb&fp_sid=blog_cta)

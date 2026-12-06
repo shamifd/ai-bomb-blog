@@ -28,7 +28,7 @@ faq:
 
 ## 一、 注册账号，领取免费积分
 
-Snov.io 注册不用绑信用卡，可以用 Google 账号一键登录，也可以用工作邮箱注册：[Snov.io 官网注册](https://snov.io?fp_ref=ai_bomb&sub_id=blog_body)（建议用电脑浏览器打开）。
+Snov.io 注册不用绑信用卡，可以用 Google 账号一键登录，也可以用工作邮箱注册：[Snov.io 官网注册](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_body)（建议用电脑浏览器打开）。
 
 完成邮箱验证进入后台，点右上角头像就能看到积分余额。每成功抓取或验证 1 个有效邮箱，消耗 1 个积分。下图是试用账户的后台，跑完本文的演示用掉了 3 个积分。
 
@@ -83,4 +83,4 @@ Snov.io 注册不用绑信用卡，可以用 Google 账号一键登录，也可�
 
 ## 六、 官方免费体验入口
 
-* **Snov.io 官方网页端入口**：[https://snov.io?fp_ref=ai_bomb](https://snov.io?fp_ref=ai_bomb&sub_id=blog_cta)
+* **Snov.io 官方网页端入口**：[https://snov.io?fp_ref=ai_bomb](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_cta)

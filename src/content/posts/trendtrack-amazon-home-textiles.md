@@ -17,7 +17,7 @@ faq:
 
 做亚马逊小件家居（毛巾、浴巾、床单四件套等）的卖家，选品和改详情页时常遇到一个瓶颈：想摸清欧美消费者到底愿意为哪些功能买单，做海外问卷周期长、成本高；而只盯着站内同类目榜单看，同款规格和卖点已经高度同质化。
 
-亚马逊后台本身提供了不少选品与消费者洞察工具，先把这些官方功能用透，能解决很大一部分站内判断；但它们记录的都是**站内已经发生的搜索、购买和退货抱怨**。那些正在海外独立站兴起、还没铺满亚马逊的卖点，往往先出现在 DTC 家居品牌的 Shopify 店铺和 Meta 广告里。用 [Trendtrack](https://trendtrack.io?fpr=samuel-106640&sub_id=blog_body) 查看这类站外信号，补的就是这一块时间差。
+亚马逊后台本身提供了不少选品与消费者洞察工具，先把这些官方功能用透，能解决很大一部分站内判断；但它们记录的都是**站内已经发生的搜索、购买和退货抱怨**。那些正在海外独立站兴起、还没铺满亚马逊的卖点，往往先出现在 DTC 家居品牌的 Shopify 店铺和 Meta 广告里。用 [Trendtrack](https://trendtrack.io?fpr=samuel-106640&fp_sid=blog_body) 查看这类站外信号，补的就是这一块时间差。
 
 > 插件的安装和面板功能，Trendtrack 首篇[《Trendtrack看同行Shopify流量与广告》](/posts/trendtrack-shopify-spy/)已经讲过，这篇不重复，篇幅放在“看到的东西怎么变成选品和文案判断”。
 
@@ -101,4 +101,4 @@ faq:
 
 亚马逊后台解决的是“站内存量竞争里怎么抢转化”，站外 DTC 品牌提示的是“下一个被消费者认可的产品卖点在哪里”。把两边的信号放在一起对照，改主图、写五点和开新品时，就不用只靠经验拍板。
 
-* **Trendtrack 官方注册与免费插件**：[https://trendtrack.io?fpr=samuel-106640](https://trendtrack.io?fpr=samuel-106640&sub_id=blog_cta)
+* **Trendtrack 官方注册与免费插件**：[https://trendtrack.io?fpr=samuel-106640](https://trendtrack.io?fpr=samuel-106640&fp_sid=blog_cta)

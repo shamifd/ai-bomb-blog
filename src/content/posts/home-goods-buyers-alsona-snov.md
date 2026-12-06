@@ -17,7 +17,7 @@ faq:
 
 做家具、家纺和家居饰品的外贸工厂与工贸一体公司，开发美国、英国品牌商和家居零售商时，常遇到两个卡点：一是手里攒了一堆品牌官网，但不知道哪家近期正在扩品、手头有新增采购预算；二是好不容易找到公司线索，却不确定开发信该发给管理层、电商运营还是负责找供应商的买手。
 
-关于查邮箱与盯招聘信号的分工及基础设置，在《[找海外买家先看卡在哪：查邮箱和盯招聘信号的分工](/posts/snov-vs-alsona-find-buyers/)》《[盯海外公司招聘信号：Alsona找正在扩张的买家](/posts/alsona-hiring-signals/)》《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》几篇里已经分别拆解过，这里不再重复基础操作步骤。这次直接针对美英家居赛道跑出一份真实名单：先用 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 筛出近期在招人扩张的家居品牌，再把品牌官网域名放进 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 批量挖采购与商品企划岗位、验证邮箱可用性，最后把两边抓出来的人名和职位放在一起逐条核对。
+关于查邮箱与盯招聘信号的分工及基础设置，在《[找海外买家先看卡在哪：查邮箱和盯招聘信号的分工](/posts/snov-vs-alsona-find-buyers/)》《[盯海外公司招聘信号：Alsona找正在扩张的买家](/posts/alsona-hiring-signals/)》《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》几篇里已经分别拆解过，这里不再重复基础操作步骤。这次直接针对美英家居赛道跑出一份真实名单：先用 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 筛出近期在招人扩张的家居品牌，再把品牌官网域名放进 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 批量挖采购与商品企划岗位、验证邮箱可用性，最后把两边抓出来的人名和职位放在一起逐条核对。
 
 ## 一、用 Alsona 筛出在扩招的家居品牌，看清招聘证据背后的边界
 
@@ -48,7 +48,7 @@ faq:
 
 ## 二、拿 10 个家居品牌域名进 Snov.io 批量挖采购岗位
 
-剔除无关公司后，挑出名单里的 10 个美英家居品牌官网域名，放进 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 的域名搜索（Domain Search）模块。逐一打开结果页，按 `Buyer`、`Purchasing`、`Sourcing`、`Merchandis` 等关键词筛选与采购、买手、商品企划相关的岗位。
+剔除无关公司后，挑出名单里的 10 个美英家居品牌官网域名，放进 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 的域名搜索（Domain Search）模块。逐一打开结果页，按 `Buyer`、`Purchasing`、`Sourcing`、`Merchandis` 等关键词筛选与采购、买手、商品企划相关的岗位。
 
 下表为 10 个域名的检索与关键词命中统计（“潜在客户”“所有域名邮箱地址”“通用联系人”三列为后台各自独立统计口径，不做加总；命中记录按列表条目计，同一人若有多条档案会分别计入）：
 
@@ -78,7 +78,7 @@ faq:
 
 ## 三、揭示并验证 3 个采购邮箱，核对两边名单能不能对上
 
-在 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 后台，必须先将目标联系人“保存至列表”才能揭示完整邮箱地址。按关键词命中数从高到低，选取 Lulu and Georgia、Joon Loloi 和 Harbour 三家品牌，各挑出 1 位对口买手或商品负责人存入专属核验列表，揭示邮箱后逐一提交到单个邮箱地址验证模块。
+在 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 后台，必须先将目标联系人“保存至列表”才能揭示完整邮箱地址。按关键词命中数从高到低，选取 Lulu and Georgia、Joon Loloi 和 Harbour 三家品牌，各挑出 1 位对口买手或商品负责人存入专属核验列表，揭示邮箱后逐一提交到单个邮箱地址验证模块。
 
 ![核验列表：三家品牌各一位采购或商品负责人](/images/home-buyers/C1.jpg)
 
@@ -115,7 +115,7 @@ faq:
 - 团队需要建立标准化的开发前置动作：先看公司动态排优先级，再按具体采购/商品企划岗位提取 Valid 绿灯邮箱，避免盲发拉低企业邮箱送达率。
 
 **什么情况别买（或别同时开两套）：**
-- **手里已经有几十上百家明确的目标客户域名**：如果目标品牌名单已经固定，不需要再花预算买 Alsona 扫全网招聘信号，直接用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 免费 Trial 的 50 点额度按域名找买手、验邮箱就够了。
+- **手里已经有几十上百家明确的目标客户域名**：如果目标品牌名单已经固定，不需要再花预算买 Alsona 扫全网招聘信号，直接用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 免费 Trial 的 50 点额度按域名找买手、验邮箱就够了。
 - **纯内贸转型、没有英文官网与标准化产品目录的工厂**：即便通过工具拿到了绿灯 Valid 邮箱，海外买手收到开发信后点开链接却看不到清晰的产品规格、材质认证和打样周期，依然很难推进报价，工具补不了前端展示基建的短板。
 - **主攻东南亚或其他非英语本地家居市场**：本次家居 Agent 仅针对美国、英国（及设置中的德国）英文商业环境运行，同期另开了一个东南亚 Agent（新加坡、马来西亚、印尼、越南，体育用品行业），一个月只抓到 5 条信号、11 家公司，越南只有 1 家，覆盖明显比美英薄。主攻东南亚的，先用免费试用跑一遍自己的品类再决定。
 
@@ -123,4 +123,4 @@ faq:
 
 ---
 
-想照着跑一遍：[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta) 各档都有 7 天免费试用（要绑卡，到期前不取消会扣费）；[Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_cta) 免费 Trial 每月 50 点，查十来个域名够用。
+想照着跑一遍：[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta) 各档都有 7 天免费试用（要绑卡，到期前不取消会扣费）；[Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_cta) 免费 Trial 每月 50 点，查十来个域名够用。

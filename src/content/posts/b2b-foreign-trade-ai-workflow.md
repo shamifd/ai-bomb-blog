@@ -41,7 +41,7 @@ faq:
 
 拿到目标公司和采购决策人名单后，千万不要直接用新注册的企业邮箱硬发，极易触发海外服务器垃圾箱拦截。
 
-第二步把名单导入 **[Snov.io](https://snov.io?fp_ref=ai_bomb&sub_id=blog_body)** 完成三件事：
+第二步把名单导入 **[Snov.io](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_body)** 完成三件事：
 
 1. **邮箱三色验真**：一键过滤掉无效和易退信地址，把硬退信率压到最低，保护企业域名发信信誉。
 2. **开启 Email Warm-up 预热**：利用内置的无限邮箱连接与自动预热功能，每天自动与高信誉邮箱池互动养号，省去单独购买第三方预热软件的开销。
@@ -72,6 +72,6 @@ faq:
 以上四款工具均提供免费注册试用额度，建议先按顺序把免费流程跑通，再根据团队业务量按需升级：
 
 1. **买手招聘信号挖掘（Alsona）**：[前往官网开启试用](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta)
-2. **邮箱验真与邮件+领英自动化外联（Snov.io）**：[前往官网免费注册体验](https://snov.io?fp_ref=ai_bomb&sub_id=blog_cta)
+2. **邮箱验真与邮件+领英自动化外联（Snov.io）**：[前往官网免费注册体验](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_cta)
 3. **一客一页定制英文询盘落地页（GenPage）**：[前往官网免费创建首个页面](https://tolt.link/ai-bomb)
 4. **多语言商业产品视频配音（ElevenLabs）**：[前往官网免费试听生成](https://try.elevenlabs.io/ai_bomb?sid=blog_cta)

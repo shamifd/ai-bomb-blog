@@ -112,7 +112,7 @@ faq:
 
 再看买方行为。欧美采购团队的分工同样非常细致，你在独立站后台或 B2B 平台收到的第一封询盘，发信人头衔常常是 Purchasing Assistant 或 Sourcing Specialist（采购助理/寻源专员）。他们负责按主管划定的大方向收集三到五家工厂的报价、起订量和认证文件，汇总成对比表后再交给采购经理或产品总监拍板。如果外贸业务员把这种初期询价当成“客户刚刚产生需求”，只顾着拼几分钟回复模板报价，却不提供清晰可转发的规格参数单和认证汇总，助理在内部整理对比表时就会直接把你的信息过滤掉。
 
-> 收到助理发来的询盘后，可以用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 按对方官网域名查一下这家公司还有哪些采购、供应链负责人，再把报价抄给拍板的人，做法见《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》。
+> 收到助理发来的询盘后，可以用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 按对方官网域名查一下这家公司还有哪些采购、供应链负责人，再把报价抄给拍板的人，做法见《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》。
 
 ---
 
@@ -169,7 +169,7 @@ faq:
 ## 延伸阅读：报告里几件事，本站有对应的工具篇
 
 - 提前知道谁在扩张、快要采购：[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta) 盯招聘信号，见《[盯海外公司招聘信号：Alsona找正在扩张的买家](/posts/alsona-hiring-signals/)》
-- 找到询盘背后真正拍板的人：[Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_cta) 按域名找采购邮箱，见《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》
+- 找到询盘背后真正拍板的人：[Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_cta) 按域名找采购邮箱，见《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》
 - 两个工具怎么选：《[找海外买家先看卡在哪：查邮箱和盯招聘信号的分工](/posts/snov-vs-alsona-find-buyers/)》
 - 看大模型怎么描述你的品牌：[Howseen AI](https://howseen.ai/?ref=bluetti-259c) 免费诊断，见《[老外问 ChatGPT 买货只推同行？实测 GEO 工具 Howseen AI](/posts/howseen-ai-geo/)》
 

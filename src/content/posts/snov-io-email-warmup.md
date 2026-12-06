@@ -79,4 +79,4 @@ faq:
 
 Snov.io 新用户注册即可免费领取体验额度，可直接测试域名健康体检、三色邮箱验真与自动化外联工作台：
 
-* **Snov.io 官方网页端入口**：[https://snov.io?fp_ref=ai_bomb](https://snov.io?fp_ref=ai_bomb&sub_id=blog_cta)
+* **Snov.io 官方网页端入口**：[https://snov.io?fp_ref=ai_bomb](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_cta)

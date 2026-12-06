@@ -17,11 +17,11 @@ faq:
 
 做 B2B 外贸开发，业务员常卡在两种地方。一种是刚从海外展会回来，或者整理了两百个同行官网，名单就在手边，可点开网页只有 `info@` 公共邮箱，不知道该联系哪位采购负责人。另一种是刚切入一个新市场，手里没有现成名单，或者导出一大堆潜在客户，却不知道哪家公司近期真有预算扩充供应链，群发出去回复寥寥。
 
-这两种卡点，对应海外获客的两类工具：以 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 为代表的“按域名、领英查联系人，验证邮箱再跟进”，和以 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 为代表的“按招聘等公开信号筛出近期有动作的公司”。它们管的是开发客户前后两个环节，选哪个，先看自己卡在哪一步。
+这两种卡点，对应海外获客的两类工具：以 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 为代表的“按域名、领英查联系人，验证邮箱再跟进”，和以 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 为代表的“按招聘等公开信号筛出近期有动作的公司”。它们管的是开发客户前后两个环节，选哪个，先看自己卡在哪一步。
 
 ## 一、 先定从哪一端开始，再看两者怎么配合
 
-两款工具的基础操作，合集里的单篇已经分别讲过：[Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 按客户官网域名或领英页面批量提取联系人，给邮箱做有效性验证，还带邮箱预热和邮件加领英的多渠道跟进；[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 监控海外公司的招聘启事等动态，关联原始岗位描述，匹配决策人，并生成带招聘背景的首封邮件草稿。
+两款工具的基础操作，合集里的单篇已经分别讲过：[Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 按客户官网域名或领英页面批量提取联系人，给邮箱做有效性验证，还带邮箱预热和邮件加领英的多渠道跟进；[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 监控海外公司的招聘启事等动态，关联原始岗位描述，匹配决策人，并生成带招聘背景的首封邮件草稿。
 
 ### 第一步：盘点手头的线索，决定先开哪一端
 
@@ -114,4 +114,4 @@ faq:
 - **目标客户很少在英文招聘平台发招聘，先别买 Alsona**：招聘信号抓不到，线索量就上不去。要试的话，先用 7 天试用拿自己行业的真实关键词跑一轮，看线索量够不够，并在到期前取消自动续费。
 - **还没有固定发信邮箱和跟进流程，两个都先别买**：企业邮箱的域名解析没配好、英文产品资料和报价单没整理好、也没人每天处理回复的，买了自动化工具，额度多半闲着，草率群发还会拖累新邮箱的发信信誉。
 
-把找客户拆成“找时机”和“找对人”两件事，选工具就清楚了：没有明确买家方向时，用 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta) 从公开招聘动态里缩小范围；手里已经有目标公司名单时，用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_cta) 把决策人邮箱找准、把多渠道跟进跑稳。按当前卡住的环节，一步一步投入就行。
+把找客户拆成“找时机”和“找对人”两件事，选工具就清楚了：没有明确买家方向时，用 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta) 从公开招聘动态里缩小范围；手里已经有目标公司名单时，用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_cta) 把决策人邮箱找准、把多渠道跟进跑稳。按当前卡住的环节，一步一步投入就行。

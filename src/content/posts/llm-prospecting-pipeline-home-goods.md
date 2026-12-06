@@ -17,7 +17,7 @@ faq:
     a: "不建议。招聘信号只说明公司在扩张，证明不了对方要找新供应商；我们这次测的 Arteriors Home，工具解读出来的那条招聘原帖是应收账款岗。更稳的写法是从对方公开的职位职责或品类分工起头。"
 ---
 
-用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 按域名查一家美国家居品牌，比如 `luluandgeorgia.com`，单这一家就跑出 25 个带 `Buyer`、`Sourcing` 或 `Merchandis` 字样的英文职位：既有 `Senior Buyer, Furniture`、`Sourcing Coordinator`，也混着 `Associate Site Merchandiser`、`Senior Merchandise Planner`、`Site Merchandise Coordinator`。
+用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 按域名查一家美国家居品牌，比如 `luluandgeorgia.com`，单这一家就跑出 25 个带 `Buyer`、`Sourcing` 或 `Merchandis` 字样的英文职位：既有 `Senior Buyer, Furniture`、`Sourcing Coordinator`，也混着 `Associate Site Merchandiser`、`Senior Merchandise Planner`、`Site Merchandise Coordinator`。
 
 做家具、家纺、家居用品的外贸业务员和开发负责人，麻烦就出在这里。名单拿到手，哪几个人直接管供应商和下单、哪几个只管网站页面排品或视觉陈列，光看英文头衔很难分清；一个个切到领英翻履历，查上五六家公司就是上百个岗位。
 
@@ -37,7 +37,7 @@ faq:
 
 1. **一个付费版通用大模型账号**：我们用的是 Gemini 付费账号（网页版）和 ChatGPT 客户端，新开对话，直接粘贴文本。
 2. **一张去掉个人信息的公司与职位表**：
-   - 用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 按域名搜联系人的，把结果整理出来，或导出表格后删掉真人姓名、邮箱、领英个人主页链接等列，只留公司名、官网域名和英文职位名称。同一家公司查出多个相同职位（例如 Lulu and Georgia 有 6 条 `Assistant Buyer`），保留原样行数，能看出对方采购团队的规模。
+   - 用 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 按域名搜联系人的，把结果整理出来，或导出表格后删掉真人姓名、邮箱、领英个人主页链接等列，只留公司名、官网域名和英文职位名称。同一家公司查出多个相同职位（例如 Lulu and Georgia 有 6 条 `Assistant Buyer`），保留原样行数，能看出对方采购团队的规模。
    - 手头没有邮箱工具，也可以从领英公司页的员工列表里，把带采购、选品、供应链字样的英文职位按公司抄下来。
    - 同时在用 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 追踪海外品牌扩张信号的，把公司评分、联系人数和招聘或扩张证据原文一并整理进去；你在后台自己写的备注去掉，免得影响模型判断。
 
@@ -114,4 +114,4 @@ faq:
 1. **只复核两类职位**：模型标了“拿不准”的行，以及职称里带 `Operations`、`Sales`、`Office`、`Logistics` 的复合岗，结合自家产品和目标市场定去留。
 2. **核对排在前面的公司有没有真买手**：对照职位表，确认入围公司确实有 `Buyer`、`Sourcing`、`Purchasing` 这类岗位，评分高但只有行政助理的公司往后放。
 3. **改写带招聘推断的开头**：把“在招人所以要采购”的句子改成对方岗位职责或品类分工。
-4. **回工具验邮箱、建发信序列**：定好要联系的岗位，回到 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_cta) 找对应邮箱、验证，再导入发信序列。预热、送达排查和序列设置见《[开发信进垃圾箱领英受限：Snov.io进阶三招](/posts/snov-io-multichannel-outreach/)》。还没有目标公司清单、想先按扩张信号筛欧美品牌的，可以先用 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta) 拉一批名单，再接这套流程。
+4. **回工具验邮箱、建发信序列**：定好要联系的岗位，回到 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_cta) 找对应邮箱、验证，再导入发信序列。预热、送达排查和序列设置见《[开发信进垃圾箱领英受限：Snov.io进阶三招](/posts/snov-io-multichannel-outreach/)》。还没有目标公司清单、想先按扩张信号筛欧美品牌的，可以先用 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta) 拉一批名单，再接这套流程。

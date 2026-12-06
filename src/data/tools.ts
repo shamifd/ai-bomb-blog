@@ -31,7 +31,7 @@ export const TOOLS: Record<string, Tool> = {
     free: "注册送免费积分，不用绑卡",
     price: "$39/月起",
     url: "https://snov.io?fp_ref=ai_bomb",
-    subParam: "sub_id",
+    subParam: "fp_sid",
     ctaLabel: "去官网免费试用",
   },
   Alsona: {
@@ -71,7 +71,7 @@ export const TOOLS: Record<string, Tool> = {
     price: "Starter $49/月起",
     avoid: "个人卖家日常看竞品，免费插件就够，不必升级",
     url: "https://trendtrack.io?fpr=samuel-106640",
-    subParam: "sub_id",
+    subParam: "fp_sid",
     ctaLabel: "免费安装插件",
   },
   "Howseen AI": {
@@ -139,7 +139,7 @@ export const TOOLS: Record<string, Tool> = {
     price: "Auteur $39.99/月",
     avoid: "只测剧本拆解和前期分镜的，免费版就够",
     url: "https://screenweaver.ai?fpr=ai_bomb",
-    subParam: "sub_id",
+    subParam: "fp_sid",
     ctaLabel: "去官网免费体验",
   },
   "UGCfy AI": {
@@ -166,7 +166,7 @@ export const TOOLS: Record<string, Tool> = {
     price: "几十美元/月起（含商用授权）",
     avoid: "要真人手部握持、穿戴版型或透明材质的商品，仍需实拍",
     url: "https://claid.ai?via=ai_bomb",
-    subParam: "via_subid",
+    subParam: "fp_sid",
     ctaLabel: "去官网免费试用",
   },
   "Let's Enhance": {

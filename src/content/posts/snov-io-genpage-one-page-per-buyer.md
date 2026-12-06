@@ -17,7 +17,7 @@ faq:
 
 在《[别猜邮箱：Snov.io按官网域名批量找采购](/posts/snov-io-email-finder/)》和《[新邮箱群发全进垃圾箱，Snov.io预热救回送达率](/posts/snov-io-email-warmup/)》里，开发信的前半段已经跑通：按域名找出采购邮箱，做好验证和预热，让信尽量进收件箱。信送达之后还有一道坎：客户点开邮件，里面往往只有一个官网首页链接，或者一个几兆的 PDF 产品目录。
 
-手里的名单如果既有做批发的贸易商，又有找贴牌的品牌方，发同一个链接很难让对方几秒内看到对口的信息。把 [GenPage](https://tolt.link/ai-bomb) 生成的“一客一页”专属链接，通过自定义变量插进 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 的开发信序列，可以补上这一段。
+手里的名单如果既有做批发的贸易商，又有找贴牌的品牌方，发同一个链接很难让对方几秒内看到对口的信息。把 [GenPage](https://tolt.link/ai-bomb) 生成的“一客一页”专属链接，通过自定义变量插进 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 的开发信序列，可以补上这一段。
 
 这次用两组虚构示例买家（`Pacific Outdoor Gear` 的 Alex 和 `Nusantara Retail Group` 的 Maya，邮箱都是占位地址，没有向任何真实邮箱发信），在两个后台完整跑了一遍“生成专属页 → 导出 CSV → 映射自定义字段 → 序列变量预览”，下面把步骤、积分消耗和几个坑写清楚。
 
@@ -47,7 +47,7 @@ faq:
 
 ### 2. 把 CSV 导回 Snov.io，映射自定义字段
 
-保留 `Email`、`First Name`、`Company Name` 和 `GenPage URL` 四列，回到 [Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 的 **Prospects**，新建列表（这次叫 `GenPage Demo Test`），点 **Add prospects → Import from file** 上传：
+保留 `Email`、`First Name`、`Company Name` 和 `GenPage URL` 四列，回到 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 的 **Prospects**，新建列表（这次叫 `GenPage Demo Test`），点 **Add prospects → Import from file** 上传：
 
 - **字段映射**：前三列自动对上系统字段；第四列点 **Add custom field → Prospects field**，新建一个 `Text` 类型的自定义字段 `GenPage URL`，拖到对应列。
 - **不扣点**：导入设置页（Step 3）只有目标列表和去重规则（默认 `Merge data`），不会自动扣点验邮箱。操作前账号已用 `49 / 50` 点，导入 2 条联系人、建完草稿序列后仍是 `49 / 50`。
@@ -75,7 +75,7 @@ faq:
 
 两款工具的价格和免费额度（官网，2026-12-03）：
 
-- **[Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body)**：免费 Trial 每个计费周期 50 点、100 个收件人，不绑卡；Starter **$39/月**（1,000 点、5,000 个收件人），Pro S **$99/月**（5,000 点、25,000 个收件人）。
+- **[Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body)**：免费 Trial 每个计费周期 50 点、100 个收件人，不绑卡；Starter **$39/月**（1,000 点、5,000 个收件人），Pro S **$99/月**（5,000 点、25,000 个收件人）。
 - **[GenPage](https://tolt.link/ai-bomb)**：Free **$0/月**（每月 100 credits，页面和活动数不限，带“Made with GenPage”标识，用二级域名）；Pro **$79/月起**（年付价，500 credits/月，绑自有域名、去标识、直接导出到部分外联工具）；Scale **$249/月起**（2,500 credits/月，含热力图、会话录像和 HTML 编辑）。
 
 1. **零现金试跑**：Snov.io 免费 Trial + GenPage Free。建模板用掉约 30～40 credits 后，剩下约 60 credits 够生成 50 多条一客一页，先测 50 个高意向买家，现金支出 $0。代价是落地页带 GenPage 标识，不能绑自有域名。
@@ -91,4 +91,4 @@ faq:
 2. **低客单标品、客户习惯走平台下单**：买家看的是现货价格和平台担保，一客一页意义不大。
 3. **每月只跟进十几二十个重点客户的 SOHO**：客户少时，在邮件正文里手写两句定制说明或附一页精简报价单更快，不必为去标识每月多付 $79。
 
-GenPage 单独怎么做询盘页，见《[一张产品图，GenPage三分钟出英文询盘页](/posts/genpage-landing-page/)》。打算试的话，用两边的免费额度拿 10 个测试联系人跑一遍 CSV 导出和预览，确认变量替换都对，再决定要不要升级：[GenPage 免费建页](https://tolt.link/ai-bomb)、[Snov.io 免费试用](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_cta)。
+GenPage 单独怎么做询盘页，见《[一张产品图，GenPage三分钟出英文询盘页](/posts/genpage-landing-page/)》。打算试的话，用两边的免费额度拿 10 个测试联系人跑一遍 CSV 导出和预览，确认变量替换都对，再决定要不要升级：[GenPage 免费建页](https://tolt.link/ai-bomb)、[Snov.io 免费试用](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_cta)。
