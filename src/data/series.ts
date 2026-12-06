@@ -33,7 +33,10 @@ export const SERIES: Series[] = [
       },
       { step: "零回复先查送达：预热与域名体检", slug: "snov-io-email-warmup" },
       { step: "领英多账号轮换外联", slug: "snov-io-linkedin-rotation" },
-      { step: "开发信里插一客一页报价页（联动 GenPage）" },
+      {
+        step: "开发信里插一客一页报价页（联动 GenPage）",
+        slug: "snov-io-genpage-one-page-per-buyer",
+      },
     ],
     extra: {
       label: "番外：4 款工具串起一人外贸获客流程",
