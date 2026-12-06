@@ -4,7 +4,7 @@ tool: "Alsona × Snov.io"
 author: "ai_bomb"
 pubDatetime: 2026-12-06T11:12:00+08:00
 modDatetime: 2026-12-06T11:52:00+08:00
-description: "用 Snov.io 查一家美国家居品牌，常常跑出二三十个带 Buyer、Merchandising 的职位，谁真管采购很难一眼分清。这里给一条能换成自己品类的提示词，让大模型先分类、排先后、起草开头，再列出哪几处必须自己核。"
+description: "用 Snov.io 查一家美国家居品牌，常常跑出二三十个带 Buyer、Merchandising 的职位，谁真管采购很难一眼分清。这里给一条能换成自己品类的提示词，让大模型先分类、排先后、起草开头，再列出哪几点必须自己核。"
 tags:
   - 外贸获客
   - 工作流串联
@@ -109,7 +109,7 @@ faq:
 
 > Reaching out to Joon Loloi's furniture purchasing team—we are a Chinese furniture and home goods factory and would appreciate knowing your process for reviewing new suppliers.
 
-## 五、拿到模型结果后要自己核的几处
+## 五、拿到模型结果后要自己核的几点
 
 1. **只复核两类职位**：模型标了“拿不准”的行，以及职称里带 `Operations`、`Sales`、`Office`、`Logistics` 的复合岗，结合自家产品和目标市场定去留。
 2. **核对排在前面的公司有没有真买手**：对照职位表，确认入围公司确实有 `Buyer`、`Sourcing`、`Purchasing` 这类岗位，评分高但只有行政助理的公司往后放。
