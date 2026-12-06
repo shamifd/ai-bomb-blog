@@ -100,6 +100,13 @@ const pageDesc =
 
       <!-- 四项明细卡片容器 -->
       <div id="result-cards" class="space-y-3"></div>
+
+      <!-- 按诊断结论给下一步 -->
+      <div id="next-step" hidden class="border-border rounded-sm border p-4 text-sm leading-relaxed sm:p-5">
+        <p class="font-semibold">下一步</p>
+        <p id="next-step-text" class="text-muted-foreground mt-1"></p>
+        <ul id="next-step-links" class="mt-2 list-disc space-y-1 pl-5"></ul>
+      </div>
     </section>
 
     <!-- 为什么这些要配 -->
@@ -803,6 +810,19 @@ const pageDesc =
       };
     }
 
+    // 个人邮箱公共域名：DKIM 由服务商统一管理，不给企业邮后台的操作步骤
+    if (personalLabel && dkimItem.status !== "green") {
+      dkimItem = {
+        ...dkimItem,
+        status: "green",
+        badgeText: "服务商管理",
+        shortConclusion: `${personalLabel}的 DKIM 签名由邮箱服务商统一管理，用户不需要处理。`,
+        meaning: "个人邮箱的发信签名由服务商统一配置，用户没有可改的入口。要查自己公司的发信配置，请输入公司域名。",
+        fixMessage: "个人邮箱由服务商统一管理，这一项不需要你处理。",
+        exampleRecord: "无需操作。",
+      };
+    }
+
     // --- DMARC ---
     const dmarcTxts = (dmarcRes.Answer ?? [])
       .filter(a => a.type === 16)
@@ -888,7 +908,13 @@ const pageDesc =
       nxdomain,
       providerName,
       personal: Boolean(personalLabel),
-      items: [mxItem, spfItem, dkimItem, dmarcItem],
+      items: personalLabel
+        ? [mxItem, spfItem, dkimItem, dmarcItem].map(item => ({
+            ...item,
+            fixMessage: "个人邮箱由服务商统一管理，这一项不需要你处理。",
+            exampleRecord: "无需操作。",
+          }))
+        : [mxItem, spfItem, dkimItem, dmarcItem],
     };
   }
 
@@ -943,6 +969,9 @@ const pageDesc =
     const summarySub = document.getElementById("summary-sub") as HTMLElement;
     const summaryBadges = document.getElementById("summary-badges") as HTMLElement;
     const cardsContainer = document.getElementById("result-cards") as HTMLElement;
+    const nextStep = document.getElementById("next-step") as HTMLElement;
+    const nextStepText = document.getElementById("next-step-text") as HTMLElement;
+    const nextStepLinks = document.getElementById("next-step-links") as HTMLElement;
 
     const showInputError = (msg: string) => {
       inputErr.textContent = msg;
@@ -967,7 +996,7 @@ const pageDesc =
         : parts.join("，");
       summaryDomain.textContent = `检测域名：${res.domain}`;
       summarySub.textContent = res.personal
-        ? `这是${res.providerName}的公共域名，解析由邮箱服务商管理，下面的结果只作参考。用个人邮箱发信的不需要做这项体检；要查自己公司的发信配置，请输入公司域名。`
+        ? `这是 ${res.providerName}的公共域名，解析由邮箱服务商管理，下面的结果只作参考。用个人邮箱发信的不需要做这项体检；要查自己公司的发信配置，请输入公司域名。`
         : res.nxdomain
         ? "DNS 返回域名不存在（NXDOMAIN），请核对拼写是否正确，或确认域名是否已注册并生效。"
         : counts.red > 0
@@ -1047,6 +1076,25 @@ const pageDesc =
         })
         .join("");
 
+      // 下一步：有红黄项 → 改完先预热；全部通过 → 查名单和内容
+      const linkHtml = (href: string, text: string) =>
+        `<li><a href="${href}" class="underline decoration-dashed underline-offset-4">${text}</a></li>`;
+      if (res.personal || res.nxdomain) {
+        nextStep.hidden = true;
+      } else if (counts.red > 0 || counts.yellow > 0) {
+        nextStepText.textContent =
+          "把上面的修改说明转给 IT 或邮箱服务商。DNS 改完一般要几小时到一两天才在全网生效，生效后回到本页再查一次；新域名、新邮箱别马上群发，先做几周预热。";
+        nextStepLinks.innerHTML = linkHtml("/posts/snov-io-email-warmup/", "《新邮箱群发全进垃圾箱，Snov.io预热救回送达率》");
+        nextStep.hidden = false;
+      } else {
+        nextStepText.textContent =
+          "发信的基础配置已经齐了。开发信还是没回复的话，下一步查名单里的邮箱是不是有效、收件人是不是对的人，再看信的内容和跟进节奏。";
+        nextStepLinks.innerHTML =
+          linkHtml("/posts/snov-io-email-finder/", "《别猜邮箱：Snov.io按官网域名批量找采购》") +
+          linkHtml("/posts/snov-io-multichannel-outreach/", "《开发信进垃圾箱领英受限：Snov.io进阶三招》");
+        nextStep.hidden = false;
+      }
+
       cardsContainer.querySelectorAll<HTMLButtonElement>(".copy-fix-btn").forEach(btn => {
         btn.addEventListener("click", async () => {
           const idx = Number(btn.dataset.copyIdx);
@@ -1099,6 +1147,13 @@ const pageDesc =
         submitBtn.textContent = "开始体检";
       }
     });
+
+    // 网址带 ?domain=example.com 时自动填入并查询
+    const preset = new URLSearchParams(window.location.search).get("domain");
+    if (preset) {
+      input.value = preset;
+      form.requestSubmit();
+    }
   }
 
   setupDomainChecker();
