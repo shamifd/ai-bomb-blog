@@ -2,7 +2,7 @@
 title: "外贸开发信中间三步交给大模型，哪些能放手哪些要人工"
 tool: "Alsona × Snov.io"
 author: "ai_bomb"
-pubDatetime: 2026-12-06T11:10:00+08:00
+pubDatetime: 2026-12-06T11:12:00+08:00
 description: "拿家居篇的 16 家品牌、71 条职位，用同一条提示词交给 Gemini 和 ChatGPT，对照人工答案：分职位两边全对，可以交出去；排先后、写开头和两可岗位，还得人来定。附提示词全文。"
 tags:
   - 外贸获客
