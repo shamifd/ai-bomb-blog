@@ -40,7 +40,7 @@ faq:
 
 提示词后面接三块数据，换成自己的品类和名单时照这个格式准备：
 
-- **数据一（公司名单）**：公司名、国家、官网域名、Alsona 联系人数和最高评分。后台里自己写的备注不放，免得提前告诉模型哪家是误命中。
+- **数据一（公司名单）**：公司名、国家、官网域名、[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 联系人数和最高评分。后台里自己写的备注不放，免得提前告诉模型哪家是误命中。
 - **数据二（招聘或扩张证据）**：有证据的几家，贴 Alsona 里的英文 Finding 原文和 Evidence 说明。
 - **数据三（职位列表）**：每个域名一段，职位一行一条，重复的照原样重复（比如 Lulu and Georgia 的 6 条 `Assistant Buyer` 写满 6 行）；查不到的域名注明无结果。数据里不要透露你自己的分类。
 
@@ -77,7 +77,7 @@ faq:
 
 ## 三、排先后：前 3 家一致，第 5 家 ChatGPT 选偏了
 
-人工按家居篇的思路，综合招聘扩张证据、Alsona 评分、Snov.io 查到的采购寻源岗数量和职级，排出的前 5 是：Arteriors Home、Lulu and Georgia、Joon Loloi、Harbour、BLU DOT。
+人工按家居篇的思路，综合招聘扩张证据、[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 评分、[Snov.io](https://snov.io/?fp_ref=ai_bomb&sub_id=blog_body) 查到的采购寻源岗数量和职级，排出的前 5 是：Arteriors Home、Lulu and Georgia、Joon Loloi、Harbour、BLU DOT。
 
 两个模型的排法：
 
