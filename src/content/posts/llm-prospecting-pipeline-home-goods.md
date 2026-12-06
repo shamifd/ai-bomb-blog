@@ -3,6 +3,7 @@ title: "外贸查出几十个英文职位，用大模型筛出真采购岗"
 tool: "Alsona × Snov.io"
 author: "ai_bomb"
 pubDatetime: 2026-12-06T11:12:00+08:00
+modDatetime: 2026-12-06T11:52:00+08:00
 description: "用 Snov.io 查一家美国家居品牌，常常跑出二三十个带 Buyer、Merchandising 的职位，谁真管采购很难一眼分清。这里给一条能换成自己品类的提示词，让大模型先分类、排先后、起草开头，再列出哪几处必须自己核。"
 tags:
   - 外贸获客
