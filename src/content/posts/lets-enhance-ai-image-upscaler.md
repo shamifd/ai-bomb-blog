@@ -21,7 +21,7 @@ faq:
 
 用 Midjourney、Flux 等主流 AI 绘图工具生成的图案在电脑屏幕上看很惊艳，但导出分辨率通常只有 `1024 × 1024` 像素左右。一旦按印花厂或海外 POD 平台（如 Printful、Printify）的要求放大到 **300 DPI 印刷尺寸**，图案边缘立刻出现明显的像素锯齿和模糊马赛克；如果直接拿普通双线性插值软件强行拉大，细节又会糊成一团。
 
-针对这一“最后一公里”的画质瓶颈，近期我实测了海外老牌图像超分辨率团队打造的 **[Let's Enhance](https://letsenhance.io?via=ai_bomb&via_subid=blog_body)**。和同团队偏重“电商白底图生成欧美棚拍场景”的 Claid.ai 不同，Let's Enhance 的核心定位非常垂直——专注于**低清插画、AI 生图、老旧照片的深度学习无损超分放大与印刷级精度输出**。
+针对这一“最后一公里”的画质瓶颈，近期我实测了海外老牌图像超分辨率团队打造的 **[Let's Enhance](https://letsenhance.io?via=ai_bomb&fp_sid=blog_body)**。和同团队偏重“电商白底图生成欧美棚拍场景”的 Claid.ai 不同，Let's Enhance 的核心定位非常垂直——专注于**低清插画、AI 生图、老旧照片的深度学习无损超分放大与印刷级精度输出**。
 
 > 完整出海 AI 工具对比决策表与官网直达通道，已同步汇总在 **[ai_bomb 出海 AI 武器库](/stack/)**（微信公众号：**bomb_ai**）。
 
@@ -58,4 +58,4 @@ Let's Enhance 在计费设计上给出了一项相当务实的权益：新用户
 
 如果你手头正好有准备上架 POD 平台或打印输出的设计稿，可以先通过下方官方通道免费注册领取试用额度实测对比：
 
-👉 **[前往 Let's Enhance 官网免费试用无损超分放大](https://letsenhance.io?via=ai_bomb&via_subid=blog_cta)**
+👉 **[前往 Let's Enhance 官网免费试用无损超分放大](https://letsenhance.io?via=ai_bomb&fp_sid=blog_cta)**

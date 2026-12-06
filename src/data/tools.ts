@@ -180,7 +180,7 @@ export const TOOLS: Record<string, Tool> = {
     price: "十几美元/月起（未用完积分可结转）",
     avoid: "已经糊成色块的废片救不回来；要做场景图选 Claid.ai",
     url: "https://letsenhance.io?via=ai_bomb",
-    subParam: "via_subid",
+    subParam: "fp_sid",
     ctaLabel: "去官网免费试用",
   },
   Anara: {
