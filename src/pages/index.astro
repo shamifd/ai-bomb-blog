@@ -10,6 +10,7 @@ import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { PLATFORMS } from "@/data/platforms";
 import { TOOL_LIST, TOOLS } from "@/data/tools";
+import { FREE_TOOLS } from "@/data/freeTools";
 import { slugifyStr } from "@/utils/slugify";
 import { SECTIONS, WORKFLOW_TAG, sectionOf } from "@/data/sections";
 import config from "@/config";
@@ -211,10 +212,22 @@ const siteData = JSON.stringify({
         </div>
         <div class="border-foreground/80 mt-4 border p-4">
           <h2 class="text-accent text-xs font-semibold tracking-widest">免费工具</h2>
-          <a href={url("check")} class="group mt-1 block">
-            <span class="font-serif block text-xl font-black group-hover:underline">开发信发信域名体检</span>
-            <span class="text-muted-foreground mt-1 block text-xs leading-relaxed">输入公司域名，查 SPF、DKIM、DMARC 有没有配齐，生成转给 IT 的修改说明。</span>
-          </a>
+          <p class="font-serif mt-1 text-xl font-black">本站小工具</p>
+          <ol class="mt-1">
+            {
+              FREE_TOOLS.map(t => (
+                <li class="mt-3">
+                  <a href={url(t.path.replace(/^\/|\/$/g, ""))} class="group block">
+                    <span class="text-muted-foreground block text-[11px]">{t.section}</span>
+                    <span class="block font-semibold group-hover:underline">{t.name}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="border-border mt-4 border-t pt-3 text-xs">
+            <a href={url("free-tools")} class="underline underline-offset-4">全部 {FREE_TOOLS.length} 款免费工具的用法</a>
+          </p>
         </div>
       </aside>
     </div>
