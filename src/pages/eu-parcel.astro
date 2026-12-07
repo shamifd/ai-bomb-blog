@@ -1,0 +1,710 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import Subscribe from "@/components/Subscribe.astro";
+import config from "@/config";
+
+const pageTitle = "欧盟小包加征 5 欧元成本计算器";
+const pageDesc =
+  "输入欧盟直邮包裹的申报货值、商品件数和不同品类（HS 编码）行数，对照测算 €3 临时关税、€2 统一处理费与连带 VAT，算出单票及每件多出的到岸成本。";
+---
+
+<Layout
+  title={`${pageTitle} | ${config.site.title}`}
+  description={pageDesc}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={pageTitle} pageDesc={pageDesc}>
+    <!-- 快捷示例 -->
+    <div class="mb-4 flex flex-wrap items-center gap-2 text-xs">
+      <span class="text-muted-foreground">填入参考订单：</span>
+      <button
+        type="button"
+        data-preset="order-a"
+        class="preset-btn border-border hover:bg-muted rounded-sm border px-2.5 py-1 font-medium"
+      >
+        示例 A：5 件同款 T 恤（€30 / 1 税号）
+      </button>
+      <button
+        type="button"
+        data-preset="order-b"
+        class="preset-btn border-border hover:bg-muted rounded-sm border px-2.5 py-1 font-medium"
+      >
+        示例 B：3 品类混装（€30 / 3 税号）
+      </button>
+      <button
+        type="button"
+        data-preset="over-150"
+        class="preset-btn border-border hover:bg-muted rounded-sm border px-2.5 py-1 font-medium"
+      >
+        示例 C：超过 €150 包裹（€180 / 2 税号 / 德国 19%）
+      </button>
+    </div>
+
+    <!-- 输入表单 -->
+    <section
+      aria-label="欧盟小包成本计算输入"
+      class="border-border bg-muted/40 rounded-sm border p-4 sm:p-5"
+    >
+      <form id="eu-parcel-form" novalidate class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="declared-value" class="block text-sm font-semibold">
+              单票申报货值（欧元 €）
+            </label>
+            <input
+              id="declared-value"
+              name="declaredValue"
+              type="number"
+              min="0.01"
+              step="0.01"
+              value="30"
+              required
+              class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm tabular-nums"
+            />
+            <p class="text-muted-foreground mt-1 text-xs">
+              单票 ≤ €150 收 €3 临时关税 + €2 处理费；超过 €150 不收 €3 临时关税，€2 处理费照收。
+            </p>
+          </div>
+
+          <div>
+            <label for="item-count" class="block text-sm font-semibold">
+              包裹内商品总件数（件）
+            </label>
+            <input
+              id="item-count"
+              name="itemCount"
+              type="number"
+              min="1"
+              step="1"
+              value="5"
+              required
+              class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm tabular-nums"
+            />
+            <p class="text-muted-foreground mt-1 text-xs">
+              用于分摊算出每件商品多出的税费成本。
+            </p>
+          </div>
+
+          <div>
+            <label for="hs-lines" class="block text-sm font-semibold">
+              品类 / 报关行数（不同 HS 编码或原产地）
+            </label>
+            <input
+              id="hs-lines"
+              name="hsLines"
+              type="number"
+              min="1"
+              step="1"
+              value="1"
+              required
+              class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm tabular-nums"
+            />
+            <p class="text-muted-foreground mt-1 text-xs">
+              同一包裹里 HS 编码和原产地相同的商品合并算 1 行；不同税号各自算行。
+            </p>
+          </div>
+
+          <div>
+            <label for="shipping-fee" class="block text-sm font-semibold">
+              直邮运费及保险（欧元 € / 票）
+            </label>
+            <input
+              id="shipping-fee"
+              name="shippingFee"
+              type="number"
+              min="0"
+              step="0.01"
+              value="4"
+              required
+              class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm tabular-nums"
+            />
+            <p class="text-muted-foreground mt-1 text-xs">
+              默认 €4.00（文章测算示例），可换成自家直邮专线均价。
+            </p>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="vat-preset" class="block text-sm font-semibold">
+              目的国 VAT 税率
+            </label>
+            <div class="mt-1.5 flex flex-wrap gap-2">
+              <select
+                id="vat-preset"
+                class="border-border bg-background min-w-0 flex-1 basis-52 rounded-sm border px-3 py-2 text-sm"
+              >
+                <option value="20" selected>20%（常规测算默认）</option>
+                <option value="19">19%（德国标准税率）</option>
+                <option value="21">21%（西班牙标准税率）</option>
+                <option value="22">22%（意大利标准税率）</option>
+                <option value="custom">自定义目的国税率…</option>
+              </select>
+              <div id="custom-vat-wrap" hidden class="flex items-center gap-1.5">
+                <input
+                  id="vat-custom"
+                  type="number"
+                  min="0"
+                  max="50"
+                  step="0.1"
+                  value="20"
+                  aria-label="自定义 VAT 税率百分比"
+                  class="border-border bg-background w-24 rounded-sm border px-3 py-2 text-sm tabular-nums"
+                />
+                <span class="text-sm">%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p id="calc-error" hidden class="text-sm font-medium text-red-700 dark:text-red-400" role="alert"></p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            type="submit"
+            class="bg-foreground text-background rounded-sm px-5 py-2 text-sm font-semibold hover:opacity-85"
+          >
+            立即测算
+          </button>
+          <span class="text-muted-foreground text-xs">
+            仅在浏览器本地运算，不上传订单数据。
+          </span>
+        </div>
+      </form>
+    </section>
+
+    <!-- 测算结果区 -->
+    <section id="calc-results" aria-live="polite" class="mt-6 space-y-4">
+      <!-- 超过 150 欧元提示 -->
+      <div
+        id="over-150-notice"
+        hidden
+        class="rounded-sm border border-amber-300 bg-amber-50/70 p-4 text-xs leading-relaxed text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+      >
+        <p class="font-semibold">当前包裹货值超过 €150：改按常规关税口径</p>
+        <p class="mt-1">
+          货值超过 €150 的直邮包裹不收 €3 临时关税，改按原产地与 HS 编码的正常税率交关税；€2 统一处理费不看货值照收，并计入进口 VAT 税基。本页面未内置各品类常规关税税率表，下方只统计 €2 统一处理费及其连带 VAT，常规关税请按实际税号另算。
+        </p>
+      </div>
+
+      <!-- 顶部结论卡片 -->
+      <div class="border-foreground/80 rounded-sm border-2 p-4 sm:p-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="res-headline" class="font-serif text-xl font-black sm:text-2xl"></h2>
+          <span id="res-meta" class="font-mono text-muted-foreground text-xs"></span>
+        </div>
+        <p id="res-sub" class="text-muted-foreground mt-2 text-sm leading-relaxed"></p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-3">
+          <div class="border-border bg-muted/40 rounded-sm border p-3">
+            <p class="text-muted-foreground text-xs">每件多出成本</p>
+            <p id="kpi-per-item" class="font-serif mt-1 text-2xl font-black tabular-nums"></p>
+          </div>
+          <div class="border-border bg-muted/40 rounded-sm border p-3">
+            <p class="text-muted-foreground text-xs">单票新增税费合计</p>
+            <p id="kpi-per-parcel" class="font-serif mt-1 text-2xl font-black tabular-nums"></p>
+          </div>
+          <div class="border-border bg-muted/40 rounded-sm border p-3">
+            <p class="text-muted-foreground text-xs">新增成本占货值比例</p>
+            <p id="kpi-share" class="font-serif mt-1 text-2xl font-black tabular-nums"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 新旧对比明细表 -->
+      <div class="border-border rounded-sm border p-4 sm:p-5">
+        <h3 class="font-serif text-base font-black">规则生效前 vs 生效后逐项对比</h3>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm tabular-nums">
+            <thead>
+              <tr class="border-border border-b text-xs text-muted-foreground">
+                <th class="py-2 pr-3 font-semibold">成本项目</th>
+                <th class="px-3 py-2 text-right font-semibold">生效前（旧口径）</th>
+                <th class="px-3 py-2 text-right font-semibold">生效后（新规）</th>
+                <th class="py-2 pl-3 text-right font-semibold">差额变化</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody" class="divide-border divide-y"></tbody>
+          </table>
+        </div>
+        <p class="text-muted-foreground mt-3 text-xs leading-relaxed">
+          到岸总成本 = 货值 + 运费及保险 + 进口环节税费，未计平台佣金、广告与退货损耗。按 DG TAXUD 指引，消费者退货时 €2 统一处理费不退。
+        </p>
+      </div>
+
+      <!-- 同税号多件装摊薄参考 -->
+      <div id="bundle-tip" class="border-border bg-muted/30 rounded-sm border p-4 text-sm leading-relaxed">
+        <p class="font-semibold">多件打包与申报提醒</p>
+        <p id="bundle-tip-text" class="text-muted-foreground mt-1 text-xs leading-relaxed"></p>
+      </div>
+    </section>
+
+    <!--
+      相关工具占位区（任务单规定先放空占位，等用户拿到联盟链接后由 Claude 填入）。
+      候选工具：
+      - Shopify（独立站建站与套餐核算）
+      - 卖家精灵 SellerSprite（选品与毛利测算）
+      - Helium 10（亚马逊选品与欧盟站成本核算）
+    -->
+    <section
+      id="related-tools"
+      hidden
+      aria-label="相关工具"
+      class="border-border mt-8 rounded-sm border p-4 text-sm sm:p-5"
+    >
+      <h2 class="font-serif text-lg font-black">相关工具</h2>
+      <!-- 待用户拿到 Shopify / 卖家精灵 / Helium 10 联盟链接后填入卡片与追踪参数 -->
+    </section>
+
+    <!-- 可选进阶：转欧盟本地仓盈亏临界点测算 -->
+    <details class="border-border mt-8 rounded-sm border bg-background">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 select-none">
+        <div>
+          <h2 class="font-serif text-lg font-black">可选测算：转欧盟本地仓的盈亏平衡月单量（Q*）</h2>
+          <p class="text-muted-foreground mt-1 text-xs">
+            按文章第四节公式，对比“直邮每月多交的新增税费”与“转本地仓每月多出的可变成本加固定合规费”。
+          </p>
+        </div>
+        <span class="text-muted-foreground shrink-0 text-xs">展开/收起</span>
+      </summary>
+      <div class="border-border space-y-4 border-t p-4 sm:p-5">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="wh-lines" class="block text-sm font-semibold">
+              每单平均报关行数（N）
+            </label>
+            <input
+              id="wh-lines"
+              type="number"
+              min="0.1"
+              step="0.1"
+              value="1"
+              class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm tabular-nums"
+            />
+          </div>
+          <div>
+            <label for="wh-vat" class="block text-sm font-semibold">
+              目的国 VAT 税率（%）
+            </label>
+            <input
+              id="wh-vat"
+              type="number"
+              min="0"
+              max="50"
+              step="0.1"
+              value="20"
+              class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm tabular-nums"
+            />
+          </div>
+          <div>
+            <label for="wh-delta-l" class="block text-sm font-semibold">
+              每单物流差额 ΔL（€ / 单）
+            </label>
+            <input
+              id="wh-delta-l"
+              type="number"
+              step="0.1"
+              value="2.6"
+              class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm tabular-nums"
+            />
+            <p class="text-muted-foreground mt-1 text-xs">
+              （大货头程分摊 + 海外仓入库操作费 + 欧盟本地尾程）减 原直邮专线运费。
+            </p>
+          </div>
+          <div>
+            <label for="wh-duty" class="block text-sm font-semibold">
+              一般贸易单均正常关税 D（€ / 单）
+            </label>
+            <input
+              id="wh-duty"
+              type="number"
+              min="0"
+              step="0.1"
+              value="0.4"
+              class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm tabular-nums"
+            />
+            <p class="text-muted-foreground mt-1 text-xs">
+              合规申报的进口 VAT 可抵扣，不计入净成本。
+            </p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="wh-fixed" class="block text-sm font-semibold">
+              每月新增固定合规成本 F（€ / 月）
+            </label>
+            <input
+              id="wh-fixed"
+              type="number"
+              min="0"
+              step="10"
+              value="300"
+              class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm tabular-nums"
+            />
+            <p class="text-muted-foreground mt-1 text-xs">
+              目的国 VAT 注册和申报服务、欧代等按月摊销（文章示例取 €300/月，请换成实际报价）。
+            </p>
+          </div>
+        </div>
+        <button
+          id="wh-calc-btn"
+          type="button"
+          class="bg-foreground text-background rounded-sm px-4 py-2 text-sm font-semibold hover:opacity-85"
+        >
+          计算转仓临界点 Q*
+        </button>
+        <div id="wh-result" class="border-border bg-muted/40 rounded-sm border p-3 text-sm leading-relaxed"></div>
+      </div>
+    </details>
+
+    <!-- 规则与公式依据 -->
+    <section class="border-border mt-10 border-t pt-6 text-sm leading-relaxed">
+      <h2 class="font-serif text-xl font-black">规则口径与公式出处</h2>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
+        <li>
+          <strong class="text-foreground">2026-07-01 起（已生效）</strong>：取消 €150 以下低值包裹免关税待遇，境外直发欧盟消费者且单票 ≤ €150 的远程销售，按报关行征收 <strong class="text-foreground">€3 临时关税</strong>（<code class="font-mono">Council Regulation (EU) 2026/382</code>），预计过渡至 2028-07-01。
+        </li>
+        <li>
+          <strong class="text-foreground">2026-11-01 起（已生效）</strong>：境外直发欧盟消费者的远程销售按报关行开征 <strong class="text-foreground">€2 欧盟统一处理费</strong>（<code class="font-mono">Commission Delegated Regulation (EU) 2026/2152</code>，依据 <code class="font-mono">Regulation (EU) 2026/2108</code>），不看货值，退货不退；同日要求逐行申报商品识别码（PID，无国际条码的白牌商品填例外代码 <code class="font-mono">Y081</code>）。
+        </li>
+        <li>
+          <strong class="text-foreground">进口 VAT 税基公式</strong>：进口 VAT =（货值 + 运费及保险 + 临时关税 + 统一处理费）× 目的国 VAT 税率（依据 DG TAXUD 2026-10-05 指引）。走 IOSS 时若在结账页向买家收取 €3、€2，同样计入应税销售额。
+        </li>
+      </ul>
+      <p class="text-muted-foreground mt-3 text-xs">
+        完整政策依据、品类压力对照和申报清单见本站文章：《<a href="/posts/eu-low-value-parcel-duty-2026/" class="underline decoration-dashed underline-offset-4">欧盟小包加征5欧元：跨境直邮成本按报关行重算</a>》。
+      </p>
+    </section>
+
+    <!-- 订阅表单 -->
+    <Subscribe formId="10291140" class="mt-10" />
+
+    <!-- 相关文章与工具 -->
+    <section class="border-border mt-10 border-t pt-6 text-sm leading-relaxed">
+      <h2 class="font-serif text-xl font-black">相关文章与免费工具</h2>
+      <ul class="mt-3 space-y-2">
+        <li>
+          <a
+            href="/posts/eu-low-value-parcel-duty-2026/"
+            class="font-medium underline decoration-dashed underline-offset-4"
+          >
+            欧盟小包加征5欧元：跨境直邮成本按报关行重算
+          </a>
+          <span class="text-muted-foreground block text-xs">
+            法规文号、不同客单价测算表、ERP 申报字段与转欧盟仓实操建议。
+          </span>
+        </li>
+        <li>
+          <a
+            href="/posts/us-foreign-importer-of-record-rule-2027/"
+            class="font-medium underline decoration-dashed underline-offset-4"
+          >
+            美国海关1月5日新规：中国持股美司清关止损清单
+          </a>
+          <span class="text-muted-foreground block text-xs">
+            同属跨境清关政策核算，对照自查美线境外进口商资格要求。
+          </span>
+        </li>
+        <li>
+          <a
+            href="/check/"
+            class="font-medium underline decoration-dashed underline-offset-4"
+          >
+            开发信发信域名体检（免费工具）
+          </a>
+          <span class="text-muted-foreground block text-xs">
+            检查公司域名 MX、SPF、DKIM、DMARC 解析，生成可直接转给 IT 的修改说明。
+          </span>
+        </li>
+      </ul>
+    </section>
+  </Main>
+
+  <Footer />
+</Layout>
+
+<script>
+  function formatEur(n: number): string {
+    return `€${n.toFixed(2)}`;
+  }
+
+  function setupEuParcelCalculator() {
+    const form = document.getElementById("eu-parcel-form") as HTMLFormElement | null;
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = "1";
+
+    const valInput = document.getElementById("declared-value") as HTMLInputElement;
+    const countInput = document.getElementById("item-count") as HTMLInputElement;
+    const linesInput = document.getElementById("hs-lines") as HTMLInputElement;
+    const shipInput = document.getElementById("shipping-fee") as HTMLInputElement;
+    const vatPreset = document.getElementById("vat-preset") as HTMLSelectElement;
+    const customVatWrap = document.getElementById("custom-vat-wrap") as HTMLElement;
+    const vatCustom = document.getElementById("vat-custom") as HTMLInputElement;
+    const errBox = document.getElementById("calc-error") as HTMLElement;
+
+    const resultsBox = document.getElementById("calc-results") as HTMLElement;
+    const over150Notice = document.getElementById("over-150-notice") as HTMLElement;
+    const resHeadline = document.getElementById("res-headline") as HTMLElement;
+    const resMeta = document.getElementById("res-meta") as HTMLElement;
+    const resSub = document.getElementById("res-sub") as HTMLElement;
+    const kpiPerItem = document.getElementById("kpi-per-item") as HTMLElement;
+    const kpiPerParcel = document.getElementById("kpi-per-parcel") as HTMLElement;
+    const kpiShare = document.getElementById("kpi-share") as HTMLElement;
+    const tbody = document.getElementById("comparison-tbody") as HTMLElement;
+    const bundleTipText = document.getElementById("bundle-tip-text") as HTMLElement;
+
+    // Warehouse break-even inputs
+    const whLines = document.getElementById("wh-lines") as HTMLInputElement;
+    const whVat = document.getElementById("wh-vat") as HTMLInputElement;
+    const whDeltaL = document.getElementById("wh-delta-l") as HTMLInputElement;
+    const whDuty = document.getElementById("wh-duty") as HTMLInputElement;
+    const whFixed = document.getElementById("wh-fixed") as HTMLInputElement;
+    const whCalcBtn = document.getElementById("wh-calc-btn") as HTMLButtonElement;
+    const whResult = document.getElementById("wh-result") as HTMLElement;
+
+    const getVatRatePct = () =>
+      vatPreset.value === "custom" ? Number(vatCustom.value) : Number(vatPreset.value);
+
+    const showErr = (msg: string) => {
+      errBox.textContent = msg;
+      errBox.hidden = false;
+    };
+    const clearErr = () => {
+      errBox.textContent = "";
+      errBox.hidden = true;
+    };
+
+    const calculate = () => {
+      clearErr();
+      const value = Number(valInput.value);
+      const count = Number(countInput.value);
+      const lines = Number(linesInput.value);
+      const shipping = Number(shipInput.value);
+      const vatPct = getVatRatePct();
+
+      if (!Number.isFinite(value) || value <= 0) {
+        showErr("请输入大于 0 的申报货值（欧元）。");
+        resultsBox.hidden = true;
+        return;
+      }
+      if (!Number.isInteger(count) || count < 1) {
+        showErr("商品总件数必须为大于等于 1 的整数。");
+        resultsBox.hidden = true;
+        return;
+      }
+      if (!Number.isInteger(lines) || lines < 1) {
+        showErr("品类 / 报关行数必须为大于等于 1 的整数。");
+        resultsBox.hidden = true;
+        return;
+      }
+      if (lines > count) {
+        showErr("报关行数不能大于包裹内的商品总件数，请核对件数或行数。");
+        resultsBox.hidden = true;
+        return;
+      }
+      if (!Number.isFinite(shipping) || shipping < 0) {
+        showErr("运费及保险不能小于 0。");
+        resultsBox.hidden = true;
+        return;
+      }
+      if (!Number.isFinite(vatPct) || vatPct < 0 || vatPct > 50) {
+        showErr("请输入 0%～50% 之间的有效 VAT 税率。");
+        resultsBox.hidden = true;
+        return;
+      }
+
+      const r = vatPct / 100;
+      const isOver150 = value > 150;
+
+      // 规则生效前（不含超过 €150 时的常规关税）
+      const oldVat = (value + shipping) * r;
+      const oldTotal = value + shipping + oldVat;
+      const oldPerItem = oldTotal / count;
+
+      // 规则生效后
+      const tempDuty = isOver150 ? 0 : lines * 3;
+      const handlingFee = lines * 2;
+      const fixedAdded = tempDuty + handlingFee;
+      const newVat = (value + shipping + fixedAdded) * r;
+      const extraVat = newVat - oldVat;
+      const totalAdded = fixedAdded + extraVat;
+      const newTotal = oldTotal + totalAdded;
+      const newPerItem = newTotal / count;
+      const addedPerItem = totalAdded / count;
+      const sharePct = (totalAdded / value) * 100;
+
+      over150Notice.hidden = !isOver150;
+      resultsBox.hidden = false;
+
+      resHeadline.textContent = isOver150
+        ? `每件多出 ${formatEur(addedPerItem)}（未计常规关税）`
+        : `每件多出 ${formatEur(addedPerItem)}，单票新增 ${formatEur(totalAdded)}`;
+      resMeta.textContent = `货值 ${formatEur(value)} · ${count} 件 · ${lines} 报关行 · VAT ${vatPct}%`;
+      resSub.textContent = isOver150
+        ? `该包裹超过 €150 免税线，不收 €3 临时关税，改按正常关税税率计征；${lines} 个报关行仍需缴纳 ${formatEur(handlingFee)} 统一处理费及 ${formatEur(extraVat)} 连带 VAT。`
+        : `按 ${lines} 个报关行计征：€3 临时关税（${formatEur(tempDuty)}）加 €2 统一处理费（${formatEur(handlingFee)}），两项均计入 VAT 税基，多交 VAT ${formatEur(extraVat)}。单票到岸总成本从 ${formatEur(oldTotal)} 升至 ${formatEur(newTotal)}。`;
+
+      kpiPerItem.textContent = `+${formatEur(addedPerItem)}`;
+      kpiPerParcel.textContent = `+${formatEur(totalAdded)}`;
+      kpiShare.textContent = `${sharePct.toFixed(1)}%`;
+
+      const rows: Array<[string, string, string, string, boolean?]> = [
+        ["商品申报货值", formatEur(value), formatEur(value), "€0.00"],
+        ["直邮运费及保险", formatEur(shipping), formatEur(shipping), "€0.00"],
+        [
+          "€3 临时关税（2026-07-01 起，≤ €150）",
+          "€0.00",
+          isOver150 ? "不适用（按常规关税另计）" : formatEur(tempDuty),
+          isOver150 ? "另按税号计" : `+${formatEur(tempDuty)}`,
+        ],
+        [
+          "€2 统一处理费（2026-11-01 起，按行收）",
+          "€0.00",
+          formatEur(handlingFee),
+          `+${formatEur(handlingFee)}`,
+        ],
+        [
+          `进口 VAT（${vatPct}%，含新增费入税基）`,
+          formatEur(oldVat),
+          formatEur(newVat),
+          `+${formatEur(extraVat)}`,
+        ],
+        [
+          isOver150 ? "单票到岸小计（不含常规关税）" : "单票到岸总成本",
+          formatEur(oldTotal),
+          formatEur(newTotal),
+          `+${formatEur(totalAdded)}`,
+          true,
+        ],
+        [
+          isOver150 ? "单件到岸小计（不含常规关税）" : "单件到岸成本",
+          formatEur(oldPerItem),
+          formatEur(newPerItem),
+          `+${formatEur(addedPerItem)}`,
+          true,
+        ],
+      ];
+
+      tbody.innerHTML = rows
+        .map(([label, before, after, diff, bold]) => {
+          const rowClass = bold ? "font-semibold bg-muted/30" : "";
+          const diffClass = diff.startsWith("+")
+            ? "text-red-700 dark:text-red-400 font-semibold"
+            : "text-muted-foreground";
+          return `
+            <tr class="${rowClass}">
+              <td class="py-2 pr-3">${label}</td>
+              <td class="px-3 py-2 text-right">${before}</td>
+              <td class="px-3 py-2 text-right">${after}</td>
+              <td class="py-2 pl-3 text-right ${diffClass}">${diff}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      if (isOver150) {
+        bundleTipText.textContent =
+          "超过 €150 的包裹同样需要准确品名、完整 HS 编码与三类商品识别码（PID，无条码填例外代码 Y081），并核对货代账单是否按报关行单独列明 €2 处理费。";
+      } else if (lines > 1) {
+        const singleLineAdded = 5 * (1 + r);
+        const savedIfMerged = totalAdded - singleLineAdded;
+        bundleTipText.textContent = `当前包裹跨了 ${lines} 个报关行，新增税费放大了 ${lines} 倍。如果把同款或同税号商品改为多件装（合并成 1 个报关行），单票新增税费可从 ${formatEur(totalAdded)} 降到 ${formatEur(singleLineAdded)}（省 ${formatEur(savedIfMerged)}）；随单小赠品若与主品不同税号，会额外多出 1 行（+${formatEur(singleLineAdded)}）。`;
+      } else {
+        bundleTipText.textContent = `当前 ${count} 件商品在同一报关行内，每件分摊新增税费 ${formatEur(addedPerItem)}。发货前请核对 ERP 中的具体英文品名、6～8 位 HS 编码及商品识别码（无条码的白牌商品需确认物流接口支持 Y081），并要求货代在账单中分项列明 €3 关税与 €2 处理费。`;
+      }
+
+      // Sync warehouse tab defaults lightly on first load or keep independent
+    };
+
+    const calculateWarehouse = () => {
+      const n = Number(whLines.value);
+      const vatPct = Number(whVat.value);
+      const deltaL = Number(whDeltaL.value);
+      const duty = Number(whDuty.value);
+      const fixed = Number(whFixed.value);
+
+      if (
+        !Number.isFinite(n) ||
+        n <= 0 ||
+        !Number.isFinite(vatPct) ||
+        vatPct < 0 ||
+        !Number.isFinite(deltaL) ||
+        !Number.isFinite(duty) ||
+        duty < 0 ||
+        !Number.isFinite(fixed) ||
+        fixed < 0
+      ) {
+        whResult.textContent = "请检查各项数值是否填写完整且合法。";
+        return;
+      }
+
+      const r = vatPct / 100;
+      const directAddedPerOrder = n * 5 * (1 + r);
+      const whVarAdded = deltaL + duty;
+      const netSavingPerOrder = directAddedPerOrder - whVarAdded;
+
+      if (netSavingPerOrder <= 0) {
+        whResult.innerHTML = `<p class="font-semibold">当前参数下无法靠省税打平转仓成本</p><p class="text-muted-foreground mt-1 text-xs">直邮每单新增税费 ${formatEur(directAddedPerOrder)}，转本地仓每单可变成本多出 ${formatEur(whVarAdded)}（ΔL + D），单均净省为 ${formatEur(netSavingPerOrder)}。建议留在直邮端并改同税号多件装。</p>`;
+        return;
+      }
+
+      const qStarExact = fixed / netSavingPerOrder;
+      const qStarCeil = Math.ceil(qStarExact);
+      whResult.innerHTML = `<p class="font-semibold">盈亏平衡月单量 Q* ≈ ${qStarCeil} 单/月（精确值 ${qStarExact.toFixed(1)} 单）</p><p class="text-muted-foreground mt-1 text-xs">直邮每单多交 ${formatEur(directAddedPerOrder)}，转本地仓每单可变成本多 ${formatEur(whVarAdded)}，每单净省 ${formatEur(netSavingPerOrder)}；摊平每月 ${formatEur(fixed)} 固定合规费约需 ${qStarCeil} 单/月。实际决策还需结合 SKU 集中度、退货率与滞销仓储费评估。</p>`;
+    };
+
+    vatPreset.addEventListener("change", () => {
+      customVatWrap.hidden = vatPreset.value !== "custom";
+      calculate();
+    });
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      calculate();
+    });
+
+    [valInput, countInput, linesInput, shipInput, vatCustom].forEach(el => {
+      el.addEventListener("input", calculate);
+    });
+
+    document.querySelectorAll<HTMLButtonElement>(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.preset;
+        if (key === "order-a") {
+          valInput.value = "30";
+          countInput.value = "5";
+          linesInput.value = "1";
+          shipInput.value = "4";
+          vatPreset.value = "20";
+          customVatWrap.hidden = true;
+        } else if (key === "order-b") {
+          valInput.value = "30";
+          countInput.value = "3";
+          linesInput.value = "3";
+          shipInput.value = "4";
+          vatPreset.value = "20";
+          customVatWrap.hidden = true;
+        } else if (key === "over-150") {
+          valInput.value = "180";
+          countInput.value = "2";
+          linesInput.value = "2";
+          shipInput.value = "10";
+          vatPreset.value = "19";
+          customVatWrap.hidden = true;
+        }
+        calculate();
+      });
+    });
+
+    whCalcBtn.addEventListener("click", calculateWarehouse);
+
+    // Initial render with default Order A & Example A
+    calculate();
+    calculateWarehouse();
+  }
+
+  setupEuParcelCalculator();
+  document.addEventListener("astro:page-load", setupEuParcelCalculator);
+</script>

@@ -3,7 +3,7 @@
 export type FreeTool = {
   name: string;
   path: string;
-  section: string; // 对应业务环节，和 AI 武器库的环节名一致
+  section: string; // 卡片上的小标签：业务环节或场景
   pain: string; // 一句话：读者碰到什么麻烦、工具帮他查出/算出什么
   input: string; // 要准备什么
 };
@@ -15,6 +15,13 @@ export const FREE_TOOLS: FreeTool[] = [
     section: "外贸获客",
     pain: "开发信总进垃圾箱或客户说没收到，先查公司域名的 MX、SPF、DKIM、DMARC 有没有配齐，并生成可以直接转给 IT 或邮箱服务商的修改说明。",
     input: "公司域名或公司邮箱地址",
+  },
+  {
+    name: "欧盟小包成本计算器",
+    path: "/eu-parcel/",
+    section: "跨境直邮",
+    pain: "欧盟 €3 小包关税和 €2 处理费按报关行收、计入 VAT 税基。填货值、件数和报关行数，算出直邮每单、每件多出多少成本，以及什么时候转欧盟本地仓更划算。",
+    input: "单票货值、件数、报关行数（几个不同税号）、运费",
   },
 ];
 

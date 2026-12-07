@@ -1,0 +1,1231 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Main from "@/components/Main.astro";
+import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
+import IconMoon from "@/assets/icons/IconMoon.svg";
+import config from "@/config";
+
+const pageTitle = "Free SPF, DKIM & DMARC Checker for Cold Email";
+const pageDesc =
+  "Free SPF, DKIM, DMARC, and MX checker for business domains. Spot cold email deliverability issues in seconds and copy ready-to-send DNS fix notes for IT.";
+const fullTitle = `${pageTitle} | ${config.site.title}`;
+const siteUrl = (Astro.site?.href ?? config.site.url ?? "https://aibomblab.com").replace(/\/$/, "");
+const enCanonical = `${siteUrl}/en/check/`;
+const zhAlternate = `${siteUrl}/check/`;
+const currentYear = new Date().getFullYear();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: pageTitle,
+  url: enCanonical,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  description: pageDesc,
+  inLanguage: "en",
+};
+---
+
+<Layout
+  lang="en"
+  title={fullTitle}
+  description={pageDesc}
+  canonicalURL={enCanonical}
+>
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="en" href={enCanonical} />
+    <link rel="alternate" hreflang="zh-CN" href={zhAlternate} />
+    <link rel="alternate" hreflang="x-default" href={enCanonical} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+  </Fragment>
+
+  <a
+    id="skip-to-content"
+    href="#main-content"
+    class="bg-background text-accent absolute inset-s-16 -top-full z-50 px-3 py-2 backdrop-blur-lg transition-all focus:top-4"
+  >
+    Skip to content
+  </a>
+
+  <!-- Lightweight English top bar so English visitors do not see Chinese navigation -->
+  <header
+    class="border-border bg-background/85 sticky top-0 z-40 border-b backdrop-blur-md"
+  >
+    <div
+      class="app-layout-wide flex items-center justify-between py-3 sm:py-4"
+    >
+      <a
+        href="/en/check/"
+        class="flex items-center gap-2 py-1 text-xl leading-none font-bold whitespace-nowrap sm:text-2xl"
+      >
+        <img
+          src="/logo-64.png"
+          alt=""
+          width="32"
+          height="32"
+          class="size-8 rounded-full"
+        />
+        <span>{config.site.title}</span>
+      </a>
+      <nav aria-label="Primary navigation" class="flex items-center gap-4 text-sm font-medium">
+        <a
+          href="/en/check/"
+          aria-current="page"
+          class="active-nav whitespace-nowrap"
+        >
+          Domain Checker
+        </a>
+        <a
+          href="/check/"
+          hreflang="zh-CN"
+          class="text-muted-foreground hover:text-accent whitespace-nowrap"
+        >
+          中文版
+        </a>
+        {
+          config.features.lightAndDarkMode && (
+            <button
+              id="theme-btn"
+              class="focus-outline hover:[&>svg]:stroke-accent relative size-9 p-2 sm:size-8"
+              title="Toggle light and dark theme"
+              aria-label="auto"
+              aria-live="polite"
+            >
+              <IconMoon class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+              <IconSunHigh class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+            </button>
+          )
+        }
+      </nav>
+    </div>
+  </header>
+
+  <nav class="app-layout mt-8 mb-1 text-sm" aria-label="Breadcrumb">
+    <ul class="flex flex-wrap items-center gap-x-1 font-light">
+      <li class="flex items-center gap-x-1">
+        <a href="/" class="opacity-80 hover:opacity-100">Home</a>
+        <span aria-hidden="true" class="opacity-80">&raquo;</span>
+      </li>
+      <li>
+        <span class="opacity-75" aria-current="page">SPF, DKIM &amp; DMARC Checker</span>
+      </li>
+    </ul>
+  </nav>
+
+  <Main pageTitle={pageTitle} pageDesc={pageDesc}>
+    <!-- Domain input form -->
+    <section
+      aria-label="Domain authentication check form"
+      class="border-border bg-muted/40 rounded-sm border p-4 sm:p-5"
+    >
+      <form id="domain-check-form" novalidate class="space-y-3">
+        <label
+          for="domain-input"
+          class="block text-sm font-semibold"
+        >
+          Business domain or sender email address
+        </label>
+        <div class="flex flex-wrap gap-2">
+          <input
+            id="domain-input"
+            name="domain"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="e.g. yourcompany.com or sales@yourcompany.com"
+            class="border-border bg-background min-w-0 flex-1 basis-56 rounded-sm border px-3 py-2 text-sm"
+          />
+          <button
+            id="check-submit-btn"
+            type="submit"
+            class="bg-foreground text-background rounded-sm px-5 py-2 text-sm font-semibold hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Check Domain
+          </button>
+        </div>
+        <p id="input-error" hidden class="text-sm font-medium text-red-700 dark:text-red-400" role="alert"></p>
+        <p class="text-muted-foreground text-xs leading-relaxed">
+          Free personal accounts (such as gmail.com or outlook.com) do not need custom DNS setup. Paste a full work email address and we will extract the domain after @ automatically.
+        </p>
+      </form>
+    </section>
+
+    <!-- Loading state -->
+    <div
+      id="check-loading"
+      hidden
+      aria-live="polite"
+      class="border-border mt-6 rounded-sm border p-5 text-sm"
+    >
+      <p class="font-medium">Querying public DNS records…</p>
+      <p id="loading-detail" class="text-muted-foreground mt-1 text-xs">
+        Checking MX, SPF (including recursive lookups), DKIM, and DMARC records
+      </p>
+    </div>
+
+    <!-- Error state -->
+    <div
+      id="check-error"
+      hidden
+      role="alert"
+      class="mt-6 rounded-sm border border-red-300 bg-red-50/70 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+    >
+      <p class="font-semibold">DNS lookup failed — please try again</p>
+      <p id="check-error-detail" class="mt-1 text-xs opacity-90"></p>
+    </div>
+
+    <!-- Results area -->
+    <section id="check-results" hidden aria-live="polite" class="mt-6 space-y-4">
+      <!-- Summary card -->
+      <div
+        id="result-summary"
+        class="border-foreground/80 rounded-sm border-2 p-4 sm:p-5"
+      >
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="summary-headline" class="font-serif text-xl font-black sm:text-2xl"></h2>
+          <span id="summary-domain" class="font-mono text-muted-foreground text-xs"></span>
+        </div>
+        <p id="summary-sub" class="text-muted-foreground mt-2 text-sm leading-relaxed"></p>
+        <div id="summary-badges" class="mt-3 flex flex-wrap gap-2 text-xs font-medium"></div>
+      </div>
+
+      <!-- Detailed 4-item cards -->
+      <div id="result-cards" class="space-y-3"></div>
+
+      <!-- Actionable next step with Snov.io affiliate link -->
+      <div id="next-step" hidden class="border-border rounded-sm border p-4 text-sm leading-relaxed sm:p-5">
+        <p class="font-semibold">Recommended next step</p>
+        <p id="next-step-text" class="text-muted-foreground mt-1"></p>
+        <ul id="next-step-links" class="mt-2 list-disc space-y-1.5 pl-5"></ul>
+        <p class="text-muted-foreground mt-3 text-xs">
+          Disclosure: The Snov.io link above is an affiliate link. We may earn a commission if you upgrade, at no extra cost to you.
+        </p>
+      </div>
+    </section>
+
+    <!-- Why these records matter -->
+    <section class="border-border mt-10 border-t pt-6 text-sm leading-relaxed">
+      <h2 class="font-serif text-xl font-black">Why SPF, DKIM, and DMARC matter before sending cold emails</h2>
+      <p class="text-muted-foreground mt-2">
+        Before placing an outreach email in the primary inbox, receiving mail servers verify three authentication records on your sending domain: <strong>SPF</strong> (which servers are authorized to send for your domain), <strong>DKIM</strong> (a cryptographic signature proving the email was not altered in transit), and <strong>DMARC</strong> (what receiving servers should do if SPF or DKIM fails). <strong>MX</strong> records route incoming replies back to your mailbox.
+      </p>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5">
+        <li>
+          According to{" "}
+          <a
+            href="https://support.google.com/mail/answer/81126"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-dashed underline-offset-4"
+          >
+            Google’s Email sender guidelines
+          </a>
+          : every domain sending to personal Gmail accounts must publish at least SPF or DKIM. Domains sending 5,000 or more messages per day must authenticate with SPF, DKIM, and DMARC (aligned with the From domain) and keep spam rates under 0.30% (ideally below 0.10%), or risk spam placement and rejections.
+        </li>
+        <li>
+          According to{" "}
+          <a
+            href="https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-dashed underline-offset-4"
+          >
+            Microsoft’s Outlook.com requirements for high-volume senders
+          </a>
+          : since May 5, 2025, domains sending over 5,000 emails per day to Outlook.com, Hotmail, or Live addresses must pass SPF, DKIM, and DMARC (at least <code class="font-mono">p=none</code> with alignment); non-compliant mail is rejected with error <code class="font-mono">550; 5.7.515</code>.
+        </li>
+      </ul>
+      <p class="text-muted-foreground mt-3 text-xs">
+        Note: Passing all four DNS checks is the technical baseline, not a guarantee of inbox placement or replies. List hygiene, bounce rate, warm-up pacing, and message relevance also drive deliverability.
+      </p>
+    </section>
+
+    <!-- Privacy note -->
+    <section class="border-border bg-muted/30 mt-6 rounded-sm border p-4 text-xs leading-relaxed text-muted-foreground">
+      <p class="font-semibold text-foreground">Privacy &amp; how lookups work</p>
+      <p class="mt-1">
+        All DNS lookups run directly inside your browser via Cloudflare’s public DNS-over-HTTPS endpoint (<code class="font-mono">cloudflare-dns.com</code>). The domain or email address you enter is never uploaded to or stored on our servers.
+      </p>
+    </section>
+  </Main>
+
+  <footer class="app-layout-wide mt-auto">
+    <div class="border-border text-muted-foreground flex flex-col items-center justify-between gap-2 border-t py-6 text-xs sm:flex-row">
+      <span>&copy; {currentYear} {config.site.title}. Free cold email deliverability utility.</span>
+      <div class="flex items-center gap-4">
+        <a href="/check/" hreflang="zh-CN" class="hover:text-accent underline decoration-dashed underline-offset-4">
+          中文版发信域名体检
+        </a>
+        <a
+          href="https://snov.io/?fp_ref=ai_bomb&fp_sid=en_check"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          class="hover:text-accent underline decoration-dashed underline-offset-4"
+        >
+          Email Warm-up &amp; Verifier (Snov.io)
+        </a>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<script>
+  const DOH_ENDPOINT = "https://cloudflare-dns.com/dns-query";
+  const SNOV_AFFILIATE_URL = "https://snov.io/?fp_ref=ai_bomb&fp_sid=en_check";
+  const MAX_SPF_DEPTH = 10;
+  const MAX_TOTAL_SPF_REQUESTS = 25;
+
+  interface ProviderRule {
+    id: string;
+    name: string;
+    mxPatterns: RegExp[];
+    spfIncludes: string[];
+    spfDocInclude: string;
+    spfDocUrl: string;
+    dkimSelectors: string[] | null;
+    dkimDocUrl: string;
+    dkimGuide: string;
+  }
+
+  const PROVIDERS: ProviderRule[] = [
+    {
+      id: "google",
+      name: "Google Workspace",
+      mxPatterns: [
+        /\.google\.com\.?$/i,
+        /\.googlemail\.com\.?$/i,
+        /^smtp\.google\.com\.?$/i,
+      ],
+      spfIncludes: ["_spf.google.com"],
+      spfDocInclude: "include:_spf.google.com",
+      spfDocUrl: "https://support.google.com/a/answer/33786",
+      dkimSelectors: ["google"],
+      dkimDocUrl: "https://support.google.com/a/answer/174124",
+      dkimGuide:
+        "Sign in to Google Admin Console (admin.google.com) -> Apps -> Google Workspace -> Gmail -> Authenticate email. Generate a 2048-bit DKIM record, publish the TXT record in your DNS host, then click 'Start authentication'.",
+    },
+    {
+      id: "microsoft",
+      name: "Microsoft 365",
+      mxPatterns: [
+        /\.mail\.protection\.outlook\.com\.?$/i,
+        /\.mail\.eo\.outlook\.com\.?$/i,
+      ],
+      spfIncludes: [
+        "spf.protection.outlook.com",
+        "spf.protection.office365.us",
+      ],
+      spfDocInclude: "include:spf.protection.outlook.com",
+      spfDocUrl:
+        "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure",
+      dkimSelectors: ["selector1", "selector2"],
+      dkimDocUrl:
+        "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure",
+      dkimGuide:
+        "Open Microsoft Defender Portal (security.microsoft.com) -> Policies & rules -> Threat policies -> Email authentication settings -> DKIM. Publish both selector1 and selector2 CNAME records in DNS, then enable DKIM signing.",
+    },
+    {
+      id: "zoho",
+      name: "Zoho Mail",
+      mxPatterns: [/\.zoho\.[a-z.]+$/i, /\.zohomail\.[a-z.]+$/i],
+      spfIncludes: [
+        "zohomail.com",
+        "one.zoho.com",
+        "zoho.com",
+        "spf.zoho.com",
+        "spf.zohomail.com",
+        "zohomail.eu",
+        "zohomail.in",
+        "zohomail.com.au",
+        "zohomail.jp",
+      ],
+      spfDocInclude: "include:zohomail.com",
+      spfDocUrl: "https://www.zoho.com/mail/help/adminconsole/spf-configuration.html",
+      dkimSelectors: null,
+      dkimDocUrl: "https://www.zoho.com/mail/help/adminconsole/dkim-configuration.html",
+      dkimGuide:
+        "Open Zoho Mail Admin Console -> Domains -> Email Configuration -> DKIM. Create a selector, publish the generated TXT record in your DNS host, and click Verify to activate signing.",
+    },
+    {
+      id: "proton",
+      name: "Proton Mail",
+      mxPatterns: [/\.protonmail\.ch\.?$/i],
+      spfIncludes: ["_spf.protonmail.ch", "_spf.proton.me"],
+      spfDocInclude: "include:_spf.protonmail.ch",
+      spfDocUrl: "https://proton.me/support/anti-spoofing-custom-domain",
+      dkimSelectors: ["protonmail", "protonmail1", "protonmail2", "protonmail3"],
+      dkimDocUrl: "https://proton.me/support/anti-spoofing-custom-domain",
+      dkimGuide:
+        "Open Proton Mail Settings -> All settings -> Domain names -> Select your domain -> DKIM. Add the three CNAME records (protonmail / protonmail2 / protonmail3._domainkey) shown in your dashboard to your DNS host.",
+    },
+    {
+      id: "fastmail",
+      name: "Fastmail",
+      mxPatterns: [/\.messagingengine\.com\.?$/i],
+      spfIncludes: ["spf.messagingengine.com"],
+      spfDocInclude: "include:spf.messagingengine.com",
+      spfDocUrl: "https://www.fastmail.help/hc/en-us/articles/1500000280261",
+      dkimSelectors: ["fm1", "fm2", "fm3"],
+      dkimDocUrl: "https://www.fastmail.help/hc/en-us/articles/1500000280261",
+      dkimGuide:
+        "Open Fastmail Settings -> Domains -> Select your domain. Publish the three CNAME records (fm1._domainkey, fm2._domainkey, and fm3._domainkey) pointing to your domain's dkim.fmhosted.com targets.",
+    },
+  ];
+
+  const PERSONAL_DOMAINS: Record<string, string> = {
+    "gmail.com": "Gmail (personal email)",
+    "googlemail.com": "Gmail (personal email)",
+    "outlook.com": "Outlook.com (personal email)",
+    "hotmail.com": "Hotmail / Outlook.com (personal email)",
+    "live.com": "Outlook.com (personal email)",
+    "msn.com": "Outlook.com (personal email)",
+    "yahoo.com": "Yahoo Mail (personal email)",
+    "icloud.com": "iCloud Mail (personal email)",
+    "me.com": "iCloud Mail (personal email)",
+    "aol.com": "AOL Mail (personal email)",
+    "proton.me": "Proton Mail (personal email)",
+    "protonmail.com": "Proton Mail (personal email)",
+  };
+
+  type StatusLevel = "green" | "yellow" | "red";
+
+  interface CheckItem {
+    key: string;
+    title: string;
+    status: StatusLevel;
+    badgeText: string;
+    shortConclusion: string;
+    foundRecords: string[];
+    extraNote?: string;
+    meaning: string;
+    fixMessage: string;
+    exampleRecord: string;
+  }
+
+  interface DohAnswer {
+    name: string;
+    type: number;
+    TTL: number;
+    data: string;
+  }
+
+  interface DohResponse {
+    Status: number;
+    Answer?: DohAnswer[];
+  }
+
+  async function queryDns(name: string, type: string): Promise<DohResponse> {
+    const url = `${DOH_ENDPOINT}?name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 12000);
+    try {
+      const res = await fetch(url, {
+        headers: { accept: "application/dns-json" },
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        throw new Error(`DNS endpoint returned HTTP ${res.status}`);
+      }
+      return (await res.json()) as DohResponse;
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  function cleanTxtData(raw: string): string {
+    const trimmed = raw.trim();
+    // Cloudflare DoH TXT strings may arrive split into multiple quoted segments.
+    if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
+      const parts = trimmed.match(/"((?:[^"\\]|\\.)*)"/g);
+      if (parts && parts.length > 0) {
+        return parts
+          .map(p => p.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, "\\"))
+          .join("");
+      }
+    }
+    return trimmed.replace(/^"|"$/g, "");
+  }
+
+  function parseDomainInput(raw: string): { domain?: string; error?: string } {
+    const input = raw.trim().toLowerCase();
+    if (!input) {
+      return {
+        error: "Enter a business domain or work email address (for example, yourcompany.com or sales@yourcompany.com).",
+      };
+    }
+    let candidate = input;
+    if (candidate.includes("@")) {
+      const parts = candidate.split("@");
+      if (parts.length !== 2 || !parts[0] || !parts[1]) {
+        return {
+          error: "That email address looks incomplete. Enter a full email address (sales@yourcompany.com) or just the domain.",
+        };
+      }
+      candidate = parts[1];
+    } else {
+      candidate = candidate.replace(/^https?:\/\//i, "").split("/")[0].split("?")[0].split("#")[0];
+    }
+    candidate = candidate.replace(/\.+$/, "");
+
+    if (
+      !candidate ||
+      candidate.length > 253 ||
+      !candidate.includes(".") ||
+      !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(
+        candidate
+      )
+    ) {
+      return {
+        error:
+          "Invalid domain format. Check for missing extensions, spaces, or special characters (example: yourcompany.com).",
+      };
+    }
+    return { domain: candidate };
+  }
+
+  function detectProvider(mxHosts: string[]): ProviderRule | null {
+    for (const host of mxHosts) {
+      for (const provider of PROVIDERS) {
+        if (provider.mxPatterns.some(re => re.test(host))) {
+          return provider;
+        }
+      }
+    }
+    return null;
+  }
+
+  interface SpfLookupResult {
+    count: number;
+    truncated: boolean;
+    mechanisms: string[];
+  }
+
+  async function countSpfLookups(
+    spfRecord: string,
+    rootDomain: string
+  ): Promise<SpfLookupResult> {
+    let totalLookups = 0;
+    let totalRequests = 0;
+    let truncated = false;
+    const visited = new Set<string>([rootDomain.toLowerCase()]);
+    const mechanisms: string[] = [];
+
+    async function walk(record: string, depth: number): Promise<void> {
+      if (depth > MAX_SPF_DEPTH) {
+        truncated = true;
+        return;
+      }
+      const tokens = record.trim().split(/\s+/).slice(1);
+      for (const token of tokens) {
+        if (totalLookups > 15 || totalRequests >= MAX_TOTAL_SPF_REQUESTS) {
+          truncated = true;
+          return;
+        }
+        const t = token.replace(/^[+\-~?]/, "");
+        const lower = t.toLowerCase();
+
+        if (lower.startsWith("include:")) {
+          totalLookups++;
+          const target = lower.slice("include:".length).replace(/\.$/, "");
+          mechanisms.push(`include:${target}`);
+          if (target && !visited.has(target) && depth < MAX_SPF_DEPTH && totalRequests < MAX_TOTAL_SPF_REQUESTS) {
+            visited.add(target);
+            totalRequests++;
+            try {
+              const resp = await queryDns(target, "TXT");
+              const txts = (resp.Answer ?? [])
+                .filter(a => a.type === 16)
+                .map(a => cleanTxtData(a.data));
+              const childSpf = txts.find(x => /^v=spf1(\s|$)/i.test(x));
+              if (childSpf) {
+                await walk(childSpf, depth + 1);
+              }
+            } catch {
+              // Ignore individual nested lookup timeouts.
+            }
+          }
+        } else if (lower.startsWith("redirect=")) {
+          totalLookups++;
+          const target = lower.slice("redirect=".length).replace(/\.$/, "");
+          mechanisms.push(`redirect=${target}`);
+          if (target && !visited.has(target) && depth < MAX_SPF_DEPTH && totalRequests < MAX_TOTAL_SPF_REQUESTS) {
+            visited.add(target);
+            totalRequests++;
+            try {
+              const resp = await queryDns(target, "TXT");
+              const txts = (resp.Answer ?? [])
+                .filter(a => a.type === 16)
+                .map(a => cleanTxtData(a.data));
+              const childSpf = txts.find(x => /^v=spf1(\s|$)/i.test(x));
+              if (childSpf) {
+                await walk(childSpf, depth + 1);
+              }
+            } catch {
+              // Ignore
+            }
+          }
+        } else if (
+          lower === "a" ||
+          lower.startsWith("a:") ||
+          lower.startsWith("a/")
+        ) {
+          totalLookups++;
+          mechanisms.push(t);
+        } else if (
+          lower === "mx" ||
+          lower.startsWith("mx:") ||
+          lower.startsWith("mx/")
+        ) {
+          totalLookups++;
+          mechanisms.push(t);
+        } else if (lower === "ptr" || lower.startsWith("ptr:")) {
+          totalLookups++;
+          mechanisms.push(t);
+        } else if (lower.startsWith("exists:")) {
+          totalLookups++;
+          mechanisms.push(t);
+        }
+      }
+    }
+
+    await walk(spfRecord, 0);
+    return { count: totalLookups, truncated, mechanisms };
+  }
+
+  async function runDomainCheck(domain: string) {
+    const [mxRes, txtRes, dmarcRes] = await Promise.all([
+      queryDns(domain, "MX"),
+      queryDns(domain, "TXT"),
+      queryDns(`_dmarc.${domain}`, "TXT"),
+    ]);
+
+    const nxdomain = mxRes.Status === 3 && txtRes.Status === 3;
+
+    // --- MX ---
+    const mxAnswers = (mxRes.Answer ?? []).filter(a => a.type === 15);
+    const mxLines = mxAnswers.map(a => a.data.trim());
+    const mxHosts = mxLines.map(line => {
+      const parts = line.split(/\s+/);
+      return (parts[parts.length - 1] ?? "").replace(/\.$/, "");
+    });
+    const provider = detectProvider(mxHosts);
+    const personalLabel = PERSONAL_DOMAINS[domain.toLowerCase()];
+    const providerName = personalLabel
+      ? personalLabel
+      : provider
+        ? provider.name
+        : mxLines.length > 0
+          ? "Custom / Other provider"
+          : "Not detected";
+
+    let mxItem: CheckItem;
+    if (mxLines.length === 0) {
+      mxItem = {
+        key: "mx",
+        title: "MX (Incoming Mail Servers)",
+        status: "red",
+        badgeText: "Action needed",
+        shortConclusion: nxdomain
+          ? "No public DNS records found — this domain may not exist or has no active DNS zone."
+          : "No MX record found — this domain cannot receive replies.",
+        foundRecords: [],
+        meaning:
+          "MX records tell other servers where to deliver incoming mail for your domain. Without MX records, prospect replies bounce and many receiving spam filters reject outbound mail from domains that cannot accept replies.",
+        fixMessage: `Hi, I checked the DNS configuration for our sending domain (${domain}) and no MX records were found. Could you please confirm our email host and add the required MX records so prospects can reply to our emails?`,
+        exampleRecord: "Host: @  |  Type: MX  |  Value: Use the MX hostnames provided by your email host",
+      };
+    } else {
+      mxItem = {
+        key: "mx",
+        title: "MX (Incoming Mail Servers)",
+        status: "green",
+        badgeText: "Pass",
+        shortConclusion: `Found ${mxLines.length} MX record${mxLines.length > 1 ? "s" : ""}. Detected provider: ${providerName}.`,
+        foundRecords: mxLines,
+        meaning:
+          "Incoming mail routing is active. Replies to your outreach emails can reach your mailbox, and receiving servers can confirm your domain accepts mail.",
+        fixMessage: `MX records for ${domain} are active (${providerName}). No change needed.`,
+        exampleRecord: "No changes required.",
+      };
+    }
+
+    // --- SPF ---
+    const rootTxts = (txtRes.Answer ?? [])
+      .filter(a => a.type === 16)
+      .map(a => cleanTxtData(a.data));
+    const spfRecords = rootTxts.filter(t => /^v=spf1(\s|$)/i.test(t.trim()));
+
+    let spfItem: CheckItem;
+    const defaultInclude = provider ? provider.spfDocInclude : "include:your-mail-provider-spf";
+
+    if (spfRecords.length === 0) {
+      spfItem = {
+        key: "spf",
+        title: "SPF (Authorized Sending Servers)",
+        status: "red",
+        badgeText: "Action needed",
+        shortConclusion: "No SPF record found — receiving servers cannot verify authorized senders.",
+        foundRecords: [],
+        meaning:
+          "SPF lists which mail servers are allowed to send email using your domain. Without an SPF record, Google and Microsoft are much more likely to route your cold emails to spam or reject them.",
+        fixMessage: `Hi, I ran a DNS check on our sending domain (${domain}) and found no SPF record. Could you please add a single TXT record at the root domain authorizing ${provider ? provider.name : "our mail provider"}? If we already use other sending services, please include them in the same v=spf1 record (do not create two SPF records).`,
+        exampleRecord: `Host: @  |  Type: TXT  |  Value: v=spf1 ${defaultInclude} ~all`,
+      };
+    } else if (spfRecords.length > 1) {
+      spfItem = {
+        key: "spf",
+        title: "SPF (Authorized Sending Servers)",
+        status: "red",
+        badgeText: "Action needed",
+        shortConclusion: `Found ${spfRecords.length} SPF records (RFC 7208 allows only 1) — SPF validation will fail.`,
+        foundRecords: spfRecords,
+        meaning:
+          "A domain may only publish one v=spf1 TXT record. Multiple SPF records trigger a permanent error (PermError), causing receiving servers to treat SPF as failed.",
+        fixMessage: `Hi, our domain (${domain}) currently has ${spfRecords.length} separate SPF (v=spf1) TXT records in DNS, which breaks SPF validation (PermError). Could you please merge all required include statements into one single v=spf1 TXT record and delete the duplicate record(s)?`,
+        exampleRecord: `Host: @  |  Type: TXT  |  Value: v=spf1 ${defaultInclude} ~all (combine all senders into one record)`,
+      };
+    } else {
+      const spf = spfRecords[0];
+      const lookupRes = await countSpfLookups(spf, domain);
+      const tokens = spf.trim().split(/\s+/);
+      const allToken = tokens.find(t => /^[+\-~?]?all$/i.test(t));
+      const allNorm = allToken ? allToken.toLowerCase() : "";
+      const hasRedirect = tokens.some(t => /^redirect=/i.test(t));
+
+      let allStatus: StatusLevel = "green";
+      let allDesc = "";
+      if (allNorm === "-all") {
+        allStatus = "green";
+        allDesc = "ends with -all (hard fail for unauthorized senders)";
+      } else if (allNorm === "~all") {
+        allStatus = "green";
+        allDesc = "ends with ~all (soft fail for unauthorized senders)";
+      } else if (allNorm === "?all") {
+        allStatus = "yellow";
+        allDesc = "ends with ?all (neutral policy — weak protection)";
+      } else if (allNorm === "+all" || allNorm === "all") {
+        allStatus = "red";
+        allDesc = "ends with +all (allows any server on the internet to spoof your domain)";
+      } else if (!hasRedirect) {
+        allStatus = "yellow";
+        allDesc = "missing an explicit ~all or -all qualifier at the end";
+      } else {
+        allStatus = "green";
+        allDesc = "uses redirect= to delegate SPF rules to another domain";
+      }
+
+      const lookupOver = lookupRes.count > 10;
+      const lowerSpf = spf.toLowerCase();
+      let providerIncludeOk = true;
+      if (provider) {
+        providerIncludeOk = provider.spfIncludes.some(inc =>
+          lowerSpf.includes(`include:${inc.toLowerCase()}`)
+        );
+      }
+
+      const redReasons: string[] = [];
+      const yellowReasons: string[] = [];
+      if (allStatus === "red") redReasons.push(allDesc);
+      if (lookupOver) {
+        redReasons.push(
+          `recursive DNS lookups reached ${lookupRes.count}${lookupRes.truncated ? "+" : ""}, exceeding the 10-lookup limit`
+        );
+      }
+      if (allStatus === "yellow") yellowReasons.push(allDesc);
+      if (provider && !providerIncludeOk) {
+        yellowReasons.push(
+          `does not contain ${provider.name}'s standard ${provider.spfDocInclude}`
+        );
+      }
+
+      const spfStatus: StatusLevel =
+        redReasons.length > 0 ? "red" : yellowReasons.length > 0 ? "yellow" : "green";
+
+      const badgeMap: Record<StatusLevel, string> = {
+        green: "Pass",
+        yellow: "Review",
+        red: "Action needed",
+      };
+
+      const lookupSummary = `Recursive DNS lookups: ${lookupRes.count}${lookupRes.truncated ? "+" : ""} / 10 limit.`;
+
+      if (spfStatus === "green") {
+        spfItem = {
+          key: "spf",
+          title: "SPF (Authorized Sending Servers)",
+          status: "green",
+          badgeText: badgeMap.green,
+          shortConclusion: `Valid SPF record: single entry, ${allDesc}, ${lookupRes.count}/10 DNS lookups.`,
+          foundRecords: spfRecords,
+          extraNote: lookupSummary,
+          meaning:
+            "Receiving servers can evaluate your authorized sending list cleanly without hitting the 10-lookup PermError cap.",
+          fixMessage: `SPF for ${domain} looks healthy (${allDesc}, ${lookupRes.count}/10 DNS lookups). No change needed.`,
+          exampleRecord: "No changes required.",
+        };
+      } else if (spfStatus === "red") {
+        spfItem = {
+          key: "spf",
+          title: "SPF (Authorized Sending Servers)",
+          status: "red",
+          badgeText: badgeMap.red,
+          shortConclusion: `SPF issue detected: ${redReasons.join("; ")}.`,
+          foundRecords: spfRecords,
+          extraNote: lookupSummary,
+          meaning: lookupOver
+            ? "SPF limits validation to 10 DNS-querying mechanisms (include, a, mx, ptr, exists, redirect). Going over 10 triggers a PermError and hurts cold email inbox placement."
+            : "Ending an SPF record with +all tells receivers that any IP address may send as your domain, which spam filters heavily penalize.",
+          fixMessage: `Hi, our domain (${domain}) has an SPF issue: ${redReasons.join("; ")}. Could you please remove unused third-party includes so recursive DNS lookups stay at or below 10, and end the record with ~all or -all?`,
+          exampleRecord: `Host: @  |  Type: TXT  |  Value: v=spf1 ${defaultInclude} ~all`,
+        };
+      } else {
+        spfItem = {
+          key: "spf",
+          title: "SPF (Authorized Sending Servers)",
+          status: "yellow",
+          badgeText: badgeMap.yellow,
+          shortConclusion: `SPF record found, with a detail to double-check: ${yellowReasons.join("; ")}.`,
+          foundRecords: spfRecords,
+          extraNote: lookupSummary,
+          meaning:
+            !providerIncludeOk && provider
+              ? `MX records point to ${provider.name}, but your SPF record does not contain ${provider.spfDocInclude}. If your team sends outreach through ${provider.name}, missing this include can cause SPF failures (ignore this warning if you route outbound mail through custom IP ranges or a dedicated relay).`
+              : "Using ?all or omitting ~all / -all leaves receivers without clear guidance on handling unauthorized senders.",
+          fixMessage: `Hi, could you please review the SPF record on ${domain}? We noticed: ${yellowReasons.join("; ")}. If we send through ${provider ? provider.name : "our primary mail host"}, please confirm whether ${defaultInclude} should be added and set the ending qualifier to ~all or -all.`,
+          exampleRecord: `Host: @  |  Type: TXT  |  Value: v=spf1 ${defaultInclude} ~all`,
+        };
+      }
+    }
+
+    // --- DKIM ---
+    let dkimItem: CheckItem;
+    if (provider && provider.dkimSelectors && provider.dkimSelectors.length > 0) {
+      const dkimFound: string[] = [];
+      for (const sel of provider.dkimSelectors) {
+        const qName = `${sel}._domainkey.${domain}`;
+        try {
+          const resp = await queryDns(qName, "TXT");
+          const answers = resp.Answer ?? [];
+          for (const ans of answers) {
+            if (ans.type === 16) {
+              const cleaned = cleanTxtData(ans.data);
+              if (/v=dkim1|p=/i.test(cleaned)) {
+                dkimFound.push(`${qName} (TXT) -> ${cleaned}`);
+              }
+            } else if (ans.type === 5) {
+              dkimFound.push(`${qName} (CNAME) -> ${ans.data}`);
+            }
+          }
+        } catch {
+          // Ignore individual selector lookup failures.
+        }
+      }
+
+      const selText = provider.dkimSelectors.map(s => `${s}._domainkey`).join(", ");
+      if (dkimFound.length > 0) {
+        dkimItem = {
+          key: "dkim",
+          title: "DKIM (Cryptographic Email Signature)",
+          status: "green",
+          badgeText: "Pass",
+          shortConclusion: `Found DKIM record using ${provider.name} default selector (${selText}).`,
+          foundRecords: dkimFound,
+          meaning:
+            "DKIM signs outgoing emails with a private key so receivers can verify authenticity using your public DNS key. A published key is in place — just confirm signing is toggled on in your admin console.",
+          fixMessage: `A DKIM DNS record for ${domain} (${selText}) is already published. Please confirm DKIM signing is enabled in ${provider.name}.`,
+          exampleRecord: "DKIM DNS record detected; no duplicate entry needed.",
+        };
+      } else {
+        dkimItem = {
+          key: "dkim",
+          title: "DKIM (Cryptographic Email Signature)",
+          status: "yellow",
+          badgeText: "Verify in admin",
+          shortConclusion: `No record found under ${provider.name}'s default selector (${selText}). This does not automatically mean DKIM is off — check your admin panel.`,
+          foundRecords: [],
+          meaning:
+            "External checkers can only look up DKIM if they know the exact selector name. If your team configured a custom selector, it will not show up here. However, if DKIM is disabled, cold emails to Gmail and Outlook face much higher spam filtering.",
+          fixMessage: `Hi, I checked ${domain} using ${provider.name}'s default DKIM selector(s) (${selText}) and did not find a published key. Could you please check our mail admin console to verify whether DKIM signing is enabled (or uses a custom selector)? If it is not enabled yet, please add the DKIM record to DNS and activate signing.`,
+          exampleRecord: provider.dkimGuide,
+        };
+      }
+    } else {
+      const reason = provider
+        ? `${provider.name} uses administrator-defined DKIM selectors, so external tools cannot guess the selector name.`
+        : "Your mail host does not match a known fixed default selector, so external tools cannot look up DKIM without the selector name.";
+      dkimItem = {
+        key: "dkim",
+        title: "DKIM (Cryptographic Email Signature)",
+        status: "yellow",
+        badgeText: "Verify in admin",
+        shortConclusion: "Check your email admin panel to confirm DKIM signing is active.",
+        foundRecords: [],
+        meaning: `${reason} DKIM proves messages genuinely originated from your domain without tampering, and is required alongside SPF for high-deliverability outreach.`,
+        fixMessage: `Hi, could you please log in to our ${provider ? provider.name : "business email"} admin console and verify that DKIM signing is configured and active for ${domain}? If not, please publish the generated DKIM TXT or CNAME record in DNS and turn signing on.`,
+        exampleRecord: provider
+          ? provider.dkimGuide
+          : "Open your email host's Security / Email Authentication / DKIM settings, publish the provided TXT or CNAME record in DNS, and activate signing.",
+      };
+    }
+
+    // Personal/freemail domains: provider manages DKIM
+    if (personalLabel && dkimItem.status !== "green") {
+      dkimItem = {
+        ...dkimItem,
+        status: "green",
+        badgeText: "Provider-managed",
+        shortConclusion: `DKIM for ${personalLabel} is managed by the email provider.`,
+        meaning:
+          "You cannot edit DNS records on a free consumer mail domain. Enter your own company domain to inspect your business sending setup.",
+        fixMessage: "Personal email domains are managed by the provider. No action needed from you.",
+        exampleRecord: "No changes required.",
+      };
+    }
+
+    // --- DMARC ---
+    const dmarcTxts = (dmarcRes.Answer ?? [])
+      .filter(a => a.type === 16)
+      .map(a => cleanTxtData(a.data));
+    const dmarcRecords = dmarcTxts.filter(t => /^v=dmarc1\b/i.test(t.trim()));
+
+    let dmarcItem: CheckItem;
+    if (dmarcRecords.length === 0) {
+      dmarcItem = {
+        key: "dmarc",
+        title: "DMARC (Policy & Reporting)",
+        status: "red",
+        badgeText: "Action needed",
+        shortConclusion: "No _dmarc TXT record found.",
+        foundRecords: [],
+        meaning:
+          "DMARC tells receiving servers how to handle emails that fail SPF/DKIM alignment and lets you receive authentication reports. Publishing at least p=none is required by Google and Microsoft for bulk senders and helps protect your domain from spoofing.",
+        fixMessage: `Hi, our sending domain (${domain}) does not currently have a DMARC record (_dmarc.${domain}). Could you please add a monitoring DMARC TXT record (p=none) first so we can review reports for 1–2 weeks before tightening the policy to p=quarantine or p=reject?`,
+        exampleRecord: `Host: _dmarc  |  Type: TXT  |  Value: v=DMARC1; p=none; rua=mailto:dmarc@${domain}`,
+      };
+    } else {
+      const rec = dmarcRecords[0];
+      const pMatch = rec.match(/(?:^|[;\s])p\s*=\s*(none|quarantine|reject)\b/i);
+      const policy = pMatch ? pMatch[1].toLowerCase() : "unknown";
+      const ruaMatch = rec.match(/(?:^|[;\s])rua\s*=\s*([^;]+)/i);
+      const hasRua = Boolean(ruaMatch && ruaMatch[1].trim());
+      const ruaNote = hasRua
+        ? `Aggregate report destination (rua) detected: ${ruaMatch![1].trim()}.`
+        : "No rua reporting address found — consider adding rua=mailto:dmarc@yourdomain.com to receive authentication reports.";
+
+      if (policy === "quarantine" || policy === "reject") {
+        dmarcItem = {
+          key: "dmarc",
+          title: "DMARC (Policy & Reporting)",
+          status: "green",
+          badgeText: "Pass",
+          shortConclusion: `Enforced DMARC policy active (p=${policy}).`,
+          foundRecords: dmarcRecords,
+          extraNote: ruaNote,
+          meaning:
+            policy === "reject"
+              ? "p=reject instructs receivers to reject unauthenticated mail claiming to come from your domain, giving strong anti-spoofing protection."
+              : "p=quarantine instructs receivers to route unauthenticated mail to spam/junk, offering solid protection against spoofing.",
+          fixMessage: hasRua
+            ? `DMARC for ${domain} is active with p=${policy} and a reporting address. No change needed.`
+            : `Hi, our DMARC policy on ${domain} is already set to p=${policy}, but no rua reporting address is configured. Please consider appending rua=mailto:dmarc@${domain} so we can monitor authentication failures.`,
+          exampleRecord: hasRua
+            ? "No changes required."
+            : `Host: _dmarc  |  Type: TXT  |  Value: v=DMARC1; p=${policy}; rua=mailto:dmarc@${domain}`,
+        };
+      } else if (policy === "none") {
+        dmarcItem = {
+          key: "dmarc",
+          title: "DMARC (Policy & Reporting)",
+          status: "yellow",
+          badgeText: "Monitoring only",
+          shortConclusion: "DMARC is present, currently in monitoring mode (p=none).",
+          foundRecords: dmarcRecords,
+          extraNote: ruaNote,
+          meaning:
+            "p=none meets baseline sender requirements and collects reports without blocking mail. Once you confirm all legitimate sending tools pass SPF and DKIM for 1–2 weeks, consider tightening to p=quarantine or p=reject.",
+          fixMessage: `Hi, DMARC on ${domain} is currently set to p=none (monitoring only). Once we confirm SPF and DKIM pass across all sending tools, please consider moving the policy to p=quarantine or p=reject and ensuring an rua reporting mailbox is configured.`,
+          exampleRecord: `Host: _dmarc  |  Type: TXT  |  Value: v=DMARC1; p=quarantine; rua=mailto:dmarc@${domain}`,
+        };
+      } else {
+        dmarcItem = {
+          key: "dmarc",
+          title: "DMARC (Policy & Reporting)",
+          status: "red",
+          badgeText: "Action needed",
+          shortConclusion: "Found a _dmarc record, but it is missing a valid p= policy tag.",
+          foundRecords: dmarcRecords,
+          extraNote: ruaNote,
+          meaning:
+            "Every DMARC record must specify p=none, p=quarantine, or p=reject, otherwise receiving servers cannot parse the policy.",
+          fixMessage: `Hi, the _dmarc TXT record on ${domain} appears to be missing a valid p= policy value. Could you please update it to a valid DMARC record?`,
+          exampleRecord: `Host: _dmarc  |  Type: TXT  |  Value: v=DMARC1; p=none; rua=mailto:dmarc@${domain}`,
+        };
+      }
+    }
+
+    return {
+      domain,
+      nxdomain,
+      providerName,
+      personal: Boolean(personalLabel),
+      items: personalLabel
+        ? [mxItem, spfItem, dkimItem, dmarcItem].map(item => ({
+            ...item,
+            fixMessage: "Personal email domains are managed by the provider. No action needed from you.",
+            exampleRecord: "No changes required.",
+          }))
+        : [mxItem, spfItem, dkimItem, dmarcItem],
+    };
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function statusStyles(status: StatusLevel) {
+    if (status === "green") {
+      return {
+        dot: "bg-emerald-600 dark:bg-emerald-400",
+        badge:
+          "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+        border: "border-emerald-200 dark:border-emerald-900/70",
+      };
+    }
+    if (status === "yellow") {
+      return {
+        dot: "bg-amber-500 dark:bg-amber-400",
+        badge:
+          "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
+        border: "border-amber-200 dark:border-amber-900/70",
+      };
+    }
+    return {
+      dot: "bg-red-600 dark:bg-red-400",
+      badge:
+        "border-red-300 bg-red-50 text-red-800 dark:border-red-800 dark:bg-red-950/60 dark:text-red-300",
+      border: "border-red-200 dark:border-red-900/70",
+    };
+  }
+
+  function setupDomainChecker() {
+    const form = document.getElementById("domain-check-form") as HTMLFormElement | null;
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = "1";
+
+    const input = document.getElementById("domain-input") as HTMLInputElement;
+    const submitBtn = document.getElementById("check-submit-btn") as HTMLButtonElement;
+    const inputErr = document.getElementById("input-error") as HTMLElement;
+    const loadingBox = document.getElementById("check-loading") as HTMLElement;
+    const errorBox = document.getElementById("check-error") as HTMLElement;
+    const errorDetail = document.getElementById("check-error-detail") as HTMLElement;
+    const resultsBox = document.getElementById("check-results") as HTMLElement;
+    const summaryHeadline = document.getElementById("summary-headline") as HTMLElement;
+    const summaryDomain = document.getElementById("summary-domain") as HTMLElement;
+    const summarySub = document.getElementById("summary-sub") as HTMLElement;
+    const summaryBadges = document.getElementById("summary-badges") as HTMLElement;
+    const cardsContainer = document.getElementById("result-cards") as HTMLElement;
+    const nextStep = document.getElementById("next-step") as HTMLElement;
+    const nextStepText = document.getElementById("next-step-text") as HTMLElement;
+    const nextStepLinks = document.getElementById("next-step-links") as HTMLElement;
+
+    const showInputError = (msg: string) => {
+      inputErr.textContent = msg;
+      inputErr.hidden = false;
+    };
+    const clearInputError = () => {
+      inputErr.textContent = "";
+      inputErr.hidden = true;
+    };
+
+    const renderResult = (res: Awaited<ReturnType<typeof runDomainCheck>>) => {
+      const counts = { green: 0, yellow: 0, red: 0 };
+      res.items.forEach(item => counts[item.status]++);
+
+      const parts: string[] = [];
+      if (counts.green > 0) parts.push(`${counts.green} Passed`);
+      if (counts.yellow > 0) parts.push(`${counts.yellow} To Review`);
+      if (counts.red > 0) parts.push(`${counts.red} Action Needed`);
+
+      summaryHeadline.textContent = res.nxdomain
+        ? "No public DNS records found for this domain"
+        : parts.join(" · ");
+      summaryDomain.textContent = `Checked domain: ${res.domain}`;
+      summarySub.textContent = res.personal
+        ? `${res.domain} is a public personal email domain (${res.providerName}). DNS records are managed by the provider — results below are shown for reference only. Enter your own company domain to test a business sending setup.`
+        : res.nxdomain
+          ? "DNS returned NXDOMAIN (domain does not exist). Check the spelling or verify that the domain is registered and active."
+          : counts.red > 0
+            ? `Detected mail host: ${res.providerName}. Fix the red items first — expand any card below to copy a ready-to-send note for your IT or DNS administrator.`
+            : counts.yellow > 0
+              ? `Detected mail host: ${res.providerName}. No blocking DNS errors detected; double-check the amber items in your mail admin panel.`
+              : `Detected mail host: ${res.providerName}. All four foundational DNS checks passed.`;
+
+      summaryBadges.innerHTML = res.items
+        .map(item => {
+          const st = statusStyles(item.status);
+          const shortName = item.key.toUpperCase();
+          return `<span class="inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 ${st.badge}"><span class="h-2 w-2 rounded-full ${st.dot}"></span>${shortName}: ${escapeHtml(item.badgeText)}</span>`;
+        })
+        .join("");
+
+      cardsContainer.innerHTML = res.items
+        .map((item, idx) => {
+          const st = statusStyles(item.status);
+          const recordsHtml =
+            item.foundRecords.length > 0
+              ? `<ul class="mt-1.5 space-y-1">${item.foundRecords
+                  .map(
+                    r =>
+                      `<li class="bg-muted/70 break-all rounded-sm px-2.5 py-1.5 font-mono text-xs">${escapeHtml(r)}</li>`
+                  )
+                  .join("")}</ul>`
+              : `<p class="text-muted-foreground mt-1 text-xs">No matching DNS record found.</p>`;
+
+          const extraHtml = item.extraNote
+            ? `<p class="text-muted-foreground mt-2 text-xs">${escapeHtml(item.extraNote)}</p>`
+            : "";
+
+          return `
+            <details open class="rounded-sm border ${st.border} bg-background">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-3 p-4 select-none">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="h-2.5 w-2.5 shrink-0 rounded-full ${st.dot}" aria-hidden="true"></span>
+                    <h3 class="font-serif text-base font-black">${escapeHtml(item.title)}</h3>
+                    <span class="rounded-sm border px-2 py-0.5 text-xs font-medium ${st.badge}">${escapeHtml(item.badgeText)}</span>
+                  </div>
+                  <p class="text-muted-foreground mt-1.5 text-sm leading-relaxed">${escapeHtml(item.shortConclusion)}</p>
+                </div>
+                <span class="text-muted-foreground shrink-0 pt-0.5 text-xs">Toggle</span>
+              </summary>
+              <div class="border-border space-y-4 border-t px-4 py-4 text-sm leading-relaxed">
+                <div>
+                  <h4 class="text-xs font-semibold tracking-wide uppercase text-muted-foreground">1. What we found</h4>
+                  ${recordsHtml}
+                  ${extraHtml}
+                </div>
+                <div>
+                  <h4 class="text-xs font-semibold tracking-wide uppercase text-muted-foreground">2. What this means for cold email</h4>
+                  <p class="mt-1">${escapeHtml(item.meaning)}</p>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-xs font-semibold tracking-wide uppercase text-muted-foreground">3. How to fix (copy &amp; send to IT / DNS admin)</h4>
+                    <button
+                      type="button"
+                      data-copy-idx="${idx}"
+                      class="copy-fix-btn border-border hover:bg-muted rounded-sm border px-2.5 py-1 text-xs font-medium"
+                    >
+                      Copy note
+                    </button>
+                  </div>
+                  <p class="bg-muted/50 mt-1.5 rounded-sm p-3 text-xs leading-relaxed">${escapeHtml(item.fixMessage)}</p>
+                  <p class="text-muted-foreground mt-2 text-xs">
+                    <span class="font-semibold text-foreground">Reference record / setup path:</span>
+                    <span class="font-mono break-all">${escapeHtml(item.exampleRecord)}</span>
+                  </p>
+                </div>
+              </div>
+            </details>
+          `;
+        })
+        .join("");
+
+      const extLinkHtml = (href: string, text: string) =>
+        `<li><a href="${href}" target="_blank" rel="noopener noreferrer sponsored" class="font-medium underline decoration-dashed underline-offset-4">${text}</a></li>`;
+
+      if (res.personal || res.nxdomain) {
+        nextStep.hidden = true;
+      } else if (counts.red > 0 || counts.yellow > 0) {
+        nextStepText.textContent =
+          "Send the fix notes above to your IT or DNS administrator. DNS updates typically propagate within a few hours (up to 48 hours), then re-run this check. Once records pass, warm up new or low-volume mailboxes for 2–3 weeks before launching outreach.";
+        nextStepLinks.innerHTML = extLinkHtml(
+          SNOV_AFFILIATE_URL,
+          "Warm up your mailbox & run deliverability checks with Snov.io (free trial, no credit card)"
+        );
+        nextStep.hidden = false;
+      } else {
+        nextStepText.textContent =
+          "Your DNS authentication baseline is solid. If cold emails still land in spam or get low replies, verify your prospect list to remove invalid/risky addresses and pace daily volume with automated warm-up.";
+        nextStepLinks.innerHTML = extLinkHtml(
+          SNOV_AFFILIATE_URL,
+          "Verify prospect emails, warm up inboxes & run cold sequences on Snov.io (50 free monthly credits)"
+        );
+        nextStep.hidden = false;
+      }
+
+      cardsContainer.querySelectorAll<HTMLButtonElement>(".copy-fix-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.dataset.copyIdx);
+          const item = res.items[idx];
+          if (!item) return;
+          const textToCopy = `${item.fixMessage}\nReference: ${item.exampleRecord}`;
+          try {
+            await navigator.clipboard.writeText(textToCopy);
+            btn.textContent = "Copied";
+            window.setTimeout(() => {
+              btn.textContent = "Copy note";
+            }, 1800);
+          } catch {
+            btn.textContent = "Copy manually";
+          }
+        });
+      });
+    };
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      clearInputError();
+      errorBox.hidden = true;
+
+      const parsed = parseDomainInput(input.value);
+      if (parsed.error || !parsed.domain) {
+        resultsBox.hidden = true;
+        showInputError(parsed.error ?? "Please enter a valid domain or email address.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Checking…";
+      loadingBox.hidden = false;
+      resultsBox.hidden = true;
+
+      try {
+        const result = await runDomainCheck(parsed.domain);
+        renderResult(result);
+        resultsBox.hidden = false;
+      } catch (err) {
+        errorDetail.textContent =
+          err instanceof Error
+            ? `Reason: ${err.message}. Check your network connection and try again.`
+            : "The DNS request timed out or was blocked. Please try again.";
+        errorBox.hidden = false;
+      } finally {
+        loadingBox.hidden = true;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Check Domain";
+      }
+    });
+
+    // Auto-run when ?domain=example.com is present in the URL
+    const preset = new URLSearchParams(window.location.search).get("domain");
+    if (preset) {
+      input.value = preset;
+      form.requestSubmit();
+    }
+  }
+
+  setupDomainChecker();
+  document.addEventListener("astro:page-load", setupDomainChecker);
+</script>
