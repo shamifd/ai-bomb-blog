@@ -295,6 +295,19 @@ export const TOOLS: Record<string, Tool> = {
     subParam: "sid",
     ctaLabel: "去官网免费试用 10 天",
   },
+  AdsPower: {
+    name: "AdsPower",
+    slug: "adspower",
+    section: "独立站与GEO",
+    platforms: ["amazon", "tiktok", "shopify"],
+    pain: "每个店铺账号一个独立浏览器环境，团队成员能打开环境、看不到账号密码",
+    fitFor: "管 3 个以上平台账号，或 2 个人以上共用店铺、广告账户的跨境团队",
+    free: "免费版 2 个环境、1 名管理员，不能加团队成员",
+    price: "Professional 10 环境：1 人 $9/月，2 人 $14/月（360 天 $54 / $84）",
+    avoid: "只有一个账号、一个人固定登录的；想用多个环境绕开平台“一人一店”规则的",
+    url: "https://adspower-browser.pslink.cc/u9guuouh",
+    ctaLabel: "看套餐价格",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
