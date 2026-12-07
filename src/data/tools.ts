@@ -17,6 +17,8 @@ export type Tool = {
   avoid?: string;
   url: string;
   subParam?: string;
+  /** 按版位单独生成的链接（如腾讯云推广位，没有 URL 参数），键为 body / cta / stack */
+  urls?: Partial<Record<string, string>>;
   ctaLabel: string;
 };
 
@@ -86,6 +88,33 @@ export const TOOLS: Record<string, Tool> = {
     avoid: "只想做一次摸底的，用免费检测工具就够，不必订阅",
     url: "https://howseen.ai/?ref=bluetti-259c",
     ctaLabel: "免费测 AI 可见度",
+  },
+  "阿里云轻量应用服务器": {
+    name: "阿里云轻量应用服务器",
+    slug: "aliyun-swas",
+    section: "独立站与GEO",
+    platforms: ["b2b", "shopify"],
+    pain: "选海外地域免 ICP 备案，用预置 WordPress 镜像自建外贸询盘站",
+    fitFor: "做 B2B 询盘站、愿意自己维护 WordPress 的外贸团队",
+    free: "无免费档；新用户首年有活动价",
+    price: "美国 2核2G 新用户首年 ¥68，官网折扣价 ¥672/年",
+    avoid: "团队里没人愿意进 WordPress 后台维护插件、排查报错，也不打算找外包",
+    url: "https://www.aliyun.com/product/swas?source=5176.29345612&userCode=hss7izhr",
+    ctaLabel: "看海外地域价格",
+  },
+  "腾讯云轻量应用服务器": {
+    name: "腾讯云轻量应用服务器",
+    slug: "tencent-lighthouse",
+    section: "独立站与GEO",
+    platforms: ["b2b", "shopify"],
+    pain: "选中国香港或海外地域免 ICP 备案，用 WordPress 应用镜像自建外贸询盘站",
+    fitFor: "做 B2B 询盘站、愿意自己维护 WordPress 的外贸团队",
+    free: "无免费档；新用户首年有活动价",
+    price: "境外 2核2G 新用户首年 ¥99，日常价 ¥396/年",
+    avoid: "团队里没人愿意进 WordPress 后台维护插件、排查报错，也不打算找外包",
+    url: "https://cloud.tencent.com/act/cps/redirect?redirect=30206&cps_key=1b8a672667d57128cbe8998f029d44a4&cps_promotion_id=103378",
+    urls: { body: "https://cloud.tencent.com/act/cps/redirect?redirect=30206&cps_key=1b8a672667d57128cbe8998f029d44a4&cps_promotion_id=103378", cta: "https://cloud.tencent.com/act/cps/redirect?redirect=30206&cps_key=1b8a672667d57128cbe8998f029d44a4&cps_promotion_id=103379", stack: "https://cloud.tencent.com/act/cps/redirect?redirect=30206&cps_key=1b8a672667d57128cbe8998f029d44a4&cps_promotion_id=103380" },
+    ctaLabel: "看海外地域价格",
   },
   OpusClip: {
     name: "OpusClip",
@@ -270,6 +299,8 @@ export const TOOLS: Record<string, Tool> = {
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
 export const trackedUrl = (tool: Tool, placement: string) => {
+  const own = tool.urls?.[placement];
+  if (own) return own;
   if (!tool.subParam) return tool.url;
   const sep = tool.url.includes("?") ? "&" : "?";
   return `${tool.url}${sep}${tool.subParam}=blog_${placement}`;
