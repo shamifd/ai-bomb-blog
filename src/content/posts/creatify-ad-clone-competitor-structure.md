@@ -52,6 +52,16 @@ faq:
 
 ![13 组模板预览与渲染完成页](/images/creatify/4.png)
 
+下面就是这条成片（为了网页加载，压到了 720p）：
+
+<video controls playsinline preload="metadata" poster="/videos/creatify/a-poster.jpg" style="display:block;width:100%;max-width:360px;margin:0 auto;"><source src="/videos/creatify/a-url-to-video.mp4" type="video/mp4"></video>
+
+看成片有三点要注意：
+
+- 默认第一组 Product 模板整条只有一张商品图，配英文字幕和配音，镜头不动。要有人出镜或换镜头，得选别的模板。
+- 结尾 BUY NOW 卡片上放的是一张黄色毛圈浴巾，不是这款华夫格浴巾。它从那 118 张图里挑错了图，渲染前在素材里只勾自家这款就能避开。
+- 字幕就是脚本 1 的原话，“cost under $5”“5-star difference”都在画面上，第四节会讲这些话为什么要删。主图角落的 10A、ISO 角标也原样留在画面里。
+
 ## 三、照同行广告改写：用 Ad Clone 出自家版本
 
 如果你已经用 [Trendtrack](https://trendtrack.io?fpr=samuel-106640&fp_sid=blog_body) 或 Meta 广告资料库找到了同行的长投视频，走 [Creatify](https://creatify.ai/?via=ai-bomb&via_subid=blog_body) 的 **Ad Clone**：选参考广告、填自家商品、确认比例，三步出片。实际操作有两点要提前知道：
@@ -67,7 +77,11 @@ faq:
 - **换掉的内容**：Onsen 品牌名、日本温泉故事、Supima 棉和防霉说法都去掉了，换成商品页上能核对的 100% 纯棉、305 GSM、150×80 cm 和三色选项；画面全部用自家实拍图生成。
 - **原样带过来的一句**：开场副标 `Not heavy terry cloth.` 和参考广告的大字一字不差。这句是 Onsen 的原文案，商品页上也没有和毛圈布对比的内容，投放前要删掉或换成自己的话。Ad Clone 学结构的同时，会把原广告的句子一起搬过来，出片后要逐句对照参考广告看一遍。
 
-![Ad Clone 15 秒成片：华夫格纹微距与参数标签](/images/creatify/6.png)
+这条 15 秒成片原样放在这里（压到 720p），开场那句 `Not heavy terry cloth.` 就在大标题下面：
+
+<video controls playsinline preload="metadata" poster="/videos/creatify/b-poster.jpg" style="display:block;width:100%;max-width:360px;margin:0 auto;"><source src="/videos/creatify/b-ad-clone.mp4" type="video/mp4"></video>
+
+和贴链接出的那条比，这条有镜头推近、换角度，字幕和标签也只用了商品页上的参数，更接近能拿去测试的样子。
 
 这条 15 秒成片用掉了账户剩下的 10 积分。面板上记的是 15.42 积分：AI 规划和调研的文字部分 12.54，视频镜头 1.82，配乐和配音 1.06，超出余额的部分没有倒扣。
 
