@@ -106,6 +106,9 @@ const pageDesc =
         <p class="font-semibold">下一步</p>
         <p id="next-step-text" class="text-muted-foreground mt-1"></p>
         <ul id="next-step-links" class="mt-2 list-disc space-y-1 pl-5"></ul>
+        <p id="next-step-help" hidden class="border-border mt-3 border-t pt-3">
+          看不懂上面的修改说明，或者改完复查还是红灯、黄灯：在微信公众号 <strong>bomb_ai</strong> 回复“诊断”，按提示把域名发过来，我们免费帮你看具体该改哪条记录。
+        </p>
       </div>
     </section>
 
@@ -972,6 +975,7 @@ const pageDesc =
     const nextStep = document.getElementById("next-step") as HTMLElement;
     const nextStepText = document.getElementById("next-step-text") as HTMLElement;
     const nextStepLinks = document.getElementById("next-step-links") as HTMLElement;
+    const nextStepHelp = document.getElementById("next-step-help") as HTMLElement;
 
     const showInputError = (msg: string) => {
       inputErr.textContent = msg;
@@ -1085,8 +1089,10 @@ const pageDesc =
         nextStepText.textContent =
           "把上面的修改说明转给 IT 或邮箱服务商。DNS 改完一般要几小时到一两天才在全网生效，生效后回到本页再查一次；新域名、新邮箱别马上群发，先做几周预热。";
         nextStepLinks.innerHTML = linkHtml("/posts/snov-io-email-warmup/", "《新邮箱群发全进垃圾箱，Snov.io预热救回送达率》");
+        nextStepHelp.hidden = false;
         nextStep.hidden = false;
       } else {
+        nextStepHelp.hidden = true;
         nextStepText.textContent =
           "发信的基础配置已经齐了。开发信还是没回复的话，下一步查名单里的邮箱是不是有效、收件人是不是对的人，再看信的内容和跟进节奏。";
         nextStepLinks.innerHTML =
