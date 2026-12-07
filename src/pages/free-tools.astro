@@ -1,0 +1,55 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import { FREE_TOOLS } from "@/data/freeTools";
+import config from "@/config";
+
+const pageTitle = "免费工具";
+const pageDesc =
+  "本站自己做的免费小工具，打开就能用，不用注册。";
+---
+
+<Layout
+  title={`${pageTitle} | ${config.site.title}`}
+  description={pageDesc}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={pageTitle} pageDesc={pageDesc}>
+    <ul class="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+      {
+        FREE_TOOLS.map(t => (
+          <li class="border-border flex flex-col border-b py-5">
+            <a
+              href={t.path}
+              class="font-serif decoration-brand self-start text-xl font-black decoration-2 underline-offset-4 hover:underline"
+            >
+              {t.name}
+            </a>
+            <p class="text-accent mt-1 text-xs font-semibold tracking-wider">
+              {t.section}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed">{t.pain}</p>
+            <dl class="text-muted-foreground mt-3 grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-sm">
+              <dt class="whitespace-nowrap">要准备</dt>
+              <dd>{t.input}</dd>
+            </dl>
+            <a
+              href={t.path}
+              class="bg-foreground text-background mt-4 self-start rounded-sm px-4 py-1.5 text-sm font-semibold hover:opacity-85"
+            >
+              打开工具
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Main>
+
+  <Footer />
+</Layout>

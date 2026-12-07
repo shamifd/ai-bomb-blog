@@ -11,6 +11,7 @@ import LinkButton from "./LinkButton.astro";
 import { stripBase, stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
+import { FREE_TOOL_SEGMENTS } from "@/data/freeTools";
 
 const { site, features } = config;
 
@@ -36,6 +37,11 @@ const isActive = (path: string) => {
   const pathArray = path.split("/").filter(p => p.trim());
   return currentPath === path || currentPathArray[0] === pathArray[0];
 };
+
+// “免费工具”汇总页和各工具页（/check/ 等）都高亮这一项
+const isFreeTool = FREE_TOOL_SEGMENTS.includes(
+  currentPath.split("/").filter(p => p.trim())[0] ?? ""
+);
 ---
 
 <a
@@ -117,10 +123,10 @@ const isActive = (path: string) => {
         </li>
         <li class="col-span-2">
           <a
-            href={getRelativeLocaleUrl(locale, "check")}
-            class:list={["whitespace-nowrap", { "active-nav": isActive("/check") }]}
+            href={getRelativeLocaleUrl(locale, "free-tools")}
+            class:list={["whitespace-nowrap", { "active-nav": isFreeTool }]}
           >
-            域名体检
+            免费工具
           </a>
         </li>
         <li class="col-span-2">
