@@ -10,12 +10,30 @@ import config from "@/config";
 const pageTitle = "欧盟小包加征 5 欧元成本计算器";
 const pageDesc =
   "输入欧盟直邮包裹的申报货值、商品件数和不同品类（HS 编码）行数，对照测算 €3 临时关税、€2 统一处理费与连带 VAT，算出单票及每件多出的到岸成本。";
+
+const pageUrl = new URL("/eu-parcel/", Astro.site ?? config.site.url).href;
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: pageTitle,
+  description: pageDesc,
+  url: pageUrl,
+  inLanguage: "zh-CN",
+  isAccessibleForFree: true,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+}).replace(/</g, "\\u003c");
 ---
 
 <Layout
   title={`${pageTitle} | ${config.site.title}`}
   description={pageDesc}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+  </Fragment>
+
   <Header />
 
   <Breadcrumb />

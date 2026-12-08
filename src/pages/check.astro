@@ -10,17 +10,46 @@ import config from "@/config";
 const pageTitle = "开发信发信域名体检";
 const pageDesc =
   "输入公司域名或发信邮箱，查 MX、SPF、DKIM、DMARC 四项解析有没有配齐，并生成可直接转给 IT 或邮箱服务商的修改说明。";
+
+const base = Astro.site ?? config.site.url;
+const pageUrl = new URL("/check/", base).href;
+const englishUrl = new URL("/en/check/", base).href;
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: pageTitle,
+  description: pageDesc,
+  url: pageUrl,
+  inLanguage: "zh-CN",
+  isAccessibleForFree: true,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+}).replace(/</g, "\\u003c");
 ---
 
 <Layout
   title={`${pageTitle} | ${config.site.title}`}
   description={pageDesc}
 >
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="zh-CN" href={pageUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="x-default" href={englishUrl} />
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+  </Fragment>
+
   <Header />
 
   <Breadcrumb />
 
   <Main pageTitle={pageTitle} pageDesc={pageDesc}>
+    <p class="mb-4 text-sm">
+      <a href="/en/check/" hreflang="en" lang="en" class="text-accent underline underline-offset-4">
+        English version
+      </a>
+    </p>
+
     <!-- 输入表单 -->
     <section
       aria-label="域名体检输入"

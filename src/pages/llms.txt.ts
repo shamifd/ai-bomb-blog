@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getPostUrl } from "@/utils/getPostPaths";
 import config from "@/config";
+import { FREE_TOOLS } from "@/data/freeTools";
 import { TOOL_LIST } from "@/data/tools";
 
 // 业务环节，与文章 tags 和 AI 武器库分组一致
@@ -12,6 +13,7 @@ const sections = [
   "短视频与配音",
   "电商视觉",
   "文档与SOP",
+  "行业观察",
 ];
 
 export const GET: APIRoute = async ({ site }) => {
@@ -32,7 +34,13 @@ export const GET: APIRoute = async ({ site }) => {
     "## 总览",
     "",
     `- [AI 武器库](${abs("stack/")}): 全部收录工具按业务环节分组的对照表，含痛点、适用人群、免费额度与价格`,
+    `- [免费工具](${abs("free-tools/")}): 本站免费工具列表`,
     `- [关于](${abs("about/")}): 站点定位、同步平台与联盟推广说明`,
+    "",
+    "## 免费工具",
+    "",
+    ...FREE_TOOLS.map(t => `- [${t.name}](${abs(t.path)}): ${t.pain}`),
+    `- [Free SPF, DKIM & DMARC Checker (English)](${abs("en/check/")}): Free SPF, DKIM, DMARC, and MX checker for business domains. Spot cold email deliverability issues in seconds and copy ready-to-send DNS fix notes for IT.`,
     "",
     "## 工具页",
     "",

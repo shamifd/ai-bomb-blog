@@ -10,12 +10,34 @@ import config from "@/config";
 const pageTitle = "免费工具";
 const pageDesc =
   "本站自己做的免费小工具，打开就能用，不用注册。";
+
+const base = Astro.site ?? config.site.url;
+const pageUrl = new URL("/free-tools/", base).href;
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: pageTitle,
+  description: pageDesc,
+  url: pageUrl,
+  inLanguage: "zh-CN",
+  isAccessibleForFree: true,
+  hasPart: FREE_TOOLS.map(tool => ({
+    "@type": "WebApplication",
+    name: tool.name,
+    url: new URL(tool.path, base).href,
+    description: tool.pain,
+  })),
+}).replace(/</g, "\\u003c");
 ---
 
 <Layout
   title={`${pageTitle} | ${config.site.title}`}
   description={pageDesc}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+  </Fragment>
+
   <Header />
 
   <Breadcrumb />
@@ -49,6 +71,11 @@ const pageDesc =
         ))
       }
     </ul>
+    <p class="text-muted-foreground mt-4 text-sm">
+      <a href="/en/check/" hreflang="en" class="underline underline-offset-4">
+        英文版：<span lang="en">Free SPF, DKIM &amp; DMARC Checker</span>
+      </a>
+    </p>
   </Main>
 
   <Footer />
