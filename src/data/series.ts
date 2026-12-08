@@ -32,6 +32,7 @@ export const SERIES: Series[] = [
         slug: "snov-io-multichannel-outreach",
       },
       { step: "零回复先查送达：预热与域名体检", slug: "snov-io-email-warmup" },
+      { step: "一天发多少封：单箱上限与多邮箱分摊", slug: "snov-io-daily-sending-limit" },
       { step: "领英多账号轮换外联", slug: "snov-io-linkedin-rotation" },
       {
         step: "开发信里插一客一页报价页（联动 GenPage）",
