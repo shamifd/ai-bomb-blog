@@ -21,9 +21,9 @@ faq:
 
 真正花在梳理业务逻辑上的时间不到 30%，剩下 70% 的精力全耗在了“找模板、对齐文本框、统一配图风格”上；好不容易把幻灯片熬夜拼出来，临上台或开跨国视频会议前，还得重新逐页写演讲逐字稿、自己掐表练语速。
 
-针对从“内容构思”到“上台讲演”的完整链路，近期我体验了海外演示生产力平台 **[Decktopus AI](https://www.decktopus.com?via=ai-bomb&via_subid=blog_body)**。和只管生成几张静态画面的普通 AI 工具不同，它把**结构化商业排版**与**AI 演讲教练（Loop）**整合进了同一个工作台。
+针对从“内容构思”到“上台讲演”的完整链路，近期我体验了海外演示生产力平台 <strong>[Decktopus AI](https://www.decktopus.com?via=ai-bomb&via_subid=blog_body)</strong>。和只管生成几张静态画面的普通 AI 工具不同，它把**结构化商业排版**与<strong>AI 演讲教练（Loop）</strong>整合进了同一个工作台。
 
-> 完整出海与办公 AI 工具对比决策表与官网直达通道，已同步汇总在 **[ai_bomb 出海 AI 武器库](/stack/)**（微信公众号：**bomb_ai**）。
+> 完整出海与办公 AI 工具对比决策表与官网直达通道，已同步汇总在 <strong>[ai_bomb 出海 AI 武器库](/stack/)</strong>（微信公众号：**bomb_ai**）。
 
 ## 一、 主题驱动式生成：自动匹配商业结构与统一视觉
 
@@ -46,8 +46,8 @@ Decktopus AI 最具差异化的设计，在于它把演示前的口语准备直�
 在定价与使用门槛上，Decktopus AI 采取了“先预览效果、再按需解锁导出”的阶梯模式：
 
 * **免费基础版**：新用户注册无需绑定信用卡，即可直接输入主题生成完整提案大纲，并免费预览前 3 页完整视觉排版（第 4 页起需升级解锁完整查看与导出）。
-* **Pro 专业版（$24.99/月，年付折算更低）**：每月包含 **750 AI 积分（约 150 页幻灯片生成额度）**，解锁高清 **PDF、PPT 与 PNG 格式导出**、一键分享以及完整的 Loop 演讲教练排练功能。
-* **Business 团队版（$44.99/席位/月）**：在 Pro 全部权益基础上，升级至每席位每月 **1,000 AI 积分**，增加团队共享工作区、自定义品牌域名与优先技术支持。
+* <strong>Pro 专业版（$24.99/月，年付折算更低）</strong>：每月包含 <strong>750 AI 积分（约 150 页幻灯片生成额度）</strong>，解锁高清 **PDF、PPT 与 PNG 格式导出**、一键分享以及完整的 Loop 演讲教练排练功能。
+* <strong>Business 团队版（$44.99/席位/月）</strong>：在 Pro 全部权益基础上，升级至每席位每月 **1,000 AI 积分**，增加团队共享工作区、自定义品牌域名与优先技术支持。
 
 ![Decktopus AI Pro与Business月付定价及权益对比](/images/decktopus/fig3_decktopus_pricing.png)
 
@@ -60,4 +60,4 @@ Decktopus AI 最具差异化的设计，在于它把演示前的口语准备直�
 
 如果你近期正好有商业提案、英文路演或季度汇报需要筹备，可以通过下方官方通道前往体验：
 
-👉 **[前往 Decktopus AI 官网免费体验一键生成与 AI 演讲排练](https://www.decktopus.com?via=ai-bomb&via_subid=blog_cta)**
+👉 <strong>[前往 Decktopus AI 官网免费体验一键生成与 AI 演讲排练](https://www.decktopus.com?via=ai-bomb&via_subid=blog_cta)</strong>

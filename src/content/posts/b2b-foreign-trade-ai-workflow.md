@@ -23,11 +23,11 @@ faq:
 
 很多外贸 SOHO 和中小 B2B 团队的难处是：工具买了一堆，各干各的，业务员每天依然要在海关数据、领英、Word 报价单和剪辑软件之间来回切换。
 
-真正能拉开人效差距的，从来不是某一个孤立的“神器”，而是把**“找准买手 → 破冰建联 → 定制报价 → 视听背书”**四个环节串成一条自动化流水线。
+拉开人效差距要靠把“找准买手 → 破冰建联 → 定制报价 → 视听背书”四个环节串成一条自动化流水线。
 
 下面这套**一人外贸 AI 串联工作流**用的四款海外 SaaS 工具，站上各有单独的文章。不需要懂代码部署，一个人就能操作。
 
-> 完整工具对比决策表与免费试用入口，已汇总在 **[ai_bomb 出海 AI 武器库](/stack/)**（微信公众号：**bomb_ai**）。
+> 完整工具对比决策表与免费试用入口，已汇总在 <strong>[ai_bomb 出海 AI 武器库](/stack/)</strong>（微信公众号：**bomb_ai**）。
 
 ![一人外贸 B2B 自动化获客 4 步串联工作流](/images/workflow/fig1_b2b_workflow_map.png)
 
@@ -37,14 +37,14 @@ faq:
 
 工作流的第一步，是把“盲目大海捞针”换成**信号驱动获客**：
 
-* **盯紧扩编动态**：使用 **[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body)** 监控目标海外市场（如北美、欧洲）正在发布 `Purchasing Manager`、`Sourcing Specialist` 或 `Supply Chain` 招聘岗位的企业。
+* **盯紧扩编动态**：使用 <strong>[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body)</strong> 监控目标海外市场（如北美、欧洲）正在发布 `Purchasing Manager`、`Sourcing Specialist` 或 `Supply Chain` 招聘岗位的企业。
 * **切入黄金窗口**：企业扩招供应链人员，往往意味着**新产品线立项、旧供应商交期跟不上，或者刚拿到新预算**。招聘信号只用来排先后，不能证明对方正在找供应商；排在前面的公司，再去找采购总监或创始人。
 
 ## 第二步：用 Snov.io 验真邮箱 + 跑通“邮件与领英双引擎”跟进
 
 拿到目标公司和采购决策人名单后，千万不要直接用新注册的企业邮箱硬发，极易触发海外服务器垃圾箱拦截。
 
-第二步把名单导入 **[Snov.io](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_body)** 完成三件事：
+第二步把名单导入 <strong>[Snov.io](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_body)</strong> 完成三件事：
 
 1. **邮箱三色验真**：一键过滤掉无效和易退信地址，把硬退信率压到最低，保护企业域名发信信誉。
 2. **开启 Email Warm-up 预热**：用内置的自动预热功能，让发信邮箱每天自动收发互动。能同时预热的邮箱数按套餐限定：免费 Trial 1 个，Starter 3 个，Pro S 起不限（2026-12-07 核对）。
@@ -54,7 +54,7 @@ faq:
 
 很多外贸业务员好不容易等来老外回复“Send me your catalog”，结果甩过去一个几十兆、排版粗糙的 PDF 附件，买家在手机上根本懒得下载，沟通瞬间断掉。
 
-第三步用 **[GenPage](https://tolt.link/ai-bomb)** 替代传统 PDF 报价单：
+第三步用 <strong>[GenPage](https://tolt.link/ai-bomb)</strong> 替代传统 PDF 报价单：
 
 * **针对买家身份差异化建页**：上传同一张主打产品图，3 分钟就能分别生成“针对大型批发商（突出阶梯起订量与交付周期）”和“针对品牌定制买家（突出 Logo 印刷与打样服务）”的专属英文落地页。
 * **掌握买家真实意向**：把干净的网页链接放进 Snov.io 跟进邮件里，不仅老外在手机上秒开浏览，后台还能帮你追踪对方是否点开了页面、停留了多久，方便业务员挑准时机二次跟进。
@@ -63,7 +63,7 @@ faq:
 
 对于外贸工厂和 SOHO 来说，在定制落地页或 WhatsApp 跟进里附上一条 30 秒的英文工厂/样品讲解视频，买家可以直接看到样品和工厂。但自己录英语口音重，找外籍配音演员改一句规格又要重新付费。
 
-第四步用 **[ElevenLabs](https://try.elevenlabs.io/ai_bomb?sid=blog_body)** 补齐视听背书：
+第四步用 <strong>[ElevenLabs](https://try.elevenlabs.io/ai_bomb?sid=blog_body)</strong> 补齐视听背书：
 
 * **一键生成商业级美音/英音旁白**：把中文产品卖点翻译成地道英文脚本，挑选沉稳的商务男声或女声，生成英文产品介绍旁白。
 * **局部改词不重录**：遇到不同客户需要修改报价参数、认证标准或起订量时，直接在原音频时间轴上选中对应单词修改重生成，不用整条推翻重来。
@@ -74,7 +74,7 @@ faq:
 
 以上四款工具均提供免费注册试用额度，建议先按顺序把免费流程跑通，再根据团队业务量按需升级：
 
-1. **买手招聘信号挖掘（Alsona）**：[前往官网开启试用](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta)
-2. **邮箱验真与邮件+领英自动化外联（Snov.io）**：[前往官网免费注册体验](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_cta)
-3. **一客一页定制英文询盘落地页（GenPage）**：[前往官网免费创建首个页面](https://tolt.link/ai-bomb)
-4. **多语言商业产品视频配音（ElevenLabs）**：[前往官网免费试听生成](https://try.elevenlabs.io/ai_bomb?sid=blog_cta)
+1. <strong>买手招聘信号挖掘（Alsona）</strong>：[前往官网开启试用](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta)
+2. <strong>邮箱验真与邮件+领英自动化外联（Snov.io）</strong>：[前往官网免费注册体验](https://snov.io?fp_ref=ai_bomb&fp_sid=blog_cta)
+3. <strong>一客一页定制英文询盘落地页（GenPage）</strong>：[前往官网免费创建首个页面](https://tolt.link/ai-bomb)
+4. <strong>多语言商业产品视频配音（ElevenLabs）</strong>：[前往官网免费试听生成](https://try.elevenlabs.io/ai_bomb?sid=blog_cta)
