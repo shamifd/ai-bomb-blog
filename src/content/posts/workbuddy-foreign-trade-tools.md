@@ -15,7 +15,7 @@ faq:
     a: "凡是能替你发消息、发邮件或发帖的，先让它起草，自己确认后再发；TimelinesAI 发出的 WhatsApp 消息即时生效、不能撤回。"
 ---
 
-WorkBuddy 外贸这摊活怎么接？公司电脑装上它以后，你平时拿它润色英文邮件、整理报价表还挺方便，可一轮到找海外买家、跟进 WhatsApp、看同行广告、做产品视频这些具体的外贸活，打开对话框就不知道该让它接什么工具。据 [36氪 2026 年 11 月报道](https://eu.36kr.com/zh/p/4075162266735752)，腾讯宣布 WorkBuddy 日活跃用户突破千万，但对一线外贸业务员来说，真正关心的是手头这批出海软件能不能直接连进去干活，还是要切回网页自己做。本文把站上已经写过的 22 款出海工具全部核了一遍，按外贸日常工作排成一张对照表，你按手上正在做的那一项直接查行就行。
+WorkBuddy 外贸这摊活怎么接？公司电脑装上它以后，你平时拿它润色英文邮件、整理报价表还挺方便，可一轮到找海外买家、跟进 WhatsApp、看同行广告、做产品视频这些具体的外贸活，打开对话框就不知道该让它接什么工具。据 [36氪 2026 年 11 月报道](https://eu.36kr.com/zh/p/4075162266735752)，腾讯宣布 WorkBuddy 日活跃用户突破千万，但对一线外贸业务员来说，真正关心的是手头这批出海软件能不能直接连进去干活，还是要切回网页自己做。本文把站上已经写过的 22 款出海工具全部核了一遍，按外贸日常工作排成一张对照表，你按手上正在做的那一项直接查就能排上用场。
 
 WorkBuddy 的[连接器页面可以添加自定义连接器（MCP）](https://cloud.tencent.com/document/product/1831/134525)，MCP 就是让它直接调用外部工具的接口。哪些工具有这个接口，下面一张表分清。
 
@@ -23,9 +23,9 @@ WorkBuddy 的[连接器页面可以添加自定义连接器（MCP）](https://cl
 
 核完这 22 款工具，能不能在 WorkBuddy 里调用，分成三种情况：
 
-- **官方提供 MCP（11 款）**：可以在 WorkBuddy 的连接器页面添加自定义连接器试，包括 Snov.io、Alsona、TimelinesAI、Trendtrack、Rankhog、Howseen AI、OpusClip、ElevenLabs、Pollo AI、ScreenWeaver、Anara。
-- **只有 API 或 skill（1 款）**：SocialEcho 提供 REST API 和 OpenClaw skill，团队里需要有人会开发对接。
-- **在网页或客户端里做（10 款）**：GenPage、Creatify AI、UGCfy AI、Claid.ai、Let's Enhance、Decktopus AI、Glitter AI 先在 WorkBuddy 里起草文案、脚本或提纲，再到工具网页上完成；AdsPower、阿里云、腾讯云分别在客户端和云控制台操作。
+- **官方提供 MCP（11 款）**：可以在 WorkBuddy 的连接器页面添加自定义连接器试，包括 [Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body)、[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body)、[TimelinesAI](https://timelines.ai/?red=aibomb&sid=blog_body)、[Trendtrack](https://trendtrack.io?fpr=samuel-106640&fp_sid=blog_body)、[Rankhog](https://rnkhg.com/ai_bomb?utm_source=blog_body)、[Howseen AI](https://howseen.ai/?ref=bluetti-259c)、[OpusClip](https://tolt.link/ai_bomb)、[ElevenLabs](https://try.elevenlabs.io/ai_bomb?sid=blog_body)、[Pollo AI](https://pollo.ai?ref=njvjmdg&tm_subid=blog_body)、[ScreenWeaver](https://screenweaver.ai?fpr=ai_bomb&fp_sid=blog_body)、[Anara](https://anara.com?via=ai_bomb&utm_source=blog_body)。
+- **只有 API 或 skill（1 款）**：[SocialEcho](https://socialecho.pslink.cc/8ulhdjlo) 提供 REST API 和 OpenClaw skill，团队里需要有人会开发对接。
+- **在网页或客户端里做（10 款）**：[GenPage](https://tolt.link/ai-bomb)、[Creatify AI](https://creatify.ai/?via=ai-bomb&via_subid=blog_body)、[UGCfy AI](https://ugcfy.ai/?ref=cxRJhe)、[Claid.ai](https://claid.ai?via=ai_bomb&fp_sid=blog_body)、[Let's Enhance](https://letsenhance.io?via=ai_bomb&fp_sid=blog_body)、[Decktopus AI](https://www.decktopus.com?via=ai-bomb&via_subid=blog_body)、[Glitter AI](https://www.glitter.io/?via=ai-bomb&via_subid=blog_body) 先在 WorkBuddy 里起草文案、脚本或提纲，再到工具网页上完成；[AdsPower](https://adspower-browser.pslink.cc/u9guuouh)、[阿里云](https://www.aliyun.com/product/swas?source=5176.29345612&userCode=hss7izhr)、[腾讯云](https://curl.qcloud.com/i0cQkq5b)分别在客户端和云控制台操作。
 
 下面这张对照总表按外贸的七类活排开，你手里正忙哪一块，直接查对应行：
 
@@ -64,7 +64,7 @@ WorkBuddy 的[连接器页面可以添加自定义连接器（MCP）](https://cl
 
 ![Snov.io 按域名搜索 yeti.com 列出 1,811 个潜在客户与 1,391 个域名邮箱](/images/snov-finder/2.png)
 
-要注意的是，Snov.io 的接口包含启动邮件和领英序列的操作，真要让 WorkBuddy 帮你跑外联，先让它整理好名单、起草好邮件，自己核对一遍收件人和正文确认后再发。
+要注意的是，[Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_body) 的接口包含启动邮件和领英序列的操作，真要让 WorkBuddy 帮你跑外联，先让它整理好名单、起草好邮件，自己核对一遍收件人和正文确认后再发。
 
 如果你做的是高客单 B2B，不想广撒网，更想先找出近期刚有预算、正在扩招的海外公司，可以看 **[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body)**。按 Alsona 集成页，接通后可以查买家信号和线索评分，需要 Pro 套餐。之前在《[盯海外公司招聘信号：Alsona找正在扩张的买家](/posts/alsona-hiring-signals/)》里，我们模拟一家储能电源工厂开启招聘信号监控，抓到正在扩招的 Uneekor——详情页直接关联了 2026 年 11 月 20 日发布的 Dallas 高级业务系统管理员招聘原帖，并匹配出供应链经理 Charlie B.（机会评分 89）。
 
@@ -78,7 +78,7 @@ WorkBuddy 的[连接器页面可以添加自定义连接器（MCP）](https://cl
 
 ![TimelinesAI 官网 HubSpot 集成演示页，多个 WhatsApp 号的对话汇总在同一列表并可指定负责人](/images/timelinesai/hubspot-demo.jpg)
 
-注意：TimelinesAI 官方页面写明，通过接口发出的 WhatsApp 消息即时生效、不能撤回，而且占每月自动化额度。用 WorkBuddy 辅助跟单时，先让它把久未跟进的对话筛出来、起草好回复内容，自己确认无误后再发。
+注意：[TimelinesAI](https://timelines.ai/?red=aibomb&sid=blog_body) 官方页面写明，通过接口发出的 WhatsApp 消息即时生效、不能撤回，而且占每月自动化额度。用 WorkBuddy 辅助跟单时，先让它把久未跟进的对话筛出来、起草好回复内容，自己确认无误后再发。
 
 如果团队同时管着多个店铺后台、广告账户或社媒号，平时还在共享表格里传密码，需要用到指纹浏览器 **[AdsPower](https://adspower-browser.pslink.cc/u9guuouh)**，在桌面客户端里按账号分独立环境、把“打开环境”和“查看密码”拆开授权，详见《[几人共用店铺账号还在传密码，指纹浏览器分环境分权限](/posts/adspower-team-profiles-permissions/)》。
 
@@ -94,7 +94,7 @@ WorkBuddy 的[连接器页面可以添加自定义连接器（MCP）](https://cl
 
 ![Rankhog 版规预审界面，模拟版主对带品牌提及的草稿给出删帖预警](/images/rankhog/fig3_rankhog_ai_mod_check.png)
 
-Rankhog 的 MCP 默认勾选了自动发送项，而海外社区对自我推销查得很严，所以一定要先让它找帖、起草回帖，自己核对过目标版块规则确认后再发。
+[Rankhog](https://rnkhg.com/ai_bomb?utm_source=blog_body) 的 MCP 默认勾选了自动发送项，而海外社区对自我推销查得很严，所以一定要先让它找帖、起草回帖，自己核对过目标版块规则确认后再发。
 
 另外，如果你想查海外买家问 ChatGPT、Perplexity 时有没有推荐自家独立站，**[Howseen AI](https://howseen.ai/?ref=bluetti-259c)** 同样提供了 官方 MCP，可以查品牌在 AI 回答里的可见度和竞品、起草和发布文章（限 Pro、Business 套餐和 3 天试用，用密钥），免费诊断和 `llms.txt` 生成做法见《[老外问 ChatGPT 买货只推同行？实测 GEO 工具 Howseen AI](/posts/howseen-ai-geo/)》。
 
