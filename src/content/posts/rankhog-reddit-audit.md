@@ -1,7 +1,7 @@
 ---
 title: "Reddit发帖先过版规：Rankhog免费体检测评"
 tool: "Rankhog"
-author: "aibomb Lab"
+author: "ai_bomb"
 pubDatetime: 2026-11-29T12:30:00+08:00
 description: "以浴巾品牌 Onsen 为样本跑 Rankhog 免费 Reddit 体检：哪些买家搜索词已有 Reddit 帖子、哪些还空着；再用版规预审测一条带品牌的草稿，看披露身份后为何仍被判删帖。"
 tags:
@@ -23,7 +23,7 @@ faq:
 
 今天从跨境内容与自然流量增长的视角，拆解一款专门做 Reddit 需求挖掘与发帖版规预审的工具——**[Rankhog](https://rnkhg.com/ai_bomb?utm_source=blog_body)**。我们以海外华夫格浴巾品牌 **Onsen**（`onsentowel.com`）作为公开品类样本，跑了一遍它官网开放的免费 Reddit 体检与版规预审功能。
 
-> 完整出海 AI 工具对比决策表与官网直达通道，已同步汇总在 **[aibomb Lab 出海 AI 武器库](/stack/)**（微信公众号：**bomb_ai**）。
+> 完整出海 AI 工具对比决策表与官网直达通道，已同步汇总在 **[ai_bomb 出海 AI 武器库](/stack/)**（微信公众号：**bomb_ai**）。
 
 ## 一、 用 Rankhog 免费 Reddit 体检，摸清家居纺织的搜索缺口与相关版块
 

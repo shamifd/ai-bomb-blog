@@ -1,6 +1,6 @@
 ---
 title: "开发信总进垃圾箱，先查公司域名这三项配置"
-author: "aibomb Lab"
+author: "ai_bomb"
 pubDatetime: 2026-12-06T16:34:00+08:00
 description: "换新企业邮箱或批量发开发信后回复骤降，往往卡在公司域名的 SPF、DKIM、DMARC 解析。本文用 30 家外贸公司域名查询数据，说明三项配置的作用、谷歌与微软官方门槛及自查修改步骤。"
 tags:

@@ -1,7 +1,7 @@
 ---
 title: "找到东南亚买家之后：WhatsApp多号进CRM"
 tool: "TimelinesAI"
-author: "aibomb Lab"
+author: "ai_bomb"
 pubDatetime: 2026-12-03T10:10:00+08:00
 description: "逐家打开新加坡、马来西亚、印尼、越南 28 家公司的官网：21 家打得开，14 家留了 WhatsApp，没有一家标成批发入口。再按官网资料讲 TimelinesAI 怎么把多个 WhatsApp 号收进一个收件箱、同步进 CRM，两人团队每月多少钱。"
 tags:

@@ -1,7 +1,7 @@
 ---
 title: "WorkBuddy外贸干活没头绪，22款工具照着查"
 tool: "Snov.io × TimelinesAI × OpusClip"
-author: "aibomb Lab"
+author: "ai_bomb"
 pubDatetime: 2026-12-11T18:39:00+08:00
 description: "公司电脑装了 WorkBuddy，改邮件、理表格还行，一到找客户、跟 WhatsApp、做视频就不知道怎么让它帮忙。别急，22 款出海工具按你手上的活排好了，照着查就行。"
 tags:

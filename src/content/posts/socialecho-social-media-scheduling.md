@@ -1,7 +1,7 @@
 ---
 title: "公司几个账号总断更，一个后台做好海外社媒定时发布"
 tool: "SocialEcho"
-author: "aibomb Lab"
+author: "ai_bomb"
 pubDatetime: 2026-12-07T23:57:16+08:00
 description: "外贸和跨境小团队开了多个海外社媒账号，常因时差和切换麻烦而断更、漏回评论。本文讲清用 SocialEcho 统一接账号、按客户时区排期发帖的方法，并附一周排期表与月费测算。"
 tags:

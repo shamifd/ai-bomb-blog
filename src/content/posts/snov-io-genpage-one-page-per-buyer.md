@@ -1,7 +1,7 @@
 ---
 title: "开发信插一客一页：Snov.io联动GenPage"
 tool: "Snov.io × GenPage"
-author: "aibomb Lab"
+author: "ai_bomb"
 pubDatetime: 2026-12-06T09:20:00+08:00
 description: "开发信进了收件箱，里面只有官网首页或 PDF 目录，很难对上不同买家的需求。用 CSV 把 GenPage 一客一页链接接进 Snov.io 邮件序列：三步操作、两边额度消耗、无回退文案的坑和两笔成本账。"
 tags:

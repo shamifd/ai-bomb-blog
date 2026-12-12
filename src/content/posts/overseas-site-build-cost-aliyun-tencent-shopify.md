@@ -1,7 +1,7 @@
 ---
 title: "想多开一个副渠道，独立站建站成本三条路逐项算清"
 tool: "阿里云轻量应用服务器 × 腾讯云轻量应用服务器"
-author: "aibomb Lab"
+author: "ai_bomb"
 pubDatetime: 2026-12-07T17:55:00+08:00
 description: "想在亚马逊或 B2B 平台之外多开一个副渠道独立站，又怕首年花冤枉钱、次年续费翻倍。本文逐项算清海外轻量服务器自建 WordPress、Shopify 和阿里云万小智两年账单，并附空白成本表。"
 tags:

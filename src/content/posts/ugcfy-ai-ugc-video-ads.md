@@ -1,7 +1,7 @@
 ---
 title: "试试UGCfy AI：贴商品链接秒出欧美带货视频"
 tool: "UGCfy AI"
-author: "aibomb Lab"
+author: "ai_bomb"
 pubDatetime: 2026-11-28T06:53:00Z
 description: "TikTok和Meta信息流投流找老外拍带货视频太烧钱？实测AI UGC视频工具UGCfy AI：贴入商品链接自动生成痛点钩子与口播脚本，一键输出欧美真人口播广告。"
 tags:
@@ -23,7 +23,7 @@ faq:
 
 针对这一投流素材瓶颈，近期我实测了专门面向跨境电商与出海品牌的 AI 带货视频工作台 <strong>[UGCfy AI](https://ugcfy.ai/?ref=cxRJhe)</strong>。相比通用文生视频工具侧重奇幻特效，它把核心能力聚焦在<strong>“商品卖点提炼 → 情绪钩子脚本 → 欧美真人口播成片”</strong>这条纯商业转化流水线上。
 
-> 完整出海 AI 工具对比决策表与官网直达通道，已同步汇总在 <strong>[aibomb Lab 出海 AI 武器库](/stack/)</strong>（微信公众号：**bomb_ai**）。
+> 完整出海 AI 工具对比决策表与官网直达通道，已同步汇总在 <strong>[ai_bomb 出海 AI 武器库](/stack/)</strong>（微信公众号：**bomb_ai**）。
 
 ## 一、 免费脚本与钩子生成器：直接拆解买家痛点
 

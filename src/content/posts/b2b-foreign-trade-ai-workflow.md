@@ -1,7 +1,7 @@
 ---
 title: "一人外贸团队AI工作流：4款工具打通获客闭环"
 tool: "4 款工具串联"
-author: "aibomb Lab"
+author: "ai_bomb"
 pubDatetime: 2026-11-27T12:00:00Z
 modDatetime: 2026-12-10T13:53:00+08:00
 description: "单靠群发开发信回复率越来越低？一人外贸AI自动化工作流：Alsona锁信号、Snov.io双渠道外联、GenPage定制报价页、ElevenLabs英文配音。"
@@ -27,7 +27,7 @@ faq:
 
 下面这套**一人外贸 AI 串联工作流**用的四款海外 SaaS 工具，站上各有单独的文章。不需要懂代码部署，一个人就能操作。
 
-> 完整工具对比决策表与免费试用入口，已汇总在 <strong>[aibomb Lab 出海 AI 武器库](/stack/)</strong>（微信公众号：**bomb_ai**）。
+> 完整工具对比决策表与免费试用入口，已汇总在 <strong>[ai_bomb 出海 AI 武器库](/stack/)</strong>（微信公众号：**bomb_ai**）。
 
 ![一人外贸 B2B 自动化获客 4 步串联工作流](/images/workflow/fig1_b2b_workflow_map.png)
 
