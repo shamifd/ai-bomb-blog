@@ -6,6 +6,7 @@ import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import Subscribe from "@/components/Subscribe.astro";
 import config from "@/config";
+import { TOOLS, trackedUrl } from "@/data/tools";
 
 const pageTitle = "开发信发信域名体检";
 const pageDesc =
@@ -14,6 +15,7 @@ const pageDesc =
 const base = Astro.site ?? config.site.url;
 const pageUrl = new URL("/check/", base).href;
 const englishUrl = new URL("/en/check/", base).href;
+const snovCheckUrl = trackedUrl(TOOLS["Snov.io"], "check_next");
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebApplication",
@@ -134,7 +136,7 @@ const jsonLd = JSON.stringify({
       <div id="next-step" hidden class="border-border rounded-sm border p-4 text-sm leading-relaxed sm:p-5">
         <p class="font-semibold">下一步</p>
         <p id="next-step-text" class="text-muted-foreground mt-1"></p>
-        <ul id="next-step-links" class="mt-2 list-disc space-y-1 pl-5"></ul>
+        <ul id="next-step-links" data-snov-check-url={snovCheckUrl} class="mt-2 list-disc space-y-1 pl-5"></ul>
         <p id="next-step-help" hidden class="border-border mt-3 border-t pt-3">
           看不懂上面的修改说明，或者改完复查还是红灯、黄灯：在微信公众号 <strong>bomb_ai</strong> 回复“诊断”，按提示把域名发过来，我们免费帮你看具体该改哪条记录。
         </p>
@@ -1004,6 +1006,7 @@ const jsonLd = JSON.stringify({
     const nextStep = document.getElementById("next-step") as HTMLElement;
     const nextStepText = document.getElementById("next-step-text") as HTMLElement;
     const nextStepLinks = document.getElementById("next-step-links") as HTMLElement;
+    const snovCheckUrl = nextStepLinks.dataset.snovCheckUrl ?? "";
     const nextStepHelp = document.getElementById("next-step-help") as HTMLElement;
 
     const showInputError = (msg: string) => {
@@ -1112,12 +1115,16 @@ const jsonLd = JSON.stringify({
       // 下一步：有红黄项 → 改完先预热；全部通过 → 查名单和内容
       const linkHtml = (href: string, text: string) =>
         `<li><a href="${href}" class="underline decoration-dashed underline-offset-4">${text}</a></li>`;
+      const snovLinkHtml = (text: string) =>
+        `<li><a href="${snovCheckUrl}" target="_blank" rel="sponsored nofollow noopener" class="underline decoration-dashed underline-offset-4">${text}</a></li>`;
       if (res.personal || res.nxdomain) {
         nextStep.hidden = true;
       } else if (counts.red > 0 || counts.yellow > 0) {
         nextStepText.textContent =
           "把上面的修改说明转给 IT 或邮箱服务商。DNS 改完一般要几小时到一两天才在全网生效，生效后回到本页再查一次；新域名、新邮箱别马上群发，先做几周预热。";
-        nextStepLinks.innerHTML = linkHtml("/posts/snov-io-email-warmup/", "《新邮箱群发全进垃圾箱，Snov.io预热救回送达率》");
+        nextStepLinks.innerHTML =
+          linkHtml("/posts/snov-io-email-warmup/", "《新邮箱群发全进垃圾箱，Snov.io预热救回送达率》") +
+          snovLinkHtml("要现在就做预热，直接去 Snov.io 官网（注册送免费积分，不用绑卡）");
         nextStepHelp.hidden = false;
         nextStep.hidden = false;
       } else {
@@ -1126,7 +1133,8 @@ const jsonLd = JSON.stringify({
           "发信的基础配置已经齐了。开发信还是没回复的话，下一步查名单里的邮箱是不是有效、收件人是不是对的人，再看信的内容和跟进节奏。";
         nextStepLinks.innerHTML =
           linkHtml("/posts/snov-io-email-finder/", "《别猜邮箱：Snov.io按官网域名批量找采购》") +
-          linkHtml("/posts/snov-io-multichannel-outreach/", "《开发信进垃圾箱领英受限：Snov.io进阶三招》");
+          linkHtml("/posts/snov-io-multichannel-outreach/", "《开发信进垃圾箱领英受限：Snov.io进阶三招》") +
+          snovLinkHtml("要现在就找邮箱，直接去 Snov.io 官网（注册送免费积分，不用绑卡）");
         nextStep.hidden = false;
       }
 

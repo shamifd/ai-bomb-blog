@@ -1,5 +1,5 @@
 ---
-// 首页：报刊式版面（日期行 → 报头 → 头条 → 两栏测评列表 + 工具雷达 → 按环节/平台目录）
+// 首页：报刊式版面（日期行 → 报头 → 头条 → 两栏测评列表 + 外贸获客 → 按环节/平台目录）
 // 参考与取舍见 jianzhi/work/2026-12-01_独立站版式参考/参考OHF-Daily.md
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -50,20 +50,16 @@ const listPosts = rest.slice(0, 12);
 const updated = posts[0] ? postDate(posts[0]) : new Date();
 const dateline = fmt(updated, { year: "numeric", month: "long", day: "numeric", weekday: "long" });
 
-// 工具雷达：按工具首次出现的日期倒序
-const firstSeen = new Map<string, number>();
-for (const p of posts) {
-  for (const name of (p.data.tool ?? "").split("×").map(s => s.trim())) {
-    if (!TOOLS[name]) continue;
-    const t = new Date(p.data.pubDatetime).getTime();
-    const prev = firstSeen.get(name);
-    if (prev === undefined || t < prev) firstSeen.set(name, t);
-  }
-}
-const radar = [...firstSeen.entries()]
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, 8)
-  .map(([name, t]) => ({ tool: TOOLS[name], date: shortDate(new Date(t)) }));
+const emailFlow = [
+  ["找邮箱", "snov-io-email-finder"],
+  ["验证", "snov-io-email-verification-statuses"],
+  ["预热", "snov-io-email-warmup"],
+  ["发信节奏", "snov-io-daily-sending-limit"],
+].map(([stage, id]) => {
+  const post = posts.find(p => p.id === id);
+  if (!post) throw new Error(`Missing homepage flow post: ${id}`);
+  return { stage, post, href: getPostUrl(post.id, post.filePath, locale) };
+});
 
 const sectionIndex = SECTIONS.map(sec => ({
   name: sec.name,
@@ -192,15 +188,14 @@ const siteData = JSON.stringify({
       <aside aria-labelledby="radar-title" class="self-start">
         <div class="border-foreground/80 border p-4">
           <h2 id="radar-title" class="text-accent text-xs font-semibold tracking-widest">工具雷达</h2>
-          <p class="font-serif mt-1 text-xl font-black">最近收录</p>
+          <p class="font-serif mt-1 text-xl font-black">开发信一条线</p>
           <ol class="mt-3">
             {
-              radar.map(({ tool, date }) => (
+              emailFlow.map(({ stage, post, href }) => (
                 <li class="border-brand mt-3 border-l-[3px] ps-3">
-                  <a href={url(`tools/${tool.slug}`)} class="group block">
-                    <span class="text-muted-foreground block text-[11px]">{date} · {tool.section}</span>
-                    <span class="block font-semibold group-hover:underline">{tool.name}</span>
-                    <span class="text-muted-foreground block text-xs">{tool.price.split(/[（(；;]/)[0].trim()}</span>
+                  <a href={href} class="group block">
+                    <span class="text-muted-foreground block text-[11px]">{stage}</span>
+                    <span class="block font-semibold group-hover:underline">{post.data.title}</span>
                   </a>
                 </li>
               ))
