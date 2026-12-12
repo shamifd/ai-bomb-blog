@@ -1,7 +1,7 @@
 ---
 title: "实测Let's Enhance：AI生图无损放大至印刷级"
 tool: "Let's Enhance"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-11-28T02:33:00Z
 description: "做跨境POD定制印花或海报设计，AI生成的图片分辨率太低印出来全是马赛克？实测老牌图像超分工具Let's Enhance：一键4倍无损放大拉满300 DPI印刷精度。"
 tags:
@@ -23,7 +23,7 @@ faq:
 
 针对这一“最后一公里”的画质瓶颈，近期我实测了海外老牌图像超分辨率团队打造的 **[Let's Enhance](https://letsenhance.io?via=ai_bomb&fp_sid=blog_body)**。和同团队偏重“电商白底图生成欧美棚拍场景”的 Claid.ai 不同，Let's Enhance 的核心定位非常垂直——专注于**低清插画、AI 生图、老旧照片的深度学习无损超分放大与印刷级精度输出**。
 
-> 完整出海 AI 工具对比决策表与官网直达通道，已同步汇总在 **[ai_bomb 出海 AI 武器库](/stack/)**（微信公众号：**bomb_ai**）。
+> 完整出海 AI 工具对比决策表与官网直达通道，已同步汇总在 **[aibomb Lab 出海 AI 武器库](/stack/)**（微信公众号：**bomb_ai**）。
 
 ## 一、 4 倍深度学习超分：自动重构边缘锐度与纹理
 

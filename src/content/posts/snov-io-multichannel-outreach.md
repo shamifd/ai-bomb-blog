@@ -1,7 +1,7 @@
 ---
 title: "开发信进垃圾箱领英受限：Snov.io进阶三招"
 tool: "Snov.io"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-11-25T22:56:00+08:00
 description: "拿到买家名单后，开发信进垃圾箱、领英主号怕被限，是外贸开发的后半程难题。测评 Snov.io 的邮件 + 领英双通道序列、领英账号轮换和内置邮箱预热，再算一笔 39 美元入门版的账。"
 tags:

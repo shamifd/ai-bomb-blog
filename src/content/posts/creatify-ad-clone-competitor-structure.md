@@ -1,7 +1,7 @@
 ---
 title: "请不起达人拍广告，用Creatify照同行结构出片"
 tool: "Creatify AI"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-12-07T10:30:00+08:00
 description: "同行一条视频广告投了几个月，你没预算请海外达人拍，照抄又怕侵权。本文用一款华夫格浴巾走一遍：看懂长投广告的四段结构，用 Creatify 出自家版本，投放前逐句删掉 AI 加进脚本的卖点和原广告的句子。"
 tags:

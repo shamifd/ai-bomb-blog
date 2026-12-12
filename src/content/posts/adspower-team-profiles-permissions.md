@@ -1,7 +1,7 @@
 ---
 title: "几人共用店铺账号还在传密码，指纹浏览器分环境分权限"
 tool: "AdsPower"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-12-07T20:20:00+08:00
 description: "跨境卖家或外贸小团队在一台或几台电脑上换着登录多个店铺账号、共用密码，日常切换麻烦，员工离职还要重改一圈密码。本文讲清用 AdsPower 分环境、按角色分权限的配置步骤，并列出 1 人和 2 人协作的官网价格。"
 tags:

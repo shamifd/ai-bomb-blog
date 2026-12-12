@@ -1,7 +1,7 @@
 ---
 title: "改规格不用找人重录：ElevenLabs改稿配音"
 tool: "ElevenLabs"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-11-24T23:29:00+08:00
 description: "产品视频临上线要从美标改欧标，英文旁白不必整条找人重录。用 ElevenLabs 把储能电源从 1024Wh 改成 1536Wh 重新生成，附改前改后两段音频对比、积分消耗和商用授权该选哪一档。"
 tags:

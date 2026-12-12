@@ -3,9 +3,9 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://aibomblab.com/",
-    title: "ai_bomb Lab",
+    title: "aibomb Lab",
     description: "专注海外高效率 AI SaaS 工具实战测评与跨境出海自动化工作流",
-    author: "ai_bomb",
+    author: "aibomb Lab",
     profile: "https://aibomblab.com/",
     ogImage: "default-og.jpg",
     lang: "zh-CN",

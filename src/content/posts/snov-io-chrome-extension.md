@@ -1,7 +1,7 @@
 ---
 title: "别再发info@：Snov.io插件直找采购负责人"
 tool: "Snov.io"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-11-24T14:49:00+08:00
 description: "开发信发到 info@ 公共邮箱，多半石沉大海还容易退信。用 Snov.io 的 Chrome 插件在客户官网直接筛出 Buyer、Purchasing 等采购负责人，再按红黄绿三色验真，只给绿灯邮箱发信。"
 tags:

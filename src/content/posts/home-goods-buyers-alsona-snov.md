@@ -1,7 +1,7 @@
 ---
 title: "家居外贸找海外买家，先筛扩招品牌再锁定采购本人"
 tool: "Alsona × Snov.io"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-12-01T14:07:00+08:00
 description: "拿美英家居品牌真跑一遍：Alsona 按招聘信号筛出 16 家在扩张的公司，Snov.io 按官网域名查 10 家的采购和商品岗，验证 3 个邮箱一黄两绿，再对照两边名单对不对得上，算清用了多少额度。"
 tags:

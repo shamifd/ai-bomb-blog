@@ -1,7 +1,7 @@
 ---
 title: "告别熬夜调版与背稿，Decktopus AI 一站搞定PPT与演讲排练"
 tool: "Decktopus AI"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-11-28T08:35:00Z
 description: "做季度汇报、商业提案或英文路演总把时间耗在调排版和写讲稿上？深度测评海外演示工具 Decktopus AI：输入主题自动生成统一视觉幻灯片，并内置 Loop AI 演讲教练与 Do/Avoid 表达提示。"
 tags:
@@ -23,7 +23,7 @@ faq:
 
 针对从“内容构思”到“上台讲演”的完整链路，近期我体验了海外演示生产力平台 <strong>[Decktopus AI](https://www.decktopus.com?via=ai-bomb&via_subid=blog_body)</strong>。和只管生成几张静态画面的普通 AI 工具不同，它把**结构化商业排版**与<strong>AI 演讲教练（Loop）</strong>整合进了同一个工作台。
 
-> 完整出海与办公 AI 工具对比决策表与官网直达通道，已同步汇总在 <strong>[ai_bomb 出海 AI 武器库](/stack/)</strong>（微信公众号：**bomb_ai**）。
+> 完整出海与办公 AI 工具对比决策表与官网直达通道，已同步汇总在 <strong>[aibomb Lab 出海 AI 武器库](/stack/)</strong>（微信公众号：**bomb_ai**）。
 
 ## 一、 主题驱动式生成：自动匹配商业结构与统一视觉
 

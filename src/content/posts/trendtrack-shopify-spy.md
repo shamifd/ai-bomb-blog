@@ -1,7 +1,7 @@
 ---
 title: "Trendtrack看同行Shopify流量与广告"
 tool: "Trendtrack"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-11-27T06:00:00.000Z
 description: "打开任意一家 Shopify 竞品店，用免费浏览器插件 Trendtrack 看它的月访问量、热销单品、安装的插件和在投的 Meta 广告，再判断哪些值得跟、什么时候才需要升级付费版。"
 tags:

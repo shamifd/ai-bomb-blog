@@ -1,7 +1,7 @@
 ---
 title: "外贸开发信每天只发几十封，也别用公司主域名发"
 tool: "Snov.io"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-12-08T21:01:42+08:00
 modDatetime: 2026-12-08T23:26:43+08:00
 description: "刚开始做外贸开发信，每天只发二三十封，直接用公司主邮箱也容易连累给老客户的报价信进垃圾箱。本文按谷歌 0.3% 投诉率红线算清风险，给出副域名成本、预热爬坡表和 Snov.io 后台设置。"

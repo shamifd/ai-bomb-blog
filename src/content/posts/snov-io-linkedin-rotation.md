@@ -1,7 +1,7 @@
 ---
 title: "外贸团队防领英撞单：Snov.io多号轮换测评"
 tool: "Snov.io"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-11-30T21:44:00+08:00
 description: "几个业务员各用自己的领英号开发同一批买家，容易撞单。讲清 Snov.io 领英多号轮换何时值得开、每号限额与预热怎么设、断连怎么处理，以及席位成本和 7 天试用怎么关续费。"
 tags:

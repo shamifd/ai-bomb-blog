@@ -1,7 +1,7 @@
 ---
 title: "新邮箱群发全进垃圾箱，Snov.io预热救回送达率"
 tool: "Snov.io"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-11-28T22:37:00+08:00
 description: "新企业邮箱一上来就群发，开发信大批进Spam。测评Snov.io内置的Email Warm-up与域名健康体检，三步把进箱率拉回来。"
 tags:

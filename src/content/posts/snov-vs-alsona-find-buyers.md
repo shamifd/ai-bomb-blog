@@ -1,7 +1,7 @@
 ---
 title: "找海外买家先看卡在哪：查邮箱和盯招聘信号的分工"
 tool: "Snov.io"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-11-30T13:16:00+08:00
 description: "开发海外买家常卡在两处：有名单找不到对的人，没名单不知道谁近期有预算。拿两家海外公司分别跑 Snov.io 和 Alsona，对照查到的东西，再算清订阅账，按卡住的环节决定先花哪份钱。"
 tags:

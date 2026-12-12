@@ -1,7 +1,7 @@
 ---
 title: "实测Claid.ai：白底图秒变欧美棚拍场景"
 tool: "Claid.ai"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-11-28T02:10:00Z
 description: "跨境独立站与亚马逊上新拍场景图太烧钱？实测电商AI视觉工具Claid.ai：白底图一键生成真实光影欧美棚拍大片，模糊供应链原图无损高清放大。"
 tags:
@@ -23,7 +23,7 @@ faq:
 
 针对这一痛点，近期我实测了海外老牌图像增强团队（Let's Enhance 旗下）专门面向电商场景开发的视觉工作台 **[Claid.ai](https://claid.ai?via=ai_bomb&fp_sid=blog_body)**。相比通用生图大模型容易把产品 Logo 改变形、光影悬浮假大空的通病，它把电商卖家的刚需拆解成了标准化的商业出图流水线。
 
-> 完整出海 AI 工具对比决策表与官网直达通道，已同步汇总在 **[ai_bomb 出海 AI 武器库](/stack/)**（微信公众号：**bomb_ai**）。
+> 完整出海 AI 工具对比决策表与官网直达通道，已同步汇总在 **[aibomb Lab 出海 AI 武器库](/stack/)**（微信公众号：**bomb_ai**）。
 
 ## 一、 白底图转欧美棚拍场景：自动匹配真实物理光影
 

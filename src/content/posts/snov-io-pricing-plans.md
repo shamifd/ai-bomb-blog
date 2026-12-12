@@ -1,7 +1,7 @@
 ---
 title: "怕买贵又怕额度不够，按开发量选Snov.io套餐"
 tool: "Snov.io"
-author: "ai_bomb"
+author: "aibomb Lab"
 pubDatetime: 2026-12-07T14:40:00+08:00
 description: "准备给 Snov.io 付费时，积分、收件人、预热名额和领英席位四种计量容易算糊涂。这篇用我们查邮箱实际扣掉的点数，把各档套餐换算成每月能开发多少家公司，按团队人数和发信邮箱数给出选档和月付、年付的建议。"
 tags:
