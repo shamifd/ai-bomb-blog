@@ -321,6 +321,20 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://adspower-browser.pslink.cc/u9guuouh",
     ctaLabel: "看套餐价格",
   },
+  Papermark: {
+    name: "Papermark",
+    slug: "papermark",
+    section: "外贸获客",
+    platforms: ["b2b"],
+    pain: "报价单、产品目录发出去不知道买家看没看，换成追踪链接后能看到打开次数和每页停留时间",
+    fitFor: "给新询盘买家、重点客户发报价单、产品目录或验厂资质文件的外贸业务员",
+    free: "免费版 50 条链接、50 份文档，访客不限，含逐页统计",
+    price: "Pro 年付 $29/月（月付 $35）；Business 年付 $69/月（月付 $90）",
+    avoid: "首次联系的冷开发信、买家明确要求附件或走招投标系统、老客户日常简单报价，照旧发 PDF 附件",
+    url: "https://refer.papermark.com/ai_bomb",
+    subParam: "utm_source",
+    ctaLabel: "去官网免费试用",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
