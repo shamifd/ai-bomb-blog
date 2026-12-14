@@ -44,6 +44,15 @@ export const SERIES: Series[] = [
       slug: "b2b-foreign-trade-ai-workflow",
     },
   },
+  {
+    id: "buyer-samples",
+    name: "采购商样例名单",
+    blurb: "替各个品类先跑一份海外采购商名单，看工具能不能找到人，再决定要不要自己跑",
+    items: [
+      { step: "欧美家居：10 家品牌的采购岗位与点数账", slug: "home-buyer-sample-list" },
+      { step: "东南亚四国：10 家采购商的岗位与点数账", slug: "sea-buyer-sample-list" },
+    ],
+  },
 ];
 
 export const seriesOf = (postId: string) => {
