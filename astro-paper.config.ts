@@ -28,7 +28,7 @@ export default defineAstroPaperConfig({
     toc: true,
   },
   socials: [
-    { name: "mail", url: "mailto:shamifd@gmail.com" },
+    { name: "mail", url: "mailto:hi@aibomblab.com" },
   ],
   shareLinks: [
     { name: "whatsapp", url: "https://wa.me/?text=" },
