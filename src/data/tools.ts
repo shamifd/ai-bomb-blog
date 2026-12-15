@@ -335,6 +335,19 @@ export const TOOLS: Record<string, Tool> = {
     subParam: "utm_source",
     ctaLabel: "去官网免费试用",
   },
+  Smartsupp: {
+    name: "Smartsupp",
+    slug: "smartsupp",
+    section: "外贸获客",
+    platforms: ["b2b", "shopify"],
+    pain: "放假期间海外买家半夜到独立站问价没人接，AI Agent 按产品资料用买家的语言先回答，资料外的不编造，请买家留下邮箱",
+    fitFor: "有独立站或官网、靠网站接询盘，春节、斋月等放假期间没人在线的外贸卖家",
+    free: "免费版每月 25 次人工客服对话，含 WhatsApp、Messenger、Instagram；AI Agent 试用 10 次对话",
+    price: "AI agent 年付 $19/月含 100 次 AI 对话（额外 100 次年付 $29/月）；人工客服 Solo 年付 $17/月起",
+    avoid: "买家留下的邮箱我们测的那次 15 分钟内没收到邮件提醒，需要自己上班先看后台 Inbox；资料里没有的认证、退货政策 AI 只会说没有这项信息",
+    url: "https://www.smartsupp.com/?affil=1242164",
+    ctaLabel: "去官网免费试用",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
