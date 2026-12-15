@@ -22,5 +22,5 @@ description: "ai_bomb Lab：海外 AI 工具测评：工作流、成本账与适
 **ai_bomb Lab (aibomblab.com)** is an independent tech review publication dedicated to hands-on tutorials, SaaS workflow benchmarks, and cross-border e-commerce automation guides for Chinese entrepreneurs, B2B exporters, and global digital creators.
 
 * **Primary Channels**: Official Blog (`aibomblab.com`), WeChat Official Account (`bomb_ai`), Zhihu (`aibomb`), and Xiaohongshu (`ai_bomb`).
-* **Contact & Partnerships**: `shamifd@gmail.com`
+* **Contact & Partnerships**: `hi@aibomblab.com`
 * **Affiliate Disclosure**: Some links on this site are affiliate links. We may earn a commission if you sign up or purchase through them, at no extra cost to you. Every tool listed has been tried hands-on before being included.
