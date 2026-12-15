@@ -348,6 +348,19 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://www.smartsupp.com/?affil=1242164",
     ctaLabel: "去官网免费试用",
   },
+  "Lobstr.io": {
+    name: "Lobstr.io",
+    slug: "lobstr-io",
+    section: "外贸获客",
+    platforms: ["b2b"],
+    pain: "按行业词和城市在谷歌地图批量抓商家电话、官网、地址，导出 CSV 做开发名单",
+    fitFor: "做南美、中东、东南亚等市场，客户信息主要挂在谷歌地图上的批发商和外贸业务员",
+    free: "免费档每月 100 credits（每次调用最多 20 条，约 2,000 行），结果保留 7 天",
+    price: "Starter $20/月含 10,000 credits，约 $0.10/1,000 行；结果保留 45 天、支持定时运行",
+    avoid: "表里没有邮箱列，要邮箱得另用工具；翻页会有重复行，我们 100 行去重后剩 80 条；巴西手机号格式的只占 15%，座机居多",
+    url: "https://app.lobstr.io/?ref=aibomb",
+    ctaLabel: "去官网免费试用",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
