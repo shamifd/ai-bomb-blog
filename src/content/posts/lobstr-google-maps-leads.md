@@ -32,13 +32,13 @@ faq:
 
 页面上其余的 `Near`、`Zoom`、`Cursor` 全部留空即可。换成你自己的业务时，直接替换 `Query` 里的行业词和城市，再把 `Language` 和 `Country` 改成对应市场的代码就能跑，比如做沙特市场可以填 `hardware wholesaler in Riyadh, Saudi Arabia` 配 `ar` 和 `sa`。
 
-![Google Maps: Search places 参数设置页](/images/lobstr/02_设置页.png)
+![Google Maps: Search places 参数设置页](/images/lobstr/setup.png)
 
 填好点运行，后台 Calls 记录显示单次调用耗时在 0.57 到 1.3 秒之间。结果会在右侧 `2 · Response` 框里以 JSON 形式返回，点 `Next page` 可以继续拉下一页，也能将抓到的数据导成 CSV 表格。
 
-![第 1 页运行完成，返回 20 条记录，消耗 1 credit](/images/lobstr/03_运行完成.png)
+![第 1 页运行完成，返回 20 条记录，消耗 1 credit](/images/lobstr/run-done.png)
 
-![返回的 JSON 结果字段](/images/lobstr/04_结果列表.png)
+![返回的 JSON 结果字段](/images/lobstr/result.png)
 
 ## 抓回来的 100 行数据长什么样，拿到表后先做哪些清理
 
@@ -73,21 +73,21 @@ faq:
 
 [Lobstr.io](https://app.lobstr.io/?ref=aibomb) 的计费口径是按调用次数（call）扣 `credit`，不按单条数据计费。在 `Google Maps: Search places` 里，每次调用拉 1 页、上限 20 条商家，固定扣 1 credit；就算末尾一页不满 20 条也扣 1 credit，不过空页和调用失败不扣费（官网，2026-12-15）。
 
-![价格页 Credits 计费 FAQ](/images/lobstr/08a_价格页FAQ.png)
+![价格页 Credits 计费 FAQ](/images/lobstr/faq.png)
 
-![接口页 credits 扣费说明](/images/lobstr/08b_接口页credits.png)
+![接口页 credits 扣费说明](/images/lobstr/api-credits.png)
 
 我们在后台 Calls 表里核过每一笔记录，每行都是 `20 records / 1 credit`。导出圣保罗这 5 页 100 行，扣了 5 credits；我们一共调用了 20 次，扣了 20 credits，用量页里也准确记着已用 20、剩余 80/100。
 
-![用量页显示已用 20 credits、剩余 80/100](/images/lobstr/06_剩余额度.png)
+![用量页显示已用 20 credits、剩余 80/100](/images/lobstr/usage.png)
 
 结合官网套餐把账算清楚：
 
 - **Free 免费档**：$0/月，每月 100 credits，1 并发（1 slot），结果保留 7 天，不支持定时运行（官网，2026-12-15）。按每次调用上限 20 条算，每月上限约 2,000 行；照我们这次 80% 的不重复率算，大约能拿到 1,600 条不重复商家。
 - **Starter 档**：$20/月，每月 10,000 credits，2 并发（2 slots），结果保留 45 天，支持定时运行（官网，2026-12-15）。折合 $2 买 1,000 credits，上限对应 20,000 行原始数据，算下来约 **$0.10/1,000 行**；按我们这次 80% 的不重复率算，**去重后约 $0.125/1,000 条**。
 
-![后台账户与套餐页](/images/lobstr/01_账户页.png)
+![后台账户与套餐页](/images/lobstr/account.png)
 
-![官网价格页套餐对比](/images/lobstr/07_价格页套餐.png)
+![官网价格页套餐对比](/images/lobstr/pricing.png)
 
 这两个档位怎么选，看你的开发节奏。如果你刚准备摸底一个目标国家的一两个品类，先注册 [Lobstr.io](https://app.lobstr.io/?ref=aibomb) 免费档跑几组城市词，100 credits 够拉出一批名单试水；如果你需要每天跑多个城市、多个品类，或者希望抓回来的结果在后台保留 45 天、定时更新名单，再升级 $20/月的 Starter 档更合适。
