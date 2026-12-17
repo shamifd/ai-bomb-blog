@@ -361,6 +361,20 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://app.lobstr.io/?ref=aibomb",
     ctaLabel: "去官网免费试用",
   },
+  "G Maps Extractor": {
+    name: "G Maps Extractor",
+    slug: "g-maps-extractor",
+    section: "外贸获客",
+    platforms: ["b2b"],
+    pain: "按“行业词 + 城市”在谷歌地图抓商家，付费档把邮箱和社媒主页放进同一张表，不用拿域名再查一遍",
+    fitFor: "按邮件开发南美、东南亚本地批发商，想一张表里拿齐电话、官网、邮箱的外贸业务员",
+    free: "云端版免费档每月 1,000 条，只能在线预览，不能导出，看不到邮箱和社媒",
+    price: "云端版 Lite $19/月含 20,000 条和 10 个决策人邮箱，约 $0.95/1,000 条；导出和邮箱、社媒从 Lite 起",
+    avoid: "没有结果上限、语言和国家选项，提交一次就扣完对应条数，结果会混进其他城市；单论抓基础资料比 Lobstr.io 贵",
+    url: "https://gmapsextractor.com/?via=aibomb",
+    subParam: "via_subid",
+    ctaLabel: "去官网免费试用",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
