@@ -87,9 +87,9 @@ faq:
 
 ![Warmbox 退订头检查：List-Unsubscribe 头部分配置](/images/warmbox/unsubscribe-header-warn.jpg)
 
-2026-12-19 我们用一个 Gmail 个人邮箱（`s***@gmail.com`）发了一封中性测试邮件，得分 **97/100**：20 个域名黑名单全部通过，82 个 IP 黑名单中有 3 个标黄警示（`bl.0spam.org`、`ProjectHoneyPot`、`spam.pedantic.org`），退订头提示 `partially setup`。需要说明的是，这份结果来自 Gmail 个人邮箱发出的邮件，代表的是这封信和 Gmail 共享发信 IP 的情况，与 `aibomblab.com` 无关。轮到你自己测时，直接用公司新开的域名邮箱发一封，就能看到自家发信 IP 和邮件头有没有预警。
+2026-12-19 我们用一个 Gmail 个人邮箱发了一封中性测试邮件，得分 **97/100**：20 个域名黑名单全部通过，82 个 IP 黑名单中有 3 个标黄警示（`bl.0spam.org`、`ProjectHoneyPot`、`spam.pedantic.org`），退订头提示 `partially setup`。需要说明的是，这份结果来自 Gmail 个人邮箱发出的邮件，代表的是这封信和 Gmail 共享发信 IP 的情况，与 `aibomblab.com` 无关。轮到你自己测时，直接用公司新开的域名邮箱发一封，就能看到自家发信 IP 和邮件头有没有预警。
 
-如果手上已有待发名单，导入外联工具前也可以先用独立验证工具清一遍。同日我们用 MailVeri 单条核验了 10 个测试地址，返回 2 个 VALID、7 个 INVALID、1 个 UNKNOWN（其中一个 163 邮箱 `m***@163.com` 返回 UNKNOWN 且未扣点），先筛掉无效地址能减少无谓的退信消耗。
+如果手上已有待发名单，导入外联工具前也可以先用独立验证工具清一遍。同日我们用 MailVeri 单条核验了 10 个测试地址，返回 2 个 VALID、7 个 INVALID、1 个 UNKNOWN（返回 UNKNOWN 的那条没有扣点），先筛掉无效地址能减少无谓的退信消耗。
 
 #### 用 14 天试用跑通后台流程
 
