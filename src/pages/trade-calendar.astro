@@ -1,0 +1,413 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import Subscribe from "@/components/Subscribe.astro";
+import config from "@/config";
+import {
+  CALENDAR,
+  CALENDAR_LOG,
+  CALENDAR_VERIFIED_ON,
+  CATEGORY_LABEL,
+  MARKET_LABEL,
+} from "@/data/tradeCalendar";
+import type { CalendarCategory, CalendarMarket } from "@/data/tradeCalendar";
+
+// Kit 订阅表单 ID：在 Kit 新建“政策日历订阅”表单后填在这里。留空则不显示订阅框。
+const CALENDAR_FORM_ID = "";
+
+const pageTitle = "跨年外贸政策日历";
+const pageDesc =
+  "选品类和出货市场，只看和自己有关的退税、关税、清关和税务规则：哪天生效、按哪个日期算、先做什么。每条挂官方公告或机构原文，每周更新。";
+
+const pageUrl = new URL("/trade-calendar/", Astro.site ?? config.site.url).href;
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: pageTitle,
+  description: pageDesc,
+  url: pageUrl,
+  inLanguage: "zh-CN",
+  isAccessibleForFree: true,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+}).replace(/</g, "\\u003c");
+
+const sorted = [...CALENDAR].sort((a, b) => {
+  if (a.date === null) return 1;
+  if (b.date === null) return -1;
+  return a.date.localeCompare(b.date);
+});
+
+const markets = Object.entries(MARKET_LABEL) as [CalendarMarket, string][];
+const categories = (
+  Object.entries(CATEGORY_LABEL) as [CalendarCategory, string][]
+).filter(([k]) => k !== "all");
+
+const chip =
+  "filter-chip border-border hover:bg-muted rounded-sm border px-2.5 py-1 text-xs font-medium aria-pressed:bg-foreground aria-pressed:text-background";
+---
+
+<Layout
+  title={`${pageTitle} | ${config.site.title}`}
+  description={pageDesc}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+  </Fragment>
+
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={pageTitle} pageDesc={pageDesc}>
+    <p class="text-muted-foreground -mt-2 mb-4 text-xs">
+      数据核实日：{CALENDAR_VERIFIED_ON}。政策以各国官方公告为准，页面每周更新。
+    </p>
+
+    <!-- 倒计时 -->
+    <section
+      id="next-node"
+      aria-live="polite"
+      class="border-foreground/80 rounded-sm border-2 p-4 sm:p-5"
+    >
+      <p class="text-muted-foreground text-xs">最近一个节点（按下面的筛选）</p>
+      <h2 id="next-headline" class="font-serif mt-1 text-xl font-black sm:text-2xl">
+        &nbsp;
+      </h2>
+      <p id="next-sub" class="text-muted-foreground mt-2 text-sm leading-relaxed"></p>
+    </section>
+
+    <!-- 筛选 -->
+    <section
+      aria-label="筛选"
+      class="border-border bg-muted/40 mt-6 space-y-4 rounded-sm border p-4 sm:p-5"
+    >
+      <div>
+        <p class="text-sm font-semibold">出货市场</p>
+        <div class="mt-2 flex flex-wrap gap-2" id="market-chips">
+          {
+            markets.map(([key, label]) => (
+              <button type="button" data-key={key} aria-pressed="true" class={chip}>
+                {label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <p class="text-sm font-semibold">品类</p>
+        <div class="mt-2 flex flex-wrap gap-2" id="category-chips">
+          {
+            categories.map(([key, label]) => (
+              <button type="button" data-key={key} aria-pressed="true" class={chip}>
+                {label}
+              </button>
+            ))
+          }
+        </div>
+        <p class="text-muted-foreground mt-2 text-xs">
+          不分品类的规则始终显示。点一下取消选择，再点一下选回。
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <button
+          type="button"
+          id="reset-filters"
+          class="border-border hover:bg-muted rounded-sm border px-2.5 py-1 font-medium"
+        >
+          全选
+        </button>
+        <span id="count-text" class="text-muted-foreground"></span>
+      </div>
+    </section>
+
+    <!-- 日历表 -->
+    <section class="mt-6" aria-label="政策日历">
+      <ol id="calendar-list" class="divide-border divide-y">
+        {
+          sorted.map(item => (
+            <li
+              class="calendar-item py-4"
+              data-id={item.id}
+              data-date={item.date ?? ""}
+              data-market={item.market}
+              data-cats={item.categories.join(",")}
+              data-status={item.status}
+            >
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-sm font-bold tabular-nums">
+                  {item.dateLabel}
+                </span>
+                <span class="border-border rounded-sm border px-1.5 py-0.5 text-xs">
+                  {MARKET_LABEL[item.market]}
+                </span>
+                <span
+                  class="status-badge hidden rounded-sm bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
+                >
+                  已生效
+                </span>
+                {item.status === "pending" && (
+                  <span class="rounded-sm bg-amber-100 px-1.5 py-0.5 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+                    待公布
+                  </span>
+                )}
+              </div>
+              <h3 class="font-serif mt-1.5 text-base leading-snug font-black">
+                {item.title}
+              </h3>
+              <dl class="text-muted-foreground mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm leading-relaxed">
+                <dt class="font-semibold whitespace-nowrap">影响谁</dt>
+                <dd>{item.impact}</dd>
+                <dt class="font-semibold whitespace-nowrap">按哪天算</dt>
+                <dd>{item.basis}</dd>
+                <dt class="text-foreground font-semibold whitespace-nowrap">先做什么</dt>
+                <dd class="text-foreground">{item.action}</dd>
+              </dl>
+              <p class="mt-2 text-xs">
+                来源：
+                <a
+                  href={item.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline decoration-dashed underline-offset-4"
+                >
+                  {item.sourceName}
+                </a>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+      <div id="expired-wrap" hidden class="mt-3">
+        <button
+          type="button"
+          id="toggle-expired"
+          class="border-border hover:bg-muted rounded-sm border px-2.5 py-1 text-xs font-medium"
+        >
+        </button>
+      </div>
+      <p id="empty-text" hidden class="text-muted-foreground py-6 text-sm">
+        这个组合下没有需要提醒的规则。放宽一下筛选再看。
+      </p>
+    </section>
+
+    <!-- 我的订单要不要动 -->
+    <section
+      class="border-border mt-8 rounded-sm border p-4 sm:p-5"
+      aria-label="日期对照"
+    >
+      <h2 class="font-serif text-lg font-black">我的订单要不要动</h2>
+      <p class="text-muted-foreground mt-1 text-xs">
+        选一项规则，填报关日或预计清关日，看这一票适用旧口径还是新口径。仅在浏览器本地运算。
+      </p>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        <div>
+          <label for="rule-pick" class="block text-sm font-semibold">规则</label>
+          <select
+            id="rule-pick"
+            class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm"
+          >
+            <option value="battery">电池出口退税（按报关单出口日期）</option>
+            <option value="furniture">美国 232 木家具关税（按入境清关日期）</option>
+            <option value="s301">美国 178 项 301 豁免（按入境清关日期）</option>
+          </select>
+        </div>
+        <div>
+          <label for="date-pick" class="block text-sm font-semibold">日期</label>
+          <input
+            id="date-pick"
+            type="date"
+            value="2026-12-31"
+            class="border-border bg-background mt-1.5 w-full rounded-sm border px-3 py-2 text-sm tabular-nums"
+          />
+        </div>
+      </div>
+      <p id="date-result" class="mt-3 text-sm leading-relaxed font-medium"></p>
+    </section>
+
+    <!-- 更新记录 -->
+    <section class="border-border mt-10 border-t pt-6 text-sm leading-relaxed">
+      <h2 class="font-serif text-xl font-black">更新记录</h2>
+      <ul class="text-muted-foreground mt-3 list-disc space-y-1.5 pl-5">
+        {
+          CALENDAR_LOG.map(l => (
+            <li>
+              <span class="font-mono tabular-nums">{l.date}</span>：{l.text}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-muted-foreground mt-3 text-xs">
+        完整的政策说明和计税口径见本站文章：《<a
+          href="/posts/trade-policy-calendar-2027/"
+          class="underline decoration-dashed underline-offset-4"
+          >2027外贸新政避坑日历：跨年规则改写报价</a
+        >》。
+      </p>
+    </section>
+
+    {CALENDAR_FORM_ID && <Subscribe formId={CALENDAR_FORM_ID} class="mt-10" />}
+  </Main>
+
+  <Footer />
+</Layout>
+
+<script>
+  import { CALENDAR } from "@/data/tradeCalendar";
+
+  function setup() {
+    const list = document.getElementById("calendar-list");
+    if (!list || list.dataset.ready) return;
+    list.dataset.ready = "1";
+
+    const items = Array.from(
+      list.querySelectorAll<HTMLElement>(".calendar-item")
+    );
+    const marketChips = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("#market-chips .filter-chip")
+    );
+    const catChips = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("#category-chips .filter-chip")
+    );
+    const nextHeadline = document.getElementById("next-headline")!;
+    const nextSub = document.getElementById("next-sub")!;
+    const countText = document.getElementById("count-text")!;
+    const emptyText = document.getElementById("empty-text")!;
+    const expiredWrap = document.getElementById("expired-wrap")!;
+    const toggleExpired = document.getElementById("toggle-expired")!;
+    const resetBtn = document.getElementById("reset-filters")!;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const dayMs = 86400000;
+    const daysTo = (iso: string) =>
+      Math.round((new Date(iso + "T00:00:00").getTime() - today.getTime()) / dayMs);
+
+    let showExpired = false;
+
+    const selected = (chips: HTMLButtonElement[]) =>
+      chips.filter(c => c.getAttribute("aria-pressed") === "true").map(c => c.dataset.key!);
+
+    function isExpired(el: HTMLElement) {
+      const d = el.dataset.date;
+      return !!d && daysTo(d) < 0;
+    }
+
+    function render() {
+      const ms = selected(marketChips);
+      const cs = selected(catChips);
+      let matched = 0;
+      let expiredCount = 0;
+      const visibleUpcoming: HTMLElement[] = [];
+
+      items.forEach(el => {
+        const cats = (el.dataset.cats || "").split(",");
+        const okMarket = ms.includes(el.dataset.market!);
+        const okCat = cats.includes("all") || cats.some(c => cs.includes(c));
+        const match = okMarket && okCat;
+        const exp = isExpired(el);
+        el.querySelector(".status-badge")?.classList.toggle("hidden", !exp);
+        if (!match) {
+          el.hidden = true;
+          return;
+        }
+        matched += 1;
+        if (exp) {
+          expiredCount += 1;
+          el.hidden = !showExpired;
+          el.classList.toggle("opacity-60", true);
+        } else {
+          el.hidden = false;
+          el.classList.toggle("opacity-60", false);
+          if (el.dataset.date) visibleUpcoming.push(el);
+        }
+      });
+
+      countText.textContent = `当前显示 ${matched - (showExpired ? 0 : expiredCount)} 条，共 ${items.length} 条`;
+      emptyText.hidden = matched - (showExpired ? 0 : expiredCount) > 0;
+      expiredWrap.hidden = expiredCount === 0;
+      toggleExpired.textContent = showExpired
+        ? `收起已生效的 ${expiredCount} 条`
+        : `显示已生效的 ${expiredCount} 条`;
+
+      // 倒计时：最近一个日期的所有条目
+      if (visibleUpcoming.length === 0) {
+        nextHeadline.textContent = "筛选范围内没有即将到来的节点";
+        nextSub.textContent = "放宽筛选，或看下面待公布的规则。";
+        return;
+      }
+      const first = visibleUpcoming[0];
+      const d = first.dataset.date!;
+      const same = visibleUpcoming.filter(e => e.dataset.date === d);
+      const n = daysTo(d);
+      const label = first.querySelector("span.font-mono")?.textContent ?? d;
+      nextHeadline.textContent =
+        n === 0 ? `今天就是 ${label}` : `距 ${label} 还剩 ${n} 天`;
+      nextSub.textContent = same
+        .map(e => e.querySelector("h3")?.textContent?.trim())
+        .join("；");
+    }
+
+    const toggleChip = (btn: HTMLButtonElement) => {
+      btn.setAttribute(
+        "aria-pressed",
+        btn.getAttribute("aria-pressed") === "true" ? "false" : "true"
+      );
+      render();
+    };
+    [...marketChips, ...catChips].forEach(b =>
+      b.addEventListener("click", () => toggleChip(b))
+    );
+    resetBtn.addEventListener("click", () => {
+      [...marketChips, ...catChips].forEach(b => b.setAttribute("aria-pressed", "true"));
+      render();
+    });
+    toggleExpired.addEventListener("click", () => {
+      showExpired = !showExpired;
+      render();
+    });
+
+    // 日期对照
+    const rulePick = document.getElementById("rule-pick") as HTMLSelectElement;
+    const datePick = document.getElementById("date-pick") as HTMLInputElement;
+    const dateResult = document.getElementById("date-result")!;
+    function checkDate() {
+      const d = datePick.value;
+      if (!d) {
+        dateResult.textContent = "请选一个日期。";
+        return;
+      }
+      const rule = rulePick.value;
+      if (rule === "battery") {
+        dateResult.textContent =
+          d <= "2026-12-31"
+            ? `报关单出口日期 ${d}：仍按 6% 出口退税。`
+            : `报关单出口日期 ${d}：出口退税率为 0%，报价里要把原来的 6% 补上。`;
+      } else if (rule === "furniture") {
+        dateResult.textContent =
+          d < "2027-01-01"
+            ? `入境清关日期 ${d}：仍按 25%（软体木家具、橱柜、浴室柜及配件）。`
+            : `入境清关日期 ${d}：软体木家具按 30%，橱柜、浴室柜及配件按 50%。`;
+      } else {
+        dateResult.textContent =
+          d <= "2027-01-09"
+            ? `入境清关日期 ${d}：仍在 178 项豁免内（美东时间 1 月 9 日 23:59 前）。`
+            : `入境清关日期 ${d}：豁免到期，恢复 7.5% 或 25%。`;
+      }
+    }
+    rulePick.addEventListener("change", checkDate);
+    datePick.addEventListener("input", checkDate);
+
+    render();
+    checkDate();
+  }
+
+  setup();
+  document.addEventListener("astro:page-load", setup);
+  // 保留对数据的引用，避免被摇树优化掉（客户端不使用其内容）
+  void CALENDAR.length;
+</script>
