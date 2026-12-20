@@ -39,9 +39,9 @@ faq:
 | **2027-01 内** | 中国 | 国务院 810 号令（互联网平台涉税信息报送）2026 Q4 报送窗口 | 跨境电商卖家、买单出口及多店拆分主体 | 金税四期数据比对，买单出口、500 万拆分、香港壳公司审计风险明显抬升 |
 | **2027-01 内** | 巴西 | 联邦增值税 CBS（参考税率 10.5%）替代 PIS/COFINS | 巴西跨境直邮与本土店卖家 | Remessa Conforme 50 美元免税门槛按 **CIF（含运费与保费）** 计算 |
 | **2027-01-05** | 美国 | CBP 境外登记进口商（Foreign IOR）新规正式生效 | 用中国主体或非美籍控股 LLC 清关的 DDP/FBA 卖家 | ACE 系统至 2027-05-05 暂发警告不拒单，2027-05-06 报关行全面合规；但法律责任与 19 U.S.C. §1592 罚则 1 月 5 日起即生效 |
-| **2027-01-05** | 美国 | USTR 针对 14 个经济体“产能过剩”301 拟议加税公众评议截止 | 中国及东南亚转口工厂（越/印/马/泰） | 拟议税率：中国最高 20%–40%、越南最高 35%、印尼/马来/泰国最高 18%–25%，预计 2027 年 1 月至 3 月中旬公布裁定 |
+| **2027-01-05** | 美国 | USTR 针对 14 个经济体 301 拟议加税公众评议截止 | 中国及东南亚转口工厂（越/印/马/泰） | 拟议税率：中国最高 20%–40%、越南最高 35%、印尼/马来/泰国最高 18%–25%，预计 2027 年 1 月至 3 月中旬公布裁定 |
 | **2027-01-09** | 美国 | 剩余 178 项对华 301 关税豁免到期（美东时间 23:59） | 164 项工业/消费品及 14 项光伏制造设备出口商 | 按**入境清关日期**计；1 月 10 日起恢复 7.5%/25% |
-| **2027-01-10 / 01-27** | 中国 | 对美 24% 反制关税及部分两用物项管制的阶段性暂停窗口到期 | 自美进口原料、芯片、设备及双向贸易企业 | 此前仅为暂停而非取消，需盯紧到期前是否续期 |
+| **2027-01-10 / 01-27** | 中国 | 对美 24% 关税及部分两用物项管制的阶段性暂停窗口到期 | 自美进口原料、芯片、设备及双向贸易企业 | 此前仅为暂停而非取消，需盯紧到期前是否续期 |
 | **2027-02-01** | 欧盟 | CBAM 碳边境调节机制证书开售 | 钢铁、铝、水泥、化肥、电力、氢能相关对欧出口商 | 2027 年 1 月提交核查报告，2027-09-30 前完成 2026 年度首次清缴申报 |
 | **2027-02-01** | 沙特 | ZATCA Fatoora 电子发票第 25 批门槛减半至年营收超 18.75 万沙特里亚尔 | 沙特本土注册及中东中小电商主体 | 约合人民币 36 万元，覆盖面大幅下沉 |
 | **2027-02-18** | 欧盟 | 欧盟数字电池护照（二维码）强制实施 | 动力电池及 2kWh 以上工业电池对欧出口商 | 同步留意 2027 年初 PPWR D 级包装 EPR 附加费 |
@@ -65,7 +65,7 @@ faq:
 
 - **1 月 1 日木制家具 232 关税跳涨**：根据第 10976 号和第 11000 号总统公告，软体木制家具关税从 25% 升至 30%，厨房橱柜、浴室柜及配件直接从 25% 跳到 **50%**。英国有 10% 上限，欧盟、日、韩、台湾地区有 15% 上限，唯独中国产货物没有上限，并且继续叠加 301 清单 3 的 25% 以及原有反倾销/反补贴税。对美家具厂如果签的是 DDP 条款，元旦后到港的货柜如果不重谈税费分担，单柜直接倒贴。
 - **1 月 5 日 Foreign IOR（境外登记进口商）新规生效**：很多中国卖家为了做 FBA 或 DDP，会在美国注册一个 LLC 充当进口商。但 CBP 新规把**美籍公民/绿卡持有人实际受益持股不足 51%**（且在美无 2,000 万美元以上无抵押不动产）的美国 LLC 也界定为境外登记进口商（Foreign IOR），必须通过 CTPAT 认证并经验证（过渡期暂放宽至 CTPAT 认证）的报关行清关。现实情况是，全美约 **78% 的活跃报关行**目前并不具备 CTPAT 验证资质。虽然 CBP 在 12 月 11 日给出过渡安排——ACE 系统在 **2027 年 5 月 5 日前**只发警告不直接拒单，报关行全面合规延至 5 月 6 日——但法律合规义务和 19 U.S.C. §1592 的违规处罚敞口从 **1 月 5 日当天**就开始计算。现在就该发邮件问清楚你的美国货代和报关行：有没有 CTPAT 资质？如果没有，5 月前怎么切换？
-- **1 月 9 日 178 项 301 豁免到期**：剩余 164 项工业/消费品和 14 项光伏制造设备豁免在美东时间 1 月 9 日 23:59 全部到期。美国海关认的是**入境清关日期**，1 月 10 日起清关的货立刻恢复 7.5% 或 25% 关税。此外，1 月 5 日也是 USTR 对 14 个经济体“产能过剩”301 拟议加税的公众评议截止日——不仅涉及中国（拟议最高 20%–40%），还覆盖越南（最高 35%）及印尼、马来、泰国（最高 18%–25%），靠东南亚简单转口规避关税的路线，明年一季度面临新一轮重估。
+- **1 月 9 日 178 项 301 豁免到期**：剩余 164 项工业/消费品和 14 项光伏制造设备豁免在美东时间 1 月 9 日 23:59 全部到期。美国海关认的是**入境清关日期**，1 月 10 日起清关的货立刻恢复 7.5% 或 25% 关税。此外，1 月 5 日也是 USTR 对 14 个经济体 301 拟议加税的公众评议截止日——不仅涉及中国（拟议最高 20%–40%），还覆盖越南（最高 35%）及印尼、马来、泰国（最高 18%–25%），靠东南亚简单转口规避关税的路线，明年一季度面临新一轮重估。
 
 ### 3. 欧洲线：小包免税已成过去，EUDR 与碳成本接棒
 
@@ -98,7 +98,7 @@ faq:
 - 安永全球税务快讯（US CBP Foreign IOR 新规与 2027-05-05 过渡安排）：[https://globaltaxnews.ey.com/news/2026-2653-us-cbp-announces-transition-flexibility-for-foreign-importer-of-record-rule-ace-to-issue-warnings-rather-than-rejections-through-5-may-2027](https://globaltaxnews.ey.com/news/2026-2653-us-cbp-announces-transition-flexibility-for-foreign-importer-of-record-rule-ace-to-issue-warnings-rather-than-rejections-through-5-may-2027)
 - Thomson Reuters（2027 年 1 月中美贸易与 178 项 301 豁免到期节点）：[https://tax.thomsonreuters.com/blog/january-2027-us-china-trade-deadlines/](https://tax.thomsonreuters.com/blog/january-2027-us-china-trade-deadlines/)
 - HAWA Expo（美国 232 条款木制家具 2027 年税率上调）：[https://www.hawaexpo.com/section-232-furniture-tariffs-2027/](https://www.hawaexpo.com/section-232-furniture-tariffs-2027/)
-- NAMM（USTR 14 经济体产能过剩 301 拟议关税评议）：[https://www.namm.org/policy/business-compliance/executive-orders-calling-tariffs-explained](https://www.namm.org/policy/business-compliance/executive-orders-calling-tariffs-explained)
+- NAMM（USTR 14 经济体 301 拟议关税评议）：[https://www.namm.org/policy/business-compliance/executive-orders-calling-tariffs-explained](https://www.namm.org/policy/business-compliance/executive-orders-calling-tariffs-explained)
 - 欧盟委员会（EUDR 零毁林法规）：[https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en](https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en)
 - Dimerco（EU CBAM 2027 合规与证书开售时间表）：[https://dimerco.com/news-press/eu-cbam-2027-compliance-deadlines-approaching/](https://dimerco.com/news-press/eu-cbam-2027-compliance-deadlines-approaching/)
 - Arianee（欧盟数字电池护照 2027-02-18 强制生效）：[https://www.arianee.com/en/regulation/battery-pass](https://www.arianee.com/en/regulation/battery-pass)
