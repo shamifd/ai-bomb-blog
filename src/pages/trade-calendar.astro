@@ -15,8 +15,8 @@ import {
 } from "@/data/tradeCalendar";
 import type { CalendarCategory, CalendarMarket } from "@/data/tradeCalendar";
 
-// Kit 订阅表单 ID：在 Kit 新建“政策日历订阅”表单后填在这里。留空则不显示订阅框。
-const CALENDAR_FORM_ID = "";
+// Kit 订阅表单“政策日历订阅”（2026-12-20 建，ID 10359154）。留空则不显示订阅框。
+const CALENDAR_FORM_ID = "10359154";
 
 const pageTitle = "跨年外贸政策日历";
 const pageDesc =
@@ -250,7 +250,16 @@ const chip =
       </p>
     </section>
 
-    {CALENDAR_FORM_ID && <Subscribe formId={CALENDAR_FORM_ID} class="mt-10" />}
+    {
+      CALENDAR_FORM_ID && (
+        <Subscribe
+          formId={CALENDAR_FORM_ID}
+          class="mt-10"
+          heading="政策有更新，发邮件告诉你"
+          description="重要节点前和政策落地时发一封邮件，只讲哪天生效、按哪天算、先做什么。随时退订。"
+        />
+      )
+    }
   </Main>
 
   <Footer />
