@@ -3,7 +3,7 @@ title: "按域名找采购一搜几百人，用 GetProspect 挑出真买手再�
 tool: "GetProspect"
 author: "ai_bomb"
 pubDatetime: 2026-12-21T11:30:00+08:00
-description: "GetProspect 是按域名查海外联系人和工作邮箱的工具。攒了一批品牌官网，一搜蹦出几百人，分不清谁管采购。这篇教你划掉非采购岗，每家挑出真买手，再看懂验证日期和点数。"
+description: "GetProspect 是按官网域名查海外联系人和邮箱的工具，可搜完品牌官网动辄出来几百人，很容易错发给陈列或运营。这篇拿 10 个美英家居品牌跑了一遍，帮你看清哪些岗位该划掉、每家留哪两三位买手。"
 tags:
   - 外贸获客
 featured: false
