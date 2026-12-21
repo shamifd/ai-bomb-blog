@@ -335,6 +335,18 @@ export const TOOLS: Record<string, Tool> = {
     subParam: "utm_source",
     ctaLabel: "去官网免费试用",
   },
+  GetProspect: {
+    name: "GetProspect",
+    slug: "getprospect",
+    section: "外贸获客",
+    platforms: ["b2b"],
+    pain: "按公司域名查海外采购联系人，职位名免费看、点揭示才扣点，揭示的邮箱带验证状态和日期",
+    fitFor: "外贸 SOHO、B2B 业务员，手里有一批目标品牌官网，要按职位挑出采购再取邮箱",
+    free: "免费档每月 50 个有效邮箱，另有一次性 $1 钱包额度，不用绑卡",
+    price: "Starter $49/月（3,000 个有效邮箱）；Growth $99/月（10,000 个）；年付 30% 折扣",
+    url: "https://app.getprospect.com/signup?a=aibomb",
+    ctaLabel: "去官网免费试用",
+  },
   Smartsupp: {
     name: "Smartsupp",
     slug: "smartsupp",
