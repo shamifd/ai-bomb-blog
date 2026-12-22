@@ -401,6 +401,19 @@ export const TOOLS: Record<string, Tool> = {
     subParam: "via_subid",
     ctaLabel: "去官网免费试用 14 天",
   },
+  "Rival Ads": {
+    name: "Rival Ads",
+    slug: "rival-ads",
+    section: "独立站与GEO",
+    platforms: ["shopify"],
+    pain: "盯住同行在投的 Facebook、Instagram 广告，素材自动存档，哪条停了直接标出来",
+    fitFor: "在 Facebook、Instagram 投广告的独立站卖家，做素材前要看清同行那条还在不在投",
+    free: "$1 试用 7 天，期内取消退款；免费额度只能看自己的品牌",
+    price: "Starter $29/月，盯 2 个同行，每 7 天自动抓一次",
+    avoid: "从添加同行那天开始记录，之前停掉的广告补不回来；标了停投的偶尔有误差，动手前到原库核一眼",
+    url: "https://www.rivalads.io/?ref=43HHM2B7",
+    ctaLabel: "去官网 $1 试用 7 天",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
