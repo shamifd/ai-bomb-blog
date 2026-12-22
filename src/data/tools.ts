@@ -414,6 +414,19 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://www.rivalads.io/?ref=43HHM2B7",
     ctaLabel: "去官网 $1 试用 7 天",
   },
+  "Better Proposals": {
+    name: "Better Proposals",
+    slug: "better-proposals",
+    section: "外贸获客",
+    platforms: ["b2b"],
+    pain: "买家每改一次数量就要重做报价单，换成网页报价单后，数量让买家自己填，合计自动算，看好了当场签字",
+    fitFor: "要报阶梯价和起订量、买家常来回改数量的外贸业务员",
+    free: "14 天免费试用，不用绑卡；没有免费版",
+    price: "Starter 年付 $13/月（月付 $19），1 人、每月 10 份；Premium 每人年付 $21/月（月付 $29），每月 50 份",
+    avoid: "单价不会随数量自动换档，要把阶梯价拆成几行让买家选；到期自动失效要 Premium 才有",
+    url: "https://betterproposals.io/#_r_samuel-e4ac41",
+    ctaLabel: "去官网免费试用 14 天",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
