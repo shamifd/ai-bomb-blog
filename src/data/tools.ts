@@ -427,6 +427,19 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://betterproposals.io/#_r_samuel-e4ac41",
     ctaLabel: "去官网免费试用 14 天",
   },
+  MailVeri: {
+    name: "MailVeri",
+    slug: "mailveri",
+    section: "外贸获客",
+    platforms: ["b2b"],
+    pain: "旧客户名单不敢直接群发，上传一份表批量检查邮箱还能不能收信，按状态导出能先发的",
+    fitFor: "手里攒了几千个展会、旧客户邮箱，又不想为验证单独付月费的外贸业务员",
+    free: "新账号最多送 1,000 积分，不用绑卡；查出结果的一个邮箱扣 1 积分，没查出来的不扣",
+    price: "一次付清、积分不过期：$9 含 10,000 积分，$19 含 25,000，$59 含 100,000",
+    avoid: "积分买了不退，先用送的积分跑一份自己的名单再决定",
+    url: "https://mailveri.com/?via=mcmuhn",
+    ctaLabel: "去官网免费试用",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
