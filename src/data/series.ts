@@ -53,6 +53,15 @@ export const SERIES: Series[] = [
       { step: "东南亚四国：10 家采购商的岗位与点数账", slug: "sea-buyer-sample-list" },
     ],
   },
+  {
+    id: "buyers-by-industry",
+    name: "分行业找客户",
+    blurb: "每篇选一个行业，从空表走到一份能联系的客户名单",
+    items: [
+      { step: "宠物用品：从地图找美国独立宠物店，再查邮箱", slug: "pet-store-buyer-emails" },
+      { step: "家居：从招聘信号找扩张中的品牌，再查采购", slug: "home-goods-buyers-alsona-snov" },
+    ],
+  },
 ];
 
 export const seriesOf = (postId: string) => {
