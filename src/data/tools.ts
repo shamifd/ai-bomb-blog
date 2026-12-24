@@ -440,6 +440,19 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://mailveri.com/?via=mcmuhn",
     ctaLabel: "去官网免费试用",
   },
+  Reacher: {
+    name: "Reacher",
+    slug: "reacher",
+    section: "短视频与配音",
+    platforms: ["tiktok"],
+    pain: "照粉丝数挑达人寄样不出单，用一句英文描述商品搜达人，成交额、发视频可能性、走势和类目都能看",
+    fitFor: "在 TikTok Shop 开店、要找达人带货的卖家，建店时可选跨境、注册地中国大陆",
+    free: "注册后填店名就能搜，免费账号一次显示 20 位达人；付费档有 14 天试用",
+    price: "Starter $199/月（每天 1,000 个邀约），Pro $599/月（含一句话搜达人和自动跟进）",
+    avoid: "看中一句话搜达人的，别只看 Starter 的价格，这项列在 Pro；会自动续费，付了不退",
+    url: "https://reacherapp.com/?linkId=lp_612348&sourceId=aibomb&tenantId=reacher",
+    ctaLabel: "去官网免费搜达人",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
