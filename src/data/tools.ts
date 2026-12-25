@@ -77,6 +77,11 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://trendtrack.io?fpr=samuel-106640",
     subParam: "fp_sid",
     ctaLabel: "免费安装插件",
+    video: {
+      title: "打开同行网站，看访问量、热销款和在投广告",
+      url: "https://www.bilibili.com/video/BV143SMzrEp1/",
+      seconds: 82,
+    },
   },
   Poptin: {
     name: "Poptin",
