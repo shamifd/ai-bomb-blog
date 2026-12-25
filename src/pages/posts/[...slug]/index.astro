@@ -175,7 +175,7 @@ const ogImage = ogImageUrl
         ]}
       >
         <SeriesNav postId={post.id} variant="top" />
-        <QuickFacts tool={post.data.tool} />
+        <QuickFacts tool={post.data.tool} showVideo={!/<video[^>]*操作演示/.test(post.body ?? "")} />
         <Content />
       </article>
     </div>

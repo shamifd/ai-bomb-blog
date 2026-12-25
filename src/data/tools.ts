@@ -20,6 +20,8 @@ export type Tool = {
   /** 按版位单独生成的链接（如腾讯云推广位，没有 URL 参数），键为 body / cta / stack */
   urls?: Partial<Record<string, string>>;
   ctaLabel: string;
+  /** B站操作演示，视频公开后再填；显示在文章速览卡和工具页 */
+  video?: { title: string; url: string; seconds: number };
 };
 
 export const TOOLS: Record<string, Tool> = {
@@ -197,6 +199,11 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://creatify.ai/?via=ai-bomb",
     subParam: "via_subid",
     ctaLabel: "去官网看看",
+    video: {
+      title: "贴一条商品链接，生成英文带货视频",
+      url: "https://www.bilibili.com/video/BV1KVShzzEV8/",
+      seconds: 104,
+    },
   },
   "Claid.ai": {
     name: "Claid.ai",
@@ -334,6 +341,11 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://refer.papermark.com/ai_bomb",
     subParam: "utm_source",
     ctaLabel: "去官网免费试用",
+    video: {
+      title: "把报价单换成链接，看客户停在哪一页",
+      url: "https://www.bilibili.com/video/BV1Y5Stz3EeH/",
+      seconds: 89,
+    },
   },
   GetProspect: {
     name: "GetProspect",
@@ -372,6 +384,11 @@ export const TOOLS: Record<string, Tool> = {
     avoid: "邮箱默认不带：贴链接的入口要在运行前勾选，找到一家多扣 1 次；填搜索词的入口没有邮箱列，翻页有重复行，我们 100 行去重后剩 80 条。电话以座机居多",
     url: "https://app.lobstr.io/?ref=aibomb",
     ctaLabel: "去官网免费试用",
+    video: {
+      title: "贴一条谷歌地图链接，30 家商家电话进表格",
+      url: "https://www.bilibili.com/video/BV1GXSxzqE3D/",
+      seconds: 84,
+    },
   },
   "G Maps Extractor": {
     name: "G Maps Extractor",
