@@ -20,7 +20,7 @@ export type Tool = {
   /** 按版位单独生成的链接（如腾讯云推广位，没有 URL 参数），键为 body / cta / stack */
   urls?: Partial<Record<string, string>>;
   ctaLabel: string;
-  /** B站操作演示，视频公开后再填；显示在文章速览卡和工具页 */
+  /** B站操作演示，视频公开后再填；只放 B站链接，不放 YouTube（国内读者打不开）；显示在文章速览卡和工具页 */
   video?: { title: string; url: string; seconds: number };
 };
 
