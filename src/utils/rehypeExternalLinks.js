@@ -1,9 +1,9 @@
 /**
  * 站外链接新窗口打开；联盟推广链接加 rel="sponsored nofollow"（Google 对付费/联盟链接的要求）。
- * 识别规则：带常见联盟参数（via、fpr、fp_ref、ref、aff、atp），或属于联盟短链域名。
+ * 识别规则：带常见联盟参数（via、fpr、fp_ref、ref、aff、atp、linkId），或属于联盟短链域名。
  */
 const SITE_HOST = "aibomblab.com";
-const AFFILIATE_PARAMS = ["via", "fpr", "fp_ref", "ref", "aff", "atp"];
+const AFFILIATE_PARAMS = ["via", "fpr", "fp_ref", "ref", "aff", "atp", "linkId"];
 const AFFILIATE_HOSTS = ["tolt.link", "try.elevenlabs.io"];
 
 const isAffiliate = url =>

@@ -1,13 +1,13 @@
 ---
 // 文末常见问答（结构化数据在 PostLayout 里输出）
-type Props = { faq?: { q: string; a: string }[] };
-const { faq = [] } = Astro.props;
+type Props = { faq?: { q: string; a: string }[]; heading?: string };
+const { faq = [], heading = "常见问题" } = Astro.props;
 ---
 
 {
   faq.length > 0 && (
     <section id="faq" aria-labelledby="faq-title" class="mt-10">
-      <h2 id="faq-title" class="font-serif border-foreground/80 border-b pb-2 text-xl font-black">常见问题</h2>
+      <h2 id="faq-title" class="font-serif border-foreground/80 border-b pb-2 text-xl font-black">{heading}</h2>
       <dl>
         {faq.map(item => (
           <div class="border-border border-b py-3.5 last:border-b-0">

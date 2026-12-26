@@ -45,4 +45,18 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, pages };
+// 英文文章，单独成集合：不进中文首页、归档、标签和 RSS，网址为 /en/posts/<文件名>/
+const en = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/en" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDatetime: z.date(),
+    modDatetime: z.date().optional(),
+    tool: z.string().optional(),
+    ogImage: z.string().optional(),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+  }),
+});
+
+export const collections = { posts, pages, en };

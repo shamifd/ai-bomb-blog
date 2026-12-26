@@ -13,6 +13,7 @@ type Props = {
   tags?: string[];
   toolName?: string;
   faq?: { q: string; a: string }[];
+  lang?: string;
 };
 
 const { site } = config;
@@ -28,6 +29,7 @@ const {
   tags,
   toolName,
   faq,
+  lang,
 } = Astro.props;
 
 const pageURL = canonicalURL ?? new URL(Astro.url.pathname, Astro.site).href;
@@ -39,7 +41,7 @@ const structuredData = {
   headline: headline ?? title ?? site.title,
   ...(description && { description }),
   ...(imageURL && { image: imageURL }),
-  inLanguage: site.lang,
+  inLanguage: lang ?? site.lang,
   url: pageURL,
   mainEntityOfPage: { "@type": "WebPage", "@id": pageURL },
   ...(tags?.length && { keywords: tags.join(", "), articleSection: tags[0] }),
@@ -86,7 +88,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
 );
 ---
 
-<Layout {title} {description} {ogImage} {canonicalURL}>
+<Layout {title} {description} {ogImage} {canonicalURL} {lang}>
   <Fragment slot="head">
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />

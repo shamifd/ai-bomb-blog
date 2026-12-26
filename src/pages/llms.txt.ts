@@ -19,6 +19,7 @@ const sections = [
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL(config.site.url);
   const posts = getSortedPosts(await getCollection("posts"));
+  const enPosts = await getCollection("en");
   const abs = (path: string) => new URL(path, base).href;
   const line = (p: (typeof posts)[number]) =>
     `- [${p.data.title}](${abs(getPostUrl(p.id, p.filePath, config.site.lang))}): ${p.data.description}`;
@@ -29,7 +30,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     `> ${config.site.description}。面向中国跨境电商卖家、B2B 外贸团队和出海内容创作者，按真实业务场景测评海外 AI SaaS 工具的用法、成本和适用边界。`,
     "",
-    "所有文章为中文。每篇围绕一个工具或一条工作流，包含上手步骤截图、价格与免费额度、和人工方案的成本对比，以及不适合的情况。部分链接为联盟推广链接。",
+    "除“English”一节外，文章均为中文。每篇围绕一个工具或一条工作流，包含上手步骤截图、价格与免费额度、和人工方案的成本对比，以及不适合的情况。部分链接为联盟推广链接。",
     "",
     "## 总览",
     "",
@@ -41,6 +42,13 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     ...FREE_TOOLS.map(t => `- [${t.name}](${abs(t.path)}): ${t.pain}`),
     `- [Free SPF, DKIM & DMARC Checker (English)](${abs("en/check/")}): Free SPF, DKIM, DMARC, and MX checker for business domains. Spot cold email deliverability issues in seconds and copy ready-to-send DNS fix notes for IT.`,
+    "",
+    "## English",
+    "",
+    ...enPosts.map(
+      p =>
+        `- [${p.data.title}](${abs(`en/posts/${p.id}/`)}): ${p.data.description}`
+    ),
     "",
     "## 工具页",
     "",
