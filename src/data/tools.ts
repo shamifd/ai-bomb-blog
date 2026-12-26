@@ -95,6 +95,11 @@ export const TOOLS: Record<string, Tool> = {
     avoid: "免费版弹窗左下角带 Powered by Poptin；付费后自动升级开着时，联系人超出会立即升档扣款，不想自动扣先关掉",
     url: "https://www.poptin.com/?poptin_apt=gms9qadpQalihmmfcKGizaoIz",
     ctaLabel: "免费做一张弹窗",
+    video: {
+      title: "做一张离开时弹出的九折窗，收下客人邮箱",
+      url: "https://www.bilibili.com/video/BV15oSuzfEDx/",
+      seconds: 102,
+    },
   },
   "Howseen AI": {
     name: "Howseen AI",
