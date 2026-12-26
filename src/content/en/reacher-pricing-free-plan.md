@@ -3,7 +3,7 @@ title: "Reacher Pricing: What the Free Plan Shows Before Paying $199"
 description: "Reacher starts at $199/month, but you don't need to pay yet. See what the free account shows from a real TikTok Shop creator search before you subscribe."
 pubDatetime: 2026-12-26T17:01:00+08:00
 tool: "Reacher"
-ogImage: "/images/reacher/search-by-product.jpg"
+ogImage: "/images/reacher/free-plan-search-table.jpg"
 faq:
   - q: "How much does Reacher cost?"
     a: "Reacher lists prices for two plans, plus a custom-priced Enterprise plan. Starter is $199/month with a 4 million+ creator database, up to 1,000 daily invites, and automated Target Collaboration invites, DMs, and emails. Pro is $599/month and adds AI creator search, automated follow-ups, and up to 10,000 daily invites. Both offer a 14-day trial. Subscriptions renew automatically, and payments are non-refundable."
@@ -27,7 +27,7 @@ Here is the most useful detail we found on the free account. On Reacher's pricin
 
 We typed `creators who demo kitchen gadgets like vegetable choppers`. The page showed a `Free plan` label and returned 20 creators. Each creator card displayed follower count, 30-day GMV, post rate, average views, and product categories.
 
-![Reacher free plan search results for vegetable chopper creators showing 8 of the 20 creator cards, each with follower count, 30-day GMV, post rate, and average views](/images/reacher/search-by-product.jpg)
+![Reacher free plan search results: the first 4 of 20 creators, with followers, 30-day GMV, post rate, and average views](/images/reacher/free-plan-search-table.jpg)
 
 ## What Those 20 Free Results Let You Filter Out
 
@@ -44,7 +44,7 @@ GMV alone isn't enough to pick who gets a sample, because a creator who never po
 
 Clicking into the 7,300-follower creator inside [Reacher](https://reacherapp.com/?linkId=lp_612348&sourceId=aibomb&tenantId=reacher) showed why you should also check recent momentum and product mix. Their daily sales spiked to around $30K in late November, then dropped back to a few thousand dollars by December 21. Household Appliances made up only 19.7% of their sales. Their average commission rate—13%—also appeared on the same page, which helps when you set your own offer.
 
-![Reacher creator detail page for the 7,300-follower creator showing daily GMV trend from September to December, category breakdown, and 13% average commission rate](/images/reacher/creator-trend-category.jpg)
+![The 7,300-follower creator in Reacher: daily GMV from September to December and a 13% average commission rate](/images/reacher/creator-sales-trend.jpg)
 
 ## When Paid Plans Make Sense—and Two Catches Before Paying
 
