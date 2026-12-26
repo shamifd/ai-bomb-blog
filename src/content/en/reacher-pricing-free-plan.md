@@ -1,7 +1,7 @@
 ---
 title: "Reacher Pricing: What the Free Plan Shows Before Paying $199"
 description: "Reacher starts at $199/month, but you don't need to pay yet. See what the free account shows from a real TikTok Shop creator search before you subscribe."
-pubDatetime: 2026-12-26T17:00:00+08:00
+pubDatetime: 2026-12-26T17:01:00+08:00
 tool: "Reacher"
 ogImage: "/images/reacher/search-by-product.jpg"
 faq:
