@@ -1,7 +1,7 @@
 ---
 title: "How to Get Emails from Google Maps (50 Free a Month)"
 description: "Google Maps lists phone numbers and sites, not emails. Use Lobstr to pull emails from business websites into a sheet—free for at least 50 leads/month."
-pubDatetime: 2026-12-26T17:45:00+08:00
+pubDatetime: 2026-12-26T18:06:00+08:00
 tool: "Lobstr.io"
 ogImage: "/images/lobstr/maps-emails-results.jpg"
 faq:
