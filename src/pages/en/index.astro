@@ -1,0 +1,66 @@
+---
+// 英文首页：列出英文文章和英文免费工具，新文章放进 src/content/en 会自动出现
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Main from "@/components/Main.astro";
+import EnHeader from "@/components/EnHeader.astro";
+import config from "@/config";
+
+const posts = (await getCollection("en")).sort(
+  (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()
+);
+const fmt = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium",
+  timeZone: config.site.timezone,
+});
+const pageTitle = "Guides for Ecommerce Sellers";
+const pageDesc =
+  "Hands-on guides to software for online sellers: what the free plan covers, when paying makes sense, and what to check before you subscribe.";
+---
+
+<Layout lang="en" title={`${pageTitle} | ${config.site.title}`} description={pageDesc}>
+  <a
+    id="skip-to-content"
+    href="#main-content"
+    class="bg-background text-accent absolute inset-s-16 -top-full z-50 px-3 py-2 backdrop-blur-lg transition-all focus:top-4"
+  >
+    Skip to content
+  </a>
+  <EnHeader current="guides" />
+
+  <Main {pageTitle} {pageDesc} class="mt-8">
+    <ul>
+      {
+        posts.map(p => (
+          <li class="border-border border-b py-5 first:pt-0">
+            <p class="text-muted-foreground text-xs">
+              {p.data.tool && (
+                <span class="text-accent font-semibold tracking-widest">{p.data.tool} · </span>
+              )}
+              <time datetime={p.data.pubDatetime.toISOString()}>{fmt.format(p.data.pubDatetime)}</time>
+            </p>
+            <h2 class="font-serif mt-1 text-xl leading-snug font-black sm:text-2xl">
+              <a href={`/en/posts/${p.id}/`} class="hover:text-accent">{p.data.title}</a>
+            </h2>
+            <p class="text-muted-foreground mt-2 leading-relaxed">{p.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <section class="mt-10" aria-labelledby="free-tools">
+      <h2 id="free-tools" class="font-serif border-foreground/80 border-b pb-2 text-xl font-black">Free tool</h2>
+      <p class="mt-4">
+        <a href="/en/check/" class="hover:text-accent font-semibold underline decoration-dashed underline-offset-4">
+          SPF, DKIM &amp; DMARC Checker
+        </a>
+      </p>
+      <p class="text-muted-foreground mt-1">Check whether your business domain is ready to send cold email.</p>
+    </section>
+  </Main>
+
+  <footer class="app-layout-wide mt-auto">
+    <div class="border-border text-muted-foreground border-t py-6 text-xs">
+      &copy; {new Date().getFullYear()} {config.site.title}
+    </div>
+  </footer>
+</Layout>
