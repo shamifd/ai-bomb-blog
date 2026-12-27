@@ -20,7 +20,7 @@ import QuickFacts from "@/components/post/QuickFacts.astro";
 import PostCta from "@/components/post/PostCta.astro";
 import FaqSection from "@/components/post/FaqSection.astro";
 import SeriesNav from "@/components/post/SeriesNav.astro";
-import { sectionOf, WORKFLOW_TAG } from "@/data/sections";
+import { sectionOf, labelOf } from "@/data/sections";
 import config from "@/config";
 
 export async function getStaticPaths() {
@@ -68,10 +68,7 @@ type Props = {
 const { post, prevPost, nextPost } = Astro.props;
 
 const postSection = sectionOf(post.data.tags);
-const postKicker = [
-  postSection ?? (post.data.tags.includes(WORKFLOW_TAG) ? WORKFLOW_TAG : undefined),
-  post.data.tool,
-]
+const postKicker = [labelOf(post.data.tags), post.data.tool]
   .filter(Boolean)
   .join(" · ");
 const relatedPosts = postSection

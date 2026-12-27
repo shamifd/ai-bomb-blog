@@ -12,7 +12,7 @@ import { PLATFORMS } from "@/data/platforms";
 import { TOOL_LIST, TOOLS } from "@/data/tools";
 import { FREE_TOOLS } from "@/data/freeTools";
 import { slugifyStr } from "@/utils/slugify";
-import { SECTIONS, WORKFLOW_TAG, sectionOf } from "@/data/sections";
+import { SECTIONS, WORKFLOW_TAG, labelOf } from "@/data/sections";
 import config from "@/config";
 
 const locale = Astro.currentLocale ?? config.site.lang;
@@ -36,7 +36,7 @@ const firstImage = (p: Post) => {
 
 // 栏目小字：环节 · 工具
 const kicker = (p: Post) =>
-  [sectionOf(p.data.tags) ?? (p.data.tags.includes(WORKFLOW_TAG) ? WORKFLOW_TAG : undefined), p.data.tool]
+  [labelOf(p.data.tags), p.data.tool]
     .filter(Boolean)
     .join(" · ");
 

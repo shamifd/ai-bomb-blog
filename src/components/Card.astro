@@ -3,7 +3,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
-import { sectionOf, WORKFLOW_TAG } from "@/data/sections";
+import { labelOf } from "@/data/sections";
 import Datetime from "./Datetime.astro";
 
 type Props = {
@@ -13,8 +13,7 @@ type Props = {
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
 const { title, description, tool, tags, ...props } = data;
-const section = sectionOf(tags) ?? (tags.includes(WORKFLOW_TAG) ? WORKFLOW_TAG : undefined);
-const kicker = [section, tool].filter(Boolean).join(" · ");
+const kicker = [labelOf(tags), tool].filter(Boolean).join(" · ");
 ---
 
 <li class="border-border border-t py-5 first:border-t-0">

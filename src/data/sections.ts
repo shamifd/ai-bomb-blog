@@ -14,3 +14,9 @@ export const WORKFLOW_TAG = "工作流串联";
 
 export const sectionOf = (tags: string[]) =>
   SECTIONS.find(s => tags.includes(s.name))?.name;
+
+// 只作归类小字、不占首页栏目的系列
+export const RECALL_TAG = "召回预警";
+
+export const labelOf = (tags: string[]) =>
+  sectionOf(tags) ?? [WORKFLOW_TAG, RECALL_TAG].find(t => tags.includes(t));
