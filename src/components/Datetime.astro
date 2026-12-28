@@ -28,13 +28,18 @@ const {
 
 const t = useTranslations(Astro.currentLocale);
 
-const isModified = modDatetime && modDatetime > pubDatetime;
+const tz = resolveTimezone(postTimezone ?? config.site.timezone);
+const DATE_FORMAT = "YYYY年M月D日";
 
-const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
-  resolveTimezone(postTimezone ?? config.site.timezone)
-);
+const published = dayjs(pubDatetime).tz(tz);
+const modified = modDatetime ? dayjs(modDatetime).tz(tz) : null;
 
-const date = datetime.format("YYYY年M月D日");
+// 首发和更新都显示；当天发布当天改的只显示发布日期
+const showModified =
+  modified?.isAfter(published) &&
+  modified.format(DATE_FORMAT) !== published.format(DATE_FORMAT);
+
+const textClass = ["text-sm", { "sm:text-base": size === "lg" }];
 ---
 
 <div
@@ -46,17 +51,22 @@ const date = datetime.format("YYYY年M月D日");
       { "scale-90": size === "sm" },
     ]}
   />
-  {
-    isModified && (
-      <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
-        {t.post.updatedAt}:
-      </span>
-    )
-  }
-  <time
-    class:list={["text-sm", { "sm:text-base": size === "lg" }]}
-    datetime={datetime.toISOString()}
-  >
-    {date}
-  </time>
+  <span class="flex flex-wrap items-center gap-x-3">
+    <span class:list={textClass}>
+      {showModified && `${t.post.publishedAt} `}
+      <time datetime={published.toISOString()}>
+        {published.format(DATE_FORMAT)}
+      </time>
+    </span>
+    {
+      showModified && modified && (
+        <span class:list={textClass}>
+          {t.post.updatedAt}{" "}
+          <time datetime={modified.toISOString()}>
+            {modified.format(DATE_FORMAT)}
+          </time>
+        </span>
+      )
+    }
+  </span>
 </div>
