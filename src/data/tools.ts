@@ -534,6 +534,19 @@ export const TOOLS: Record<string, Tool> = {
       seconds: 88,
     },
   },
+  GoHighLevel: {
+    name: "GoHighLevel",
+    slug: "gohighlevel",
+    section: "外贸获客",
+    platforms: ["b2b", "shopify"],
+    pain: "Facebook 表单询盘进来没人及时接：邮件、短信、WhatsApp 串成自动跟进，对方一回复就停下交给业务员",
+    fitFor: "每天都有表单询盘、几个业务员一起接的外贸 B2B 和做批发的独立站卖家",
+    free: "没有永久免费版；14 天免费试用，要绑卡，到期不取消自动扣款",
+    price: "Starter $97/月起（3 个子账号）；邮件、短信、WhatsApp 等按量另算",
+    avoid: "一天只有两三条表单、当天有人盯着的，在 Meta 线索中心手工回就够",
+    url: "https://www.gohighlevel.com/pricing?fp_ref=samuel-ff11c7",
+    ctaLabel: "去官网免费试用",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
