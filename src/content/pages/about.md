@@ -16,7 +16,7 @@ description: "ai_bomb Lab：海外 AI 工具测评：工作流、成本账与适
 * **YouTube**：[aibomb Lab](https://www.youtube.com/@aibombLab)（和 B站同样的演示视频）
 
 ### 联盟推广说明
-本站部分工具链接为联盟推广链接。通过这些链接注册或付费，本站会获得一定佣金，你支付的价格不变。收录的工具都由我们自己上手试用后挑选，佣金高低不影响评价。
+本站部分工具链接为联盟推广链接。通过这些链接注册或付费，本站会获得一定佣金，你支付的价格不变。收录的工具都由我们独立挑选，佣金高低不影响评价。
 
 ---
 
@@ -25,4 +25,4 @@ description: "ai_bomb Lab：海外 AI 工具测评：工作流、成本账与适
 
 * **Primary Channels**: Official Blog (`aibomblab.com`), WeChat Official Account (`bomb_ai`), Zhihu (`aibomb`), Xiaohongshu (`ai_bomb`), Bilibili (`aibombLab`), and YouTube (`@aibombLab`).
 * **Contact & Partnerships**: `hi@aibomblab.com`
-* **Affiliate Disclosure**: Some links on this site are affiliate links. We may earn a commission if you sign up or purchase through them, at no extra cost to you. Every tool listed has been tried hands-on before being included.
+* **Affiliate Disclosure**: Some links on this site are affiliate links. We may earn a commission if you sign up or purchase through them, at no extra cost to you. Every tool listed is selected independently.
