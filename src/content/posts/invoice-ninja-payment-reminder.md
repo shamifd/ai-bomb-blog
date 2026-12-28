@@ -21,6 +21,10 @@ faq:
 
 ![收件箱里点开的第一封提醒，4,200 欧，29.12.2026 到期](/images/invoice-ninja/reminder-email.jpg)
 
+这条 88 秒的视频把几步设置走了一遍，想先看画面可以直接点开。
+
+<video controls playsinline preload="metadata" poster="/videos/invoice-ninja/payment-reminder-poster.jpg" aria-label="Invoice Ninja 按到期日自动发英文催尾款邮件的操作演示" style="display:block;width:100%;aspect-ratio:16/9;margin:0 auto;"><source src="/videos/invoice-ninja/payment-reminder.mp4" type="video/mp4"></video>
+
 ## 到期前一天先提醒，比过期了再催好开口
 
 很多人觉得还没到付款日就发信显得太急，结果一忙起来，想起要催时已经过期好几天，反而更难开口。把提醒拆成三封，在到期前一天先发一封轻提醒，语气像例行通知，客户和业务员都轻松。

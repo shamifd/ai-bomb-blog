@@ -528,6 +528,11 @@ export const TOOLS: Record<string, Tool> = {
     avoid: "不打算付费的话，免费版改不了催款模板、不能自动发提醒",
     url: "https://app.invoicing.co/#/register?rc=scncolsjzx9dbbjwfspcgzsxiftqarks",
     ctaLabel: "去官网免费注册",
+    video: {
+      title: "填好到期日，英文催尾款邮件按日子自动发",
+      url: "https://www.bilibili.com/video/BV1ES2pzcEib/",
+      seconds: 88,
+    },
   },
 };
 
