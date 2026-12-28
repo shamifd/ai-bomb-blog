@@ -516,6 +516,19 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://reacherapp.com/?linkId=lp_612348&sourceId=aibomb&tenantId=reacher",
     ctaLabel: "去官网免费搜达人",
   },
+  "Invoice Ninja": {
+    name: "Invoice Ninja",
+    slug: "invoice-ninja",
+    section: "文档与SOP",
+    platforms: ["b2b"],
+    pain: "在网上开英文发票、记收款，三封英文催尾款提醒按到期日自动发出，发件人显示公司名",
+    fitFor: "一个人管多张未结清订单、怕忘催尾款的外贸 B2B 业务员",
+    free: "免费版 $0（5 个客户，发票不限张数）；Pro 后台提供 14 天试用（需绑卡）",
+    price: "Pro $14/月（年付 $140/年，自动催款提醒在 Pro 档）",
+    avoid: "不打算付费的话，免费版改不了催款模板、不能自动发提醒",
+    url: "https://app.invoicing.co/#/register?rc=scncolsjzx9dbbjwfspcgzsxiftqarks",
+    ctaLabel: "去官网免费注册",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
