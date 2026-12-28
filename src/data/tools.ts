@@ -37,6 +37,11 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://snov.io?fp_ref=ai_bomb",
     subParam: "fp_sid",
     ctaLabel: "去官网免费试用",
+    video: {
+      title: "贴上客户官网，看谁管采购、邮箱是什么",
+      url: "https://www.bilibili.com/video/BV1zSSuzeEGa/",
+      seconds: 91,
+    },
   },
   Alsona: {
     name: "Alsona",
@@ -479,6 +484,11 @@ export const TOOLS: Record<string, Tool> = {
     avoid: "单价不会随数量自动换档，要把阶梯价拆成几行让买家选；到期自动失效要 Premium 才有",
     url: "https://betterproposals.io/#_r_samuel-e4ac41",
     ctaLabel: "去官网免费试用 14 天",
+    video: {
+      title: "买家自己填数量，报价单合计自动算",
+      url: "https://www.bilibili.com/video/BV1ajSjzgE3z/",
+      seconds: 101,
+    },
   },
   MailVeri: {
     name: "MailVeri",
