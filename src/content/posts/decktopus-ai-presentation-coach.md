@@ -49,6 +49,8 @@ Decktopus AI 最具差异化的设计，在于它把演示前的口语准备直�
 * <strong>Pro 专业版（$24.99/月，年付折算更低）</strong>：每月包含 <strong>750 AI 积分（约 150 页幻灯片生成额度）</strong>，解锁高清 **PDF、PPT 与 PNG 格式导出**、一键分享以及完整的 Loop 演讲教练排练功能。
 * <strong>Business 团队版（$44.99/席位/月）</strong>：在 Pro 全部权益基础上，升级至每席位每月 **1,000 AI 积分**，增加团队共享工作区、自定义品牌域名与优先技术支持。
 
+文中价格为 2026 年 11 月 28 日发文时核实，实际价格以官网最新为准。
+
 ![Decktopus AI Pro与Business月付定价及权益对比](/images/decktopus/fig3_decktopus_pricing.png)
 
 ## 四、 体验边界与选型建议

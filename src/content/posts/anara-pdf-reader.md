@@ -67,3 +67,6 @@ faq:
 能帮你避开一次英文合同条款看漏的坑，或者省下熬夜啃外文文献的时间，这笔投入就值了。电脑里正好有几份没啃动的英文 PDF 或行业报告的，可以先免费传上去试一试。
 
 * **Anara 官方入口**：[https://anara.com?via=ai_bomb](https://anara.com?via=ai_bomb&utm_source=blog_cta)
+
+
+文中价格为 2026 年 11 月 24 日发文时核实，实际价格以官网最新为准。

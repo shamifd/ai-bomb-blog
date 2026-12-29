@@ -147,6 +147,8 @@ $company.name
 
 [Invoice Ninja](https://app.invoicing.co/#/register?rc=scncolsjzx9dbbjwfspcgzsxiftqarks) 免费版 0 美元，支持 5 个客户、发票不限张数，但改不了催款模板；要跑自动提醒得开 Pro 档，官网标价按月付 14 美元一个月，后台显示可以试用 14 天，开试用时需要绑卡。
 
+文中价格为 2026 年 12 月 28 日发文时核实，实际价格以官网最新为准。
+
 付款或开试用前留意两个地方：先用免费账号把手机号验证过了，再去开 14 天试用，不然账号没过验证邮件发不出去，白白耗掉试用天数；如果试完不想留，进 `Settings → Account Management → Plan`，拉到页面底部点 `Downgrade to Free Plan` 就能降回免费版。
 
 ![取消试用入口：Plan 页面底部的 Downgrade to Free Plan 按钮](/images/invoice-ninja/downgrade.jpg)

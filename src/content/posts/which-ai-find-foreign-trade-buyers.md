@@ -52,6 +52,8 @@ faq:
 
 预算按你的业务量来算：[Lobstr.io](https://app.lobstr.io/?ref=aibomb) 免费档每月 **100 个 credits**，照每城 7 次算能跑十来个城市，查得勤再上 **$20/月** 的 Starter（10,000 个 credits）。[GetProspect](https://app.getprospect.com/signup?a=aibomb) 免费档每月 **50 个**邮箱，每家留 2 到 3 人够 **16 到 25 家**；每月要开发更多公司，就需要 **$49/月** 的 Starter（3,000 个）。
 
+文中价格为 2026 年 12 月 22 日发文时核实，实际价格以官网最新为准。
+
 ![GetProspect 价格页：免费档每月 50 个邮箱，Starter 档 $49/月含 3,000 个](/images/getprospect/pricing.jpg)
 
 ### 以后又出新模型，怎么决定换不换

@@ -55,6 +55,8 @@ faq:
 
 想看同行全部广告素材，先看清 [Trendtrack](https://trendtrack.io?fpr=samuel-106640&fp_sid=blog_body) 的月付价：Starter 49 美元，不带广告库；Pro 89 美元，带广告库。买 Starter 看不到全部素材，要买 Pro。只看访问量、畅销款和广告条数，先用免费账号查几家，再定要不要开 Pro。
 
+文中价格为 2026 年 12 月 25 日发文时核实，实际价格以官网最新为准。
+
 ![Trendtrack 月付价格页：Starter 的 Ads 打叉，Pro 打勾](/images/trendtrack/pricing-starter-pro.jpg)
 
 ### 下一步先查一家再找货

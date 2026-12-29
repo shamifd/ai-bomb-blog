@@ -36,6 +36,8 @@ faq:
 - **建站程序、主题与插件**：WordPress 本体免费开源（`https://wordpress.org/download/`，官网，2026-12-07）。只做 B2B 产品展示和询盘收集时，主题选 Astra 免费基础版（`https://wordpress.org/themes/astra/`）、询盘表单用 Contact Form 7（`https://wordpress.org/plugins/contact-form-7/`），现金支出都是 ¥0（官网，2026-12-07）。如果觉得免费表单样式太简陋、想换拖拽式付费表单插件，WPForms Basic 首年优惠价为 $49.50/年，次年恢复原价 $99/年（`https://wpforms.com/pricing/`，官网，2026-12-07）。
 - **如果要在线收款**：装上免费开源的 WooCommerce（`https://wordpress.org/plugins/woocommerce/`），官方提供的 Stripe 与 PayPal 支付网关插件也都免费安装（`https://woocommerce.com/products/stripe/`、`https://woocommerce.com/products/woocommerce-paypal-payments/`，官网，2026-12-07）。交易手续费直接由支付通道按笔扣除，例如 Stripe 美国区标准在线卡费率为 2.9% + $0.30/笔，无月租，国际卡另加 1.5%，涉及货币兑换另加 1%（`https://stripe.com/en-us/pricing`，官网，2026-12-07）。
 
+文中价格为 2026 年 12 月 7 日发文时核实，实际价格以官网最新为准。
+
 ## 路线二：Shopify，要准备什么
 
 选 Shopify 不需要单独买服务器，也不需要自己维护主机系统和 SSL 证书，只要注册店铺账号、绑定自购的 `.com` 域名、选一套主题、上架商品并接入收款渠道即可。

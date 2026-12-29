@@ -62,4 +62,6 @@ faq:
 - **免费额度够跑几次**：[Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_sample) 免费 Trial 每月 **50 点**（官网，2026-12-14），用来试跑 2 到 3 份 10 家规模的东南亚样例名单够用。[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_sample) 各档提供 **7 天免费试用**（官网，2026-12-14）。
 - **什么时候需要升级付费档**：当你手里攒了几百个东南亚零售商和贸易商域名要成批筛人，或者拿到一批黄灯邮箱想在列表里一键批量复验（我们在免费账号里点批量复验直接弹出升级提示）、导出 CSV 配合自动发信时，免费 50 点很快用完。[Snov.io](https://snov.io/?fp_ref=ai_bomb&fp_sid=blog_sample) 入门付费档 **Starter** 月付 **$39/月**、年付 **$29.25/月**（省 25%），每月包含 **1,000 点**、5,000 个收件人、3 个邮箱预热名额，并开放批量验证与数据导出（官网，2026-12-14）。[Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_sample) 只有月付，Starter **$99/月**（每月 500 个高意向潜客、2 个 Agent），Pro $149/月，Ultra $499/月，各档先试用 7 天，试用期内不扣费（官网，2026-12-14）。
 
+文中价格为 2026 年 12 月 14 日发文时核实，实际价格以官网最新为准。
+
 想看 22 家东南亚公司的四国完整汇总、社媒小卖家处理方式以及黄色 Risky 邮箱的发送建议，可以直接读[《东南亚四国找买家：Alsona与Snov.io对照》](/posts/sea-buyers-alsona-snov/)。这是“采购商样例名单”系列的首批内容，其他品类的实查名单也会陆续整理出来。

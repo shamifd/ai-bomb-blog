@@ -61,3 +61,6 @@ faq:
 | GPT-6.3 Astra | 4x | 约 88～93 积分（按邮件倍数与本次默认模型扣点推算） | 约 1 页 |
 
 **2026-12-18（周五）新加坡时间 22:00 前**，带上产品图去 [GenPage](https://tolt.link/ai-bomb) 用标着 Free 的 Astra 或 Neon 多建几版留用；窗口过后切回默认模型 Sol（1x）或 Hydrogen（0.8x）更省额度，稳定外联需去标识时再上 Pro 版。英文指令模板见《[一张产品图，GenPage三分钟出英文询盘页](/posts/genpage-landing-page/)》，批量接进开发信见《[开发信插一客一页：Snov.io联动GenPage](/posts/snov-io-genpage-one-page-per-buyer/)》。
+
+
+文中价格为 2026 年 12 月 16 日发文时核实，实际价格以官网最新为准。

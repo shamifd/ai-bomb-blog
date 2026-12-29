@@ -150,6 +150,8 @@ WorkBuddy 的[连接器页面可以添加自定义连接器（MCP）](https://cl
 
 **[SocialEcho](https://socialecho.pslink.cc/8ulhdjlo)** 负责把多个海外社媒账号接到同一个后台按客户时区排期发布、集中回评论。它另有 REST API 和 OpenClaw skill（付费套餐），团队有开发能力可以自己对接。直接用网页后台的话，我们在《[公司几个账号总断更，一个后台做好海外社媒定时发布](/posts/socialecho-social-media-scheduling/)》里核过：支持 **11 个海外社媒平台**官方 OAuth 授权，付费从 5 个账号起购，Basic 基础版月付 **$18.75**（年付折合 $15/月），Team 团队版月付 **$25**（年付折合 $20/月），含四级角色权限与发布审核。
 
+文中价格为 2026 年 12 月 11 日发文时核实，实际价格以官网最新为准。
+
 ![SocialEcho 创建帖文与美东时区定时排期界面，右侧支持实时预览](/images/socialecho/3.png)
 
 至于独立站本身的服务器与建站底座，**[阿里云](https://www.aliyun.com/product/swas?source=5176.29345612&userCode=hss7izhr)** 的海外轻量应用服务器装 WordPress 或万小智 AI 建站都在云控制台操作，**[腾讯云](https://curl.qcloud.com/i0cQkq5b)** 的境外轻量应用服务器装 WordPress 搭 B2B 询盘站同样在控制台完成，两条路线第一年与第二年的官方账单明细都算在《[想多开一个副渠道，独立站建站成本三条路逐项算清](/posts/overseas-site-build-cost-aliyun-tencent-shopify/)》里。

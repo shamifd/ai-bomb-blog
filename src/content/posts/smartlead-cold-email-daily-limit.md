@@ -58,6 +58,8 @@ Smartlead 官方对单个邮箱的日发信量有明确约束：新接入的邮�
 
 付款前有一个容易看混的地方：价格页 Base 栏里写着一行“2,000 Verified Prospect Emails”。这行**不包含**在 $39 里，是另加 $59/月的找潜客附加项（官网，2026-12-19）。如果你手里已经有海关数据、Google Maps 或展会导出的客户名单，只拿 Smartlead 来做多箱轮换发信，按 $39/月预算就够，别多勾这个附加项。
 
+文中价格为 2026 年 12 月 19 日发文时核实，实际价格以官网最新为准。
+
 ![Smartlead 月付价格页：Base 栏的 Verified Prospect Emails 是另加 $59/月的附加项](/images/smartlead/monthly-addon.jpg)
 
 ### 拿不准用量，先用 14 天不绑卡试用跑一遍

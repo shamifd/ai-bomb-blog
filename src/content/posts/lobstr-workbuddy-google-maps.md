@@ -85,3 +85,6 @@ faq:
 | 清理在哪做 | 同一对话整理 | 同一对话清理并出分表标注 `.xlsx` |
 
 [Lobstr.io](https://app.lobstr.io/?ref=aibomb) Free 档 $0/月含 100 credits、1 并发、保留 7 天；Starter 档 $20/月含 10,000 credits、2 并发、保留 45 天，年付 8 折（官网，2026-12-18）。每次调用 1 credit、一页最多 20 条，免费档就能接上试跑，名单要得多、查得勤再升档用于一对一开发。WorkBuddy 还能配合哪些外贸工具，见《[WorkBuddy外贸干活没头绪，22款工具照着查](/posts/workbuddy-foreign-trade-tools/)》。
+
+
+文中价格为 2026 年 12 月 18 日发文时核实，实际价格以官网最新为准。

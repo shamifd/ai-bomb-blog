@@ -75,4 +75,6 @@ faq:
 
 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_body) 各档均有 7 天免费试用（须绑外币信用卡，到期未取消自动扣费）。正式定价：Starter 99 美元/月，含 500 个高意向潜客、2 个活跃 Agent、11 项标准信号，仅人工审批发信；Pro 149 美元/月，含 2,500 个潜客、8 个活跃 Agent、全部 32 项信号；Ultra 499 美元/月，含 10,000 个潜客、不限 Agent 及 2 项定制信号（官网，2026-12-17）。
 
+文中价格为 2026 年 12 月 17 日发文时核实，实际价格以官网最新为准。
+
 三套同时跑，Starter 的 2 个活跃 Agent 不够用，且 Agent 3 的 `Google Maps Review Velocity Spike` 和 `Technology Stack Changes` 均只在 Pro 及以上开放（官网，2026-12-17）。已有目标公司名单、只需查邮箱的，可先看《[找海外买家先看卡在哪：查邮箱和盯招聘信号的分工](/posts/snov-vs-alsona-find-buyers/)》再定顺序；缺高意向新买家的团队，开 [Alsona](https://www.alsona.com/?via=ai-bomb&via_subid=blog_cta) Pro 7 天试用，把三套换上品类词跑一轮再决定续费。

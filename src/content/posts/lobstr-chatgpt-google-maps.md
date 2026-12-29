@@ -23,6 +23,8 @@ faq:
 
 先看账号条件。Lobstr 官方文档写着，Free 档 $0/月含 100 credits，Starter 档 $20/月含 10,000 credits，所有接口在每个档位都能调（官网，2026-12-17）。AI 客户端这边，OpenAI 帮助页写的是 ChatGPT Business 和 Enterprise/Edu 网页版支持自定义 MCP 服务器（官网，2026-12-17），我们 12 月 17 日用个人 ChatGPT Plus 网页版实际连通了。如果你习惯用 Claude，Claude 帮助页写着 Free、Pro、Max、Ultra、Team 和 Enterprise 档都能添加远程 MCP 自定义连接器，免费版限加 1 个（官网，2026-12-17）。
 
+文中价格为 2026 年 12 月 17 日发文时核实，实际价格以官网最新为准。
+
 接法走的是账号授权登录，不用生成 API key，也不用另买大模型的 API 额度，在 ChatGPT 网页版按界面菜单点四步就行：
 
 1. 打开 ChatGPT 网页版，进入 `Plugins`，点 `Add`，选 `Add custom MCP server`。
