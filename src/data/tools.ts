@@ -259,6 +259,11 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://claid.ai?via=ai_bomb",
     subParam: "fp_sid",
     ctaLabel: "去官网免费试用",
+    video: {
+      title: "写一句场景，25 秒出一张亚马逊副图",
+      url: "https://www.bilibili.com/video/BV13jSjzgEGf/",
+      seconds: 97,
+    },
   },
   "Let's Enhance": {
     name: "Let's Enhance",
@@ -412,6 +417,11 @@ export const TOOLS: Record<string, Tool> = {
     avoid: "买家留下的邮箱我们测的那次 15 分钟内没收到邮件提醒，需要自己上班先看后台 Inbox；资料里没有的认证、退货政策 AI 只会说没有这项信息",
     url: "https://www.smartsupp.com/?affil=1242164",
     ctaLabel: "去官网免费试用",
+    video: {
+      title: "贴一段产品资料，AI 半夜替你报价、留邮箱",
+      url: "https://www.bilibili.com/video/BV1GjSjzgEgr/",
+      seconds: 97,
+    },
   },
   "Lobstr.io": {
     name: "Lobstr.io",
@@ -502,6 +512,11 @@ export const TOOLS: Record<string, Tool> = {
     avoid: "积分买了不退，先用送的积分跑一份自己的名单再决定",
     url: "https://mailveri.com/?via=mcmuhn",
     ctaLabel: "去官网免费试用",
+    video: {
+      title: "发之前把旧名单查一遍，哪些能发一次分好",
+      url: "https://www.bilibili.com/video/BV1ajSjzgEW1/",
+      seconds: 92,
+    },
   },
   Reacher: {
     name: "Reacher",
@@ -515,6 +530,11 @@ export const TOOLS: Record<string, Tool> = {
     avoid: "看中一句话搜达人的，别只看 Starter 的价格，这项列在 Pro；会自动续费，付了不退",
     url: "https://reacherapp.com/?linkId=lp_612348&sourceId=aibomb&tenantId=reacher",
     ctaLabel: "去官网免费搜达人",
+    video: {
+      title: "一句话搜出 20 位达人，对比粉丝和成交额",
+      url: "https://www.bilibili.com/video/BV1ajSjzgEs3/",
+      seconds: 111,
+    },
   },
   "Invoice Ninja": {
     name: "Invoice Ninja",
