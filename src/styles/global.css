@@ -57,3 +57,18 @@
 #article :is(h2, h3, h4, h5, h6) > a[href^="#"] {
   display: none !important;
 }
+
+/* 中英文混排标题，配合 components/TitleText.astro */
+.title-clause {
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: inherit;
+  text-wrap: balance;
+}
+.title-word {
+  white-space: nowrap;
+}
+.title-latin {
+  font-size: 0.9em;
+  letter-spacing: -0.01em;
+}

@@ -15,3 +15,5 @@
 
 # Ignore MDX files
 *.mdx
+# 格式化换行会在标题字间带出空格
+src/components/TitleText.astro

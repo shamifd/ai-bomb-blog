@@ -1,4 +1,5 @@
 ---
+import TitleText from "@/components/TitleText.astro";
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import PostLayout from "@/layouts/PostLayout.astro";
 import Header from "@/components/Header.astro";
@@ -143,9 +144,9 @@ const ogImage = ogImageUrl
     )}
     <h1
       style={{ viewTransitionName: toTransitionName(post.id) }}
-      class="font-serif mt-2 text-3xl leading-tight font-black sm:text-4xl"
+      class="font-serif mt-2 text-[1.75rem] leading-[1.35] font-black sm:text-4xl sm:leading-[1.35]"
     >
-      {title}
+      <TitleText text={title} />
     </h1>
     <p class="text-muted-foreground mt-4 text-base leading-relaxed sm:text-lg">{description}</p>
 

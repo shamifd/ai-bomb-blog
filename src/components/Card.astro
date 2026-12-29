@@ -4,6 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
 import { labelOf } from "@/data/sections";
+import TitleText from "./TitleText.astro";
 import Datetime from "./Datetime.astro";
 
 type Props = {
@@ -26,7 +27,7 @@ const kicker = [labelOf(tags), tool].filter(Boolean).join(" · ");
       transition:name={toTransitionName(id)}
       class="font-serif mt-1.5 text-lg leading-snug font-semibold decoration-brand decoration-2 underline-offset-4 group-hover:underline sm:text-xl"
     >
-      {title}
+      <TitleText text={title} />
     </Heading>
     <p class="text-muted-foreground mt-1.5 text-[0.95rem] leading-relaxed">
       {description}

@@ -1,0 +1,72 @@
+---
+// 中英文混排标题的断行：先在逗号、冒号、问号后换行，放不下再按词换行；
+// “用 GetProspect”这类单字加英文名不拆开；英文略缩小，和汉字看起来一样大
+type Props = { text: string };
+const { text } = Astro.props;
+
+const seg = new Intl.Segmenter("zh-CN", { granularity: "word" });
+// 分词会拆开、但标题里不该断行的词，遇到新的往里加
+const KEEP = new RegExp(
+  "(" +
+    "指纹浏览器|盈亏平衡|空气炸锅|采购代理|谷歌地图|采购商|独立站|开发信|充电宝|报价单|垃圾箱|东南亚|负责人|工作流|工作台|服务商|汽配商|批发商|连接器|落地页|送达率|印刷级|白底图|广告库|滑板车|抽屉柜|家居服|海外仓|请不起|副渠道|真买手|采购岗|单达人|服务器|阿里云|腾讯云|弹窗|买家|卖家|买手|询盘|实测|测评|体检|域名|官网|领英|灯具|童装|账号|封号|获客|闭环|盲区|跨境|直邮|小包|加征|欧元|欧标|清关|美司|止损|建站|逐项|清单|链接|插件|预热|进阶|联动|达人|建联|出单|带货|短剧|分镜|生图|无损|印刷|棚拍|截图|图文|社媒|定时|断更|发货|退信|群发|撞单|下单|重发|重录|重算|新规|表单|停投|长投|竞品|额度|换号|印尼|越南|拉美|直查|瞎编|句句|发帖|版规|回访|收费|收法|首封|送检|黄灯|试试|模板|筛出|算清|查清|写清|管齐|轻量" +
+    ")"
+);
+// 不单独留在行尾的单字，跟后面的词走
+const LEAD = /^[按用把被从向对给让先再别没怕找查看盯做跟和与]$/;
+const isLatin = (s: string) => /^[A-Za-z0-9]/.test(s);
+
+const toWords = (clause: string) => {
+  const words: string[] = [];
+  const parts = clause
+    .split(KEEP)
+    .flatMap((p): { segment: string; isWordLike?: boolean }[] =>
+      KEEP.test(p) ? [{ segment: p, isWordLike: true }] : [...seg.segment(p)]
+    );
+  for (const { segment, isWordLike } of parts) {
+    const prev = words.at(-1);
+    // 标点跟在前一个词后面，不落到行首；开引号、开括号除外
+    if (
+      prev &&
+      !isWordLike &&
+      segment.trim() &&
+      !/[“‘「『（《(]/.test(segment)
+    ) {
+      words[words.length - 1] += segment;
+    } else if (prev && /[“‘「『（《(]$/.test(prev)) {
+      words[words.length - 1] += segment;
+    } else {
+      words.push(segment);
+    }
+  }
+  const out: string[] = [];
+  for (let i = 0; i < words.length; i++) {
+    let w = words[i];
+    // 单字跟后面的词合并；隔着空格接英文名时连空格一起带上
+    if (LEAD.test(w) && words[i + 1]?.trim()) w += words[++i];
+    else if (
+      /^\p{Script=Han}$/u.test(w) &&
+      words[i + 1] === " " &&
+      isLatin(words[i + 2] ?? "")
+    ) {
+      w += " " + words[i + 2];
+      i += 2;
+    }
+    out.push(w);
+  }
+  return out;
+};
+
+// 汉字和英文字母之间没空格的，显示时补上
+const spaced = text
+  .replace(/(\p{Script=Han})([A-Za-z])/gu, "$1 $2")
+  .replace(/([A-Za-z])(\p{Script=Han})/gu, "$1 $2");
+
+const clauses = (spaced.match(/[^，：？！；]+[，：？！；]*/g) ?? [spaced]).map(
+  c =>
+    toWords(c).map(w =>
+      w.split(/([A-Za-z0-9][A-Za-z0-9.'&+-]*)/).filter(Boolean)
+    )
+);
+---
+
+{clauses.map(c => <span class="title-clause">{c.map(w => w.join("").trim() ? <span class="title-word">{w.map(p => isLatin(p) ? <span class="title-latin">{p}</span> : p)}</span> : " ")}</span>)}
