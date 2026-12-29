@@ -20,7 +20,7 @@ import QuickFacts from "@/components/post/QuickFacts.astro";
 import PostCta from "@/components/post/PostCta.astro";
 import FaqSection from "@/components/post/FaqSection.astro";
 import SeriesNav from "@/components/post/SeriesNav.astro";
-import { sectionOf, labelOf } from "@/data/sections";
+import { sectionOf, labelOf, INDUSTRY_TAG } from "@/data/sections";
 import config from "@/config";
 
 export async function getStaticPaths() {
@@ -67,7 +67,9 @@ type Props = {
 
 const { post, prevPost, nextPost } = Astro.props;
 
-const postSection = sectionOf(post.data.tags);
+const postSection = post.data.tags.includes(INDUSTRY_TAG)
+  ? INDUSTRY_TAG
+  : sectionOf(post.data.tags);
 const postKicker = [labelOf(post.data.tags), post.data.tool]
   .filter(Boolean)
   .join(" · ");

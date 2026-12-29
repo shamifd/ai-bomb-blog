@@ -60,6 +60,8 @@ export const SERIES: Series[] = [
     items: [
       { step: "宠物用品：从地图找美国独立宠物店，再查邮箱", slug: "pet-store-buyer-emails" },
       { step: "家居：从招聘信号找扩张中的品牌，再查采购", slug: "home-goods-buyers-alsona-snov" },
+      { step: "汽车配件：从地图批量找拉美汽配商", slug: "auto-parts-buyers-latin-america" },
+      { step: "箱包：先看哪些牌子在投广告", slug: "bag-brand-buyers-trendtrack" },
     ],
   },
 ];

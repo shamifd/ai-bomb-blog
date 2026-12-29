@@ -5,7 +5,7 @@ author: "ai_bomb"
 pubDatetime: 2026-12-23T23:29:00+08:00
 description: "找美国宠物店买家，搜半天全是连锁和目录站、没有小店邮箱。这篇用抓谷歌地图商家的 Lobstr.io 配按官网查邮箱的 Snov.io，带你从空表做出带邮箱的小店名单。"
 tags:
-  - 外贸获客
+  - 分行业找客户
 faq:
   - q: "用 Lobstr.io 抓美国独立宠物店，只搜一个词行不行？"
     a: "会漏掉大半。我们在纽约和奥斯汀试过，只搜 independent pet store 筛完留 77 家；把 independent pet store、pet boutique、pet supplies store 三个词合起来是 174 家，共用 25 credits，免费档每月 100 credits 够用。"

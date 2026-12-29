@@ -18,5 +18,9 @@ export const sectionOf = (tags: string[]) =>
 // 只作归类小字、不占首页栏目的系列
 export const RECALL_TAG = "召回预警";
 
+// 单独成系列的标签：代替业务环节 tag，不占首页栏目（12/29）
+export const INDUSTRY_TAG = "分行业找客户";
+
 export const labelOf = (tags: string[]) =>
-  sectionOf(tags) ?? [WORKFLOW_TAG, RECALL_TAG].find(t => tags.includes(t));
+  sectionOf(tags) ??
+  [INDUSTRY_TAG, WORKFLOW_TAG, RECALL_TAG].find(t => tags.includes(t));

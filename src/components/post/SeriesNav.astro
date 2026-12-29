@@ -1,9 +1,15 @@
 ---
 // 系列导航：variant="top" 文首一行提示，variant="full" 文末完整目录
+import { getCollection } from "astro:content";
 import { seriesOf } from "@/data/series";
+import { postFilter } from "@/utils/postFilter";
 
 type Props = { postId: string; variant: "top" | "full" };
 const { postId, variant } = Astro.props;
+// 还没到上线日的篇目先显示“即将发布”，不给链接
+const live = new Set(
+  (await getCollection("posts")).filter(postFilter).map(p => p.id)
+);
 const found = seriesOf(postId);
 const series = found?.series;
 const current = found?.index ?? -1;
@@ -39,7 +45,8 @@ const anchor = series ? `series-${series.id}` : "";
       <ol class="mt-3 space-y-2 text-[0.95rem]">
         {series.items.map((item, i) => {
           const isCurrent = i === current;
-          const href = item.slug ? `/posts/${item.slug}/` : item.wechat;
+          const slug = item.slug && live.has(item.slug) ? item.slug : undefined;
+          const href = slug ? `/posts/${slug}/` : item.wechat;
           return (
             <li class="flex gap-2.5">
               <span
@@ -64,7 +71,7 @@ const anchor = series ? `series-${series.id}` : "";
                   <a
                     href={href}
                     class="hover:text-accent underline decoration-dashed underline-offset-4"
-                    {...(item.wechat && !item.slug
+                    {...(item.wechat && !slug
                       ? { target: "_blank", rel: "noopener" }
                       : {})}
                   >
@@ -73,7 +80,7 @@ const anchor = series ? `series-${series.id}` : "";
                 ) : (
                   <span class="text-muted-foreground">{item.step}</span>
                 )}
-                {!item.slug && (
+                {!slug && (
                   <span class="text-muted-foreground ms-1.5 text-xs">
                     {item.wechat ? "公众号文章" : "即将发布"}
                   </span>

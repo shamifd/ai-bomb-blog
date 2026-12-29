@@ -5,7 +5,7 @@ author: "ai_bomb"
 pubDatetime: 2026-12-27T14:44:00+08:00
 description: "Lobstr.io 是按关键词和城市从谷歌地图批量导出商家电话和官网的工具。你做汽配外贸想开拉美市场，搜英文总翻不到几家批发商，这篇用哥伦比亚波哥大的跑数结果，带你换当地西语词挑出能加 WhatsApp 的进货商。"
 tags:
-  - 外贸获客
+  - 分行业找客户
 faq:
   - q: "搜哥伦比亚汽配批发商和进口商，为什么不能只敲英文词？"
     a: "在波哥大各跑 1 页的结果里，英文词 auto parts distributor 抓到 20 家，名称带批发或进口字样的只有 5 家；加上西语 mayorista de repuestos 和 importadora de repuestos 后多出 31 家英文词没搜到的商家，其中名称带批发、分销、进口字样的多出 27 家。"

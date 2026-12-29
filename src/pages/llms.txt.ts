@@ -9,6 +9,7 @@ import { TOOL_LIST } from "@/data/tools";
 // 业务环节，与文章 tags 和 AI 武器库分组一致
 const sections = [
   "外贸获客",
+  "分行业找客户",
   "独立站与GEO",
   "短视频与配音",
   "电商视觉",
