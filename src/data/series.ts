@@ -62,6 +62,7 @@ export const SERIES: Series[] = [
       { step: "家居：从招聘信号找扩张中的品牌，再查采购", slug: "home-goods-buyers-alsona-snov" },
       { step: "汽车配件：从地图批量找拉美汽配商", slug: "auto-parts-buyers-latin-america" },
       { step: "箱包：先看哪些牌子在投广告", slug: "bag-brand-buyers-trendtrack" },
+      { step: "灯具：展厅和批发商按不同职位找", slug: "lighting-buyers-getprospect" },
     ],
   },
 ];
