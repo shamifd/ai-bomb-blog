@@ -567,6 +567,20 @@ export const TOOLS: Record<string, Tool> = {
     url: "https://www.gohighlevel.com/pricing?fp_ref=samuel-ff11c7",
     ctaLabel: "去官网免费试用",
   },
+  SignWell: {
+    name: "SignWell",
+    slug: "signwell",
+    section: "文档与SOP",
+    platforms: ["b2b"],
+    pain: "现成 PDF 合同或 PI 传上去发邮件，国外客户不用注册、不用打印，手机上点开按钮就能签完并附带签署记录",
+    fitFor: "每月发好几份 PI 或合同、常遇到客户拖着不打印回签的外贸跟单和业务员",
+    free: "免费版每月 3 份文件、1 个模板、1 个发件人；新账号送 7 天付费版试用，不用绑卡",
+    price: "Light 月付 $12（年付折合每月 $10），份数不限、5 个模板（2026-12-30 核）",
+    avoid: "签署页是英文的，后台收件人语言不含中文；发出去的原件锁死不能直接改，写错只能换新文件重发重签",
+    url: "https://www.signwell.com/?via=aibomb",
+    subParam: "via_subid",
+    ctaLabel: "去官网免费试用",
+  },
 };
 
 /** 拼接追踪参数：渠道_版位，如 blog_body、blog_cta */
