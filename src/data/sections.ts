@@ -21,6 +21,9 @@ export const RECALL_TAG = "召回预警";
 // 单独成系列的标签：代替业务环节 tag，不占首页栏目（12/29）
 export const INDUSTRY_TAG = "分行业找客户";
 
+// 没有其他归类的行业观察文章，显示这个小字
+export const NEWS_TAG = "行业观察";
+
 export const labelOf = (tags: string[]) =>
   sectionOf(tags) ??
-  [INDUSTRY_TAG, WORKFLOW_TAG, RECALL_TAG].find(t => tags.includes(t));
+  [INDUSTRY_TAG, WORKFLOW_TAG, RECALL_TAG, NEWS_TAG].find(t => tags.includes(t));
