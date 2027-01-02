@@ -118,6 +118,11 @@ export const TOOLS: Record<string, Tool> = {
     avoid: "没人去改官网页面的，订了用不上；试用第 3 天前不取消会扣一个月",
     url: "https://aiclicks.io/?via=aibomb",
     ctaLabel: "试用 3 天",
+    video: {
+      title: "问三家 AI 找工厂，看它们推荐了谁、引用了哪一页",
+      url: "https://www.bilibili.com/video/BV1kASnzvE5M/",
+      seconds: 102,
+    },
   },
   "Howseen AI": {
     name: "Howseen AI",
